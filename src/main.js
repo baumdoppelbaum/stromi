@@ -28,6 +28,8 @@ import {
   formatZahl,
   formatDauer,
 } from './rechner.js';
+import { trageEin, ladeBeispieldaten, entferneBeispieldaten, hatBeispieldaten, loescheVerlauf } from './verlauf.js';
+import { zeigeVerlauf, richteVerlaufEin, verlaufAufAnfang } from './verlauf-ansicht.js';
 
 let ergebnis = null; // Ergebnis der letzten Berechnung (oder null)
 
@@ -183,6 +185,16 @@ function berechne() {
 
   ergebnis = { uhrzeit, minuten, posten, watt, kwh, preis: daten.preis, kosten: berechneKosten(kwh, daten.preis) };
   zeigeErgebnis();
+
+  // Automatisch im Verlauf speichern (ersetzt den noch laufenden Rest einer früheren Berechnung)
+  const start = Date.now();
+  trageEin({
+    start,
+    ende: start + minuten * 60000,
+    preis: daten.preis,
+    posten: laufend.map(({ geraet }) => ({ id: geraet.id, name: geraet.name, icon: geraet.icon, watt: geraet.watt })),
+  });
+  $('meldung').textContent = t('verlauf.gespeichert');
 }
 
 function zeigeErgebnis() {
@@ -367,9 +379,34 @@ function nachGeraeteAenderung() {
 
 function wechsleAnsicht() {
   const echtzeit = $('ansicht-echtzeit');
-  const zeigeVerlauf = !echtzeit.hidden;
-  echtzeit.hidden = zeigeVerlauf;
-  $('ansicht-verlauf').hidden = !zeigeVerlauf;
+  const verlaufZeigen = !echtzeit.hidden;
+  echtzeit.hidden = verlaufZeigen;
+  $('ansicht-verlauf').hidden = !verlaufZeigen;
+  if (verlaufZeigen) {
+    verlaufAufAnfang();
+    zeigeVerlauf();
+  }
+  window.scrollTo(0, 0);
+}
+
+// ---------- Einstellungen: Verlauf ----------
+
+function zeigeBeispielKnopf() {
+  $('beispieldaten').textContent = t(hatBeispieldaten() ? 'einstellungen.beispielEntfernen' : 'einstellungen.beispielLaden');
+}
+
+function wechsleBeispieldaten() {
+  if (hatBeispieldaten()) entferneBeispieldaten();
+  else ladeBeispieldaten();
+  zeigeBeispielKnopf();
+  zeigeVerlauf();
+}
+
+function loescheGanzenVerlauf() {
+  if (!confirm(t('einstellungen.verlaufLoeschenFrage'))) return;
+  loescheVerlauf();
+  zeigeBeispielKnopf();
+  zeigeVerlauf();
 }
 
 // ---------- Alles (neu) anzeigen, z. B. nach Sprachwechsel ----------
@@ -385,6 +422,8 @@ function zeigeAlles() {
   zeigeDauerBis();
   zeigeErgebnis();
   zeigeGeraeteListe();
+  zeigeBeispielKnopf();
+  zeigeVerlauf();
 }
 
 // ---------- Start ----------
@@ -414,6 +453,9 @@ $('neues-geraet').addEventListener('click', () => oeffneGeraetDialog(null));
 $('geraet-form').addEventListener('submit', speichereGeraetDialog);
 $('geraet-loeschen').addEventListener('click', loescheGeraetDialog);
 $('geraet-zurueck').addEventListener('click', setzeGeraetZurueck);
+$('beispieldaten').addEventListener('click', wechsleBeispieldaten);
+$('verlauf-loeschen').addEventListener('click', loescheGanzenVerlauf);
+richteVerlaufEin();
 
 // Alle Fenster: oberer Knopf schließt, Tippen auf den dunklen Hintergrund auch
 document.querySelectorAll('dialog').forEach((dlg) => {

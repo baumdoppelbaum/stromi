@@ -71,10 +71,30 @@ export default {
   'eco.bald': 'Hier bekommst du bald Spartipps passend zu deinen Geräten. 🌱',
 
   'verlauf.titel': 'Verlauf',
-  'verlauf.bald': 'Hier kommt bald das Säulendiagramm mit deinem Tages- und Wochenverbrauch. 📊',
 
   'einheit.h': 'h',
   'einheit.min': 'min',
+
+  // Verlauf (Säulendiagramm)
+  'verlauf.tag': "Tagesverbrauch",
+  'verlauf.woche': "Wochenverbrauch",
+  'verlauf.frueher': "Früher",
+  'verlauf.spaeter': "Später",
+  'verlauf.zeitraum': "{von} bis {bis}",
+  'verlauf.kw': "KW {nr}",
+  'verlauf.summe': "Zusammen: {kwh} · {euro}",
+  'verlauf.leer': "Noch keine Einträge in diesem Zeitraum. Tippe in der Echtzeit-Ansicht auf „berechnen“ – das Ergebnis landet automatisch hier.",
+  'verlauf.keineDaten': "In diesem Zeitraum wurde nichts berechnet.",
+  'verlauf.legende': "Bedeutung der Farben",
+  'verlauf.loeschenFrage': "Diesen Eintrag aus dem Verlauf löschen?",
+  'verlauf.gespeichert': "✓ Im Verlauf gespeichert",
+  'verlauf.beispiel': "Beispiel",
+  'einstellungen.verlauf': "Verlauf",
+  'einstellungen.beispielLaden': "Beispieldaten laden",
+  'einstellungen.beispielEntfernen': "Beispieldaten entfernen",
+  'einstellungen.beispielHinweis': "Füllt die letzten 6 Wochen mit Beispielwerten, z. B. für eine Präsentation. Deine eigenen Einträge bleiben erhalten.",
+  'einstellungen.verlaufLoeschen': "Ganzen Verlauf löschen",
+  'einstellungen.verlaufLoeschenFrage': "Wirklich den ganzen Verlauf löschen? Das kann man nicht rückgängig machen.",
 
   // Gerätekategorien (Markennamen werden nicht übersetzt)
   'kategorie.fernseher': 'Fernseher',

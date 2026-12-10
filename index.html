@@ -75,11 +75,36 @@
         </div>
       </div>
 
-      <!-- ============ Ansicht 2: Verlauf (kommt in Schritt 4) ============ -->
-      <div id="ansicht-verlauf" hidden>
-        <section class="karte">
-          <h2 data-i18n="verlauf.titel"></h2>
-          <p class="leise" data-i18n="verlauf.bald"></p>
+      <!-- ============ Ansicht 2: Verlauf mit Säulendiagramm ============ -->
+      <div id="ansicht-verlauf" class="verlauf" hidden>
+        <section class="karte diagramm-karte">
+          <!-- Tagesverbrauch / Wochenverbrauch -->
+          <div class="umschalter" role="tablist">
+            <button id="modus-tag" type="button" role="tab" data-i18n="verlauf.tag"></button>
+            <button id="modus-woche" type="button" role="tab" data-i18n="verlauf.woche"></button>
+          </div>
+
+          <div id="diagramm" class="diagramm"></div>
+
+          <!-- angegebener Zeitraum, mit ‹ › zum Blättern -->
+          <div class="zeitraum-zeile">
+            <button id="zeitraum-zurueck" class="pfeil-knopf" type="button" data-i18n-label="verlauf.frueher">‹</button>
+            <span id="zeitraum" class="zeitraum"></span>
+            <button id="zeitraum-vor" class="pfeil-knopf" type="button" data-i18n-label="verlauf.spaeter">›</button>
+          </div>
+          <p id="verlauf-summe" class="verlauf-summe"></p>
+          <p id="verlauf-leer" class="leise klein" data-i18n="verlauf.leer"></p>
+
+          <!-- Bedeutung der Farben -->
+          <h3 class="legende-titel" data-i18n="verlauf.legende"></h3>
+          <ul id="legende" class="legende"></ul>
+        </section>
+
+        <!-- Was lief an dem angetippten Tag / in der Woche? -->
+        <section class="karte details-karte">
+          <h2 id="details-titel"></h2>
+          <ul id="details-liste" class="liste"></ul>
+          <p id="details-leer" class="leise" data-i18n="verlauf.keineDaten"></p>
         </section>
       </div>
     </main>
@@ -129,6 +154,12 @@
       <p class="leise klein" data-i18n="einstellungen.geraeteHinweis"></p>
       <ul id="geraete-liste" class="liste"></ul>
       <button id="neues-geraet" class="knopf knopf-zweit" type="button">＋ <span data-i18n="einstellungen.neuesGeraet"></span></button>
+
+      <!-- Verlauf -->
+      <h3 class="abschnitt" data-i18n="einstellungen.verlauf"></h3>
+      <p class="leise klein" data-i18n="einstellungen.beispielHinweis"></p>
+      <button id="beispieldaten" class="knopf knopf-zweit" type="button"></button>
+      <button id="verlauf-loeschen" class="knopf knopf-gefahr" type="button" data-i18n="einstellungen.verlaufLoeschen"></button>
     </dialog>
 
     <!-- Gerät anlegen / bearbeiten -->

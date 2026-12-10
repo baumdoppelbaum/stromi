@@ -6,7 +6,8 @@
 //   sprache: 'de' | null,                 null = Sprache des Geräts
 //   aktiv:  [{ uid, id }],                gerade laufende Geräte
 //   eigene: [{ id, name, icon, watt }],   selbst angelegte Geräte
-//   watt:   { fernseher: 80, ... }        angepasste Watt-Zahlen eingebauter Geräte
+//   watt:   { 'fernseher-lg': 80, ... }   angepasste Watt-Zahlen eingebauter Geräte
+//   verlauf: [...]                        gespeicherte Berechnungen (siehe verlauf.js)
 // }
 
 import { GERAETE } from './geraete.js';
@@ -30,6 +31,7 @@ function lade() {
     aktiv: Array.isArray(d.aktiv) ? d.aktiv.map(({ uid, id }) => ({ uid, id })) : [],
     eigene: Array.isArray(d.eigene) ? d.eigene : [],
     watt: d.watt && typeof d.watt === 'object' ? d.watt : {},
+    verlauf: Array.isArray(d.verlauf) ? d.verlauf : [],
   };
 }
 

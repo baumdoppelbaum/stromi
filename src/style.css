@@ -263,7 +263,7 @@ select:focus {
   display: none;
 }
 
-.knopf-gefahr {
+.knopf.knopf-gefahr {
   margin-top: 10px;
   background: transparent;
   color: var(--rot);
@@ -494,6 +494,192 @@ input.ungueltig {
   margin-top: 0;
 }
 
+/* ---------- Verlauf: Säulendiagramm ---------- */
+
+.umschalter {
+  display: flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--feld);
+  margin-bottom: 16px;
+}
+
+.umschalter button {
+  flex: 1;
+  min-height: 36px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-leise);
+}
+
+.umschalter button.aktiv {
+  background: var(--karte);
+  color: var(--text);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.15);
+}
+
+.diagramm {
+  display: flex;
+  align-items: stretch;
+}
+
+.saeulen-spalte {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  border: none;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+}
+
+.saeulen-spalte.gewaehlt {
+  background: var(--feld);
+}
+
+/* Fläche, in der die Säule wächst: Wert steht direkt über der Säule */
+.saeulen-flaeche {
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 5px;
+  border-bottom: 2px solid var(--linie);
+}
+
+.saeule {
+  display: block;
+  min-height: 2px;
+  border-radius: 6px 6px 0 0;
+  transition: height 0.3s ease;
+}
+
+.saeulen-wert {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 4px;
+  line-height: 1.1;
+}
+
+.saeulen-wert strong {
+  font-size: 13px;
+}
+
+.saeulen-wert small {
+  font-size: 10px;
+  color: var(--text-leise);
+}
+
+.saeulen-name {
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--text-leise);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.saeulen-spalte.heute .saeulen-name,
+.saeulen-spalte.gewaehlt .saeulen-name {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.zeitraum-zeile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.zeitraum {
+  flex: 1;
+  text-align: center;
+  color: #0a84ff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pfeil-knopf {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--feld);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.pfeil-knopf:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+[dir='rtl'] .pfeil-knopf {
+  transform: scaleX(-1);
+}
+
+.verlauf-summe {
+  margin: 8px 0 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+#verlauf-leer {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.legende-titel {
+  margin: 20px 0 6px;
+  font-size: 15px;
+}
+
+.legende {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.legende li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legende li .leise {
+  margin-inline-start: auto;
+  font-size: 13px;
+}
+
+.legende-farbe {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex: none;
+}
+
+.eintrag-zahlen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  white-space: nowrap;
+}
+
+.eintrag-zahlen small {
+  color: var(--text-leise);
+  font-size: 13px;
+}
+
 /* ---------- Breitbild: iPad (ab iPad mini hochkant) und Monitor ---------- */
 
 @media (min-width: 740px) {
@@ -536,6 +722,27 @@ input.ungueltig {
 
   .tacho-svg {
     max-width: 380px;
+  }
+
+  /* Verlauf: Diagramm links (breiter), Details rechts */
+  .verlauf {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: 24px;
+    align-items: start;
+  }
+
+  .details-karte {
+    position: sticky;
+    top: 16px;
+  }
+
+  .saeulen-flaeche {
+    height: 300px;
+  }
+
+  .saeulen-wert strong {
+    font-size: 15px;
   }
 
   .tacho-wert {

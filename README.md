@@ -6,7 +6,8 @@ wie viel Strom das war und was es gekostet hat.
 
 👉 **App öffnen:** https://baumdoppelbaum.github.io/stromi/
 
-<img src="docs/screenshots/2026-12-10-v0.4-1-iphone-start.png" alt="Stromi auf dem iPhone" width="220"> <img src="docs/screenshots/2026-12-10-v0.4-6-monitor-hell.png" alt="Stromi auf dem Monitor" width="520">
+<img src="docs/screenshots/2026-12-10-v0.4-1-iphone-start.png" alt="Stromi auf dem iPhone" width="220"> <img src="docs/screenshots/2026-12-10-v0.5-1-iphone-tag.png" alt="Stromi Verlauf" width="220">
+<img src="docs/screenshots/2026-12-10-v0.4-6-monitor-hell.png" alt="Stromi auf dem Monitor" width="520">
 
 Weitere Zwischenstände: [`docs/screenshots/`](docs/screenshots/) · Entwürfe: [`docs/skizzen/`](docs/skizzen/) ·
 So ist die App entstanden (Prompts und Antworten): [`docs/verlauf/`](docs/verlauf/)
@@ -29,6 +30,19 @@ Kosten (€)    = Energie (kWh) × Strompreis (€/kWh)
 Beispiel: Wasserkocher mit 2000 W, 6 Minuten (= 0,1 h) bei 0,38 €/kWh
 → 2000 × 0,1 ÷ 1000 = **0,2 kWh** → 0,2 × 0,38 = **0,08 €**
 
+## Verlauf
+
+Jedes „berechnen“ wird automatisch im Verlauf gespeichert (☰ oben links). Dort zeigt ein Säulendiagramm den
+Verbrauch pro Tag oder pro Woche. Die Farben bedeuten (pro Tag, bei Wochen × 7):
+
+| Farbe | Stufe | kWh pro Tag |
+|---|---|---|
+| 🟦 | sparsam | unter 1 |
+| 🟩 | normal | 1–3 |
+| 🟨 | mittelmäßig | 3–5 |
+| 🟥 | hoch | 5–8 |
+| 🟫 dunkelrot | zu hoch | ab 8 |
+
 ## Aufbau
 
 | Datei | Inhalt |
@@ -40,6 +54,8 @@ Beispiel: Wasserkocher mit 2000 W, 6 Minuten (= 0,1 h) bei 0,38 €/kWh
 | `src/i18n.js` | Sprache wechseln, Texte holen, iPhone-Sprache erkennen |
 | `src/sprachen/` | Alle Texte, eine Datei pro Sprache |
 | `src/daten.js` | Speichern auf dem Gerät, Geräteliste (eigene Geräte, angepasste Watt) |
+| `src/verlauf.js` | Verlauf speichern, Verbrauch pro Tag/Woche ausrechnen, Beispieldaten |
+| `src/verlauf-ansicht.js` | Säulendiagramm, Legende und Einträge im Verlauf |
 | `src/main.js` | Bedienung: Geräte hinzufügen, berechnen, Rechenweg, Einstellungen |
 | `src/style.css` | Aussehen (iOS-Stil, heller und dunkler Modus) |
 | `vite.config.js` | Build-Einstellungen und App-Einstellungen (PWA) |
