@@ -30,6 +30,7 @@ import {
 } from './rechner.js';
 import { trageEin, ladeBeispieldaten, entferneBeispieldaten, hatBeispieldaten, loescheVerlauf } from './verlauf.js';
 import { zeigeVerlauf, richteVerlaufEin, verlaufAufAnfang } from './verlauf-ansicht.js';
+import { oeffneEco } from './eco-ansicht.js';
 
 let ergebnis = null; // Ergebnis der letzten Berechnung (oder null)
 
@@ -441,7 +442,7 @@ $('bis').addEventListener('input', () => {
 $('berechnen').addEventListener('click', berechne);
 $('rechenweg').addEventListener('click', oeffneRechenweg);
 $('zahnrad').addEventListener('click', () => $('dlg-einstellungen').showModal());
-$('eco').addEventListener('click', () => $('dlg-eco').showModal());
+$('eco').addEventListener('click', oeffneEco);
 $('menu').addEventListener('click', wechsleAnsicht);
 $('sprache').addEventListener('change', aendereSprache);
 $('preis').addEventListener('input', aenderePreis);

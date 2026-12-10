@@ -680,6 +680,174 @@ input.ungueltig {
   font-size: 13px;
 }
 
+/* ---------- eco Hilfe ---------- */
+
+.eco-inhalt .abschnitt:first-child {
+  margin-top: 4px;
+}
+
+.tipp-liste,
+.allgemein-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tipp {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--linie);
+}
+
+.tipp:last-child {
+  border-bottom: none;
+}
+
+.tipp-icon {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.tipp-text p {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+
+.tipp-spart {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--eco) 15%, transparent);
+  font-weight: 600;
+}
+
+.woche-urteil {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--feld);
+  font-weight: 600;
+}
+
+.woche-urteil.gut {
+  background: color-mix(in srgb, #30d158 18%, transparent);
+}
+
+.vergleich-kacheln {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.vergleich-kachel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 6px;
+  border-radius: 12px;
+  background: var(--feld);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.vergleich-icon {
+  font-size: 26px;
+}
+
+.allgemein-liste li {
+  position: relative;
+  padding: 6px 0;
+  padding-inline-start: 26px;
+  font-size: 15px;
+}
+
+.allgemein-liste li::before {
+  content: '🌱';
+  position: absolute;
+  inset-inline-start: 0;
+}
+
+.knopf.knopf-eco {
+  background: var(--eco);
+  color: #fff;
+}
+
+/* Quiz */
+.quiz-frage {
+  margin: 4px 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.zentriert {
+  text-align: center;
+}
+
+.quiz-geraet {
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.quiz-antworten {
+  display: grid;
+  gap: 10px;
+}
+
+.quiz-antwort {
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 2px solid var(--linie);
+  border-radius: 14px;
+  background: var(--feld);
+  text-align: start;
+  font-size: 16px;
+}
+
+.quiz-antwort:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.quiz-antwort.richtig {
+  border-color: #30d158;
+  background: color-mix(in srgb, #30d158 18%, var(--feld));
+  opacity: 1;
+}
+
+.quiz-antwort.falsch {
+  border-color: var(--rot);
+  background: color-mix(in srgb, var(--rot) 15%, var(--feld));
+  opacity: 1;
+}
+
+.quiz-rueckmeldung .knopf {
+  margin-top: 14px;
+}
+
+.quiz-ergebnis {
+  margin: 16px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--rot);
+}
+
+.quiz-ergebnis.gut {
+  color: #30d158;
+}
+
+.quiz-rechnung {
+  margin: 2px 0;
+  font-size: 14px;
+  color: var(--text-leise);
+}
+
+.quiz-pokal {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 64px;
+}
+
 /* ---------- Breitbild: iPad (ab iPad mini hochkant) und Monitor ---------- */
 
 @media (min-width: 740px) {

@@ -43,6 +43,12 @@ Verbrauch pro Tag oder pro Woche. Die Farben bedeuten (pro Tag, bei Wochen × 7)
 | 🟥 | hoch | 5–8 |
 | 🟫 dunkelrot | zu hoch | ab 8 |
 
+## eco Hilfe
+
+Der türkise Knopf **eco Hilfe** zeigt Spartipps zu deinen Geräten – mit ausgerechneter Einsparung pro Jahr –,
+einen Wochenvergleich, anschauliche Vergleiche (Handy-Ladungen, Stunden Fernsehen, km E-Auto) und ein
+**Strom-Quiz** mit 5 Fragen. Annahmen und Rechenwege: [`docs/eco-tipps.md`](docs/eco-tipps.md)
+
 ## Aufbau
 
 | Datei | Inhalt |
@@ -56,6 +62,8 @@ Verbrauch pro Tag oder pro Woche. Die Farben bedeuten (pro Tag, bei Wochen × 7)
 | `src/daten.js` | Speichern auf dem Gerät, Geräteliste (eigene Geräte, angepasste Watt) |
 | `src/verlauf.js` | Verlauf speichern, Verbrauch pro Tag/Woche ausrechnen, Beispieldaten |
 | `src/verlauf-ansicht.js` | Säulendiagramm, Legende und Einträge im Verlauf |
+| `src/eco.js` | eco Hilfe: Spartipps, Einsparungen, Wochenvergleich, Quiz-Fragen |
+| `src/eco-ansicht.js` | eco-Fenster und Quiz anzeigen |
 | `src/main.js` | Bedienung: Geräte hinzufügen, berechnen, Rechenweg, Einstellungen |
 | `src/style.css` | Aussehen (iOS-Stil, heller und dunkler Modus) |
 | `vite.config.js` | Build-Einstellungen und App-Einstellungen (PWA) |

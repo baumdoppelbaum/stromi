@@ -28,3 +28,4 @@ Hinweise zum Wortlaut:
 | 08 | Version 0.3 – Einstellungen, 16 Sprachen, Geräteliste | [08](wortlaut/08-version-0-3.md) | [08](zusammenfassung/08-version-0-3.md) |
 | 09 | Version 0.4 – echte Geräteliste, Breitbild für iPad und Monitor | [09](wortlaut/09-version-0-4.md) | [09](zusammenfassung/09-version-0-4.md) |
 | 10 | Version 0.5 – Verlauf mit Säulendiagramm | [10](wortlaut/10-version-0-5.md) | [10](zusammenfassung/10-version-0-5.md) |
+| 11 | Version 0.6 – eco Hilfe mit Spartipps und Quiz | [11](wortlaut/11-version-0-6.md) | [11](zusammenfassung/11-version-0-6.md) |
