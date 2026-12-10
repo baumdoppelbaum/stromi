@@ -11,3 +11,5 @@
 - sich gemerkt, beides nach jedem weiteren Schritt zu ergänzen und am Ende das Gesamtdokument zu erstellen
 
 **Entschieden:** Für die Commits nehmen wir Platzhalter-Angaben: **„Stromi Team“ / stromi-team@example.com** (reservierte Beispiel-Adresse, gehört niemandem).
+
+**Erster Upload zu GitHub:** Der Push hat geklappt, die Anmeldung lief einmalig über den Browser. Damit wird der Token nicht mehr gebraucht. Der automatische Build war erfolgreich, die Veröffentlichung noch nicht, weil GitHub Pages im Repo erst eingeschaltet werden muss (*Settings → Pages → Source: GitHub Actions*).

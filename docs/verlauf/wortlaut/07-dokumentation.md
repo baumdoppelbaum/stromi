@@ -32,3 +32,21 @@ Welchen Namen und welche E-Mail soll ich für die Commits eintragen?
 ### Antwort
 
 Ja. Ich habe für dieses Repo den Platzhalter **„Stromi Team“** mit **stromi-team@example.com** eingetragen. `example.com` ist eine reservierte Beispiel-Adresse, die niemandem gehört. Die Commits werden deshalb keinem GitHub-Konto zugeordnet, sondern nur unter diesem Namen angezeigt.
+
+---
+
+## Prompt 24 (während der Arbeit)
+
+> brauchst du den finegrained token eigentlich noch?
+
+### Antwort
+
+Ich selbst nicht. Ich sehe ihn nie und brauche ihn auch nicht. **Git braucht ihn aber einmal**, nämlich beim ersten Push. Im Anmeldefenster kann man entweder den Token einfügen (er braucht dann *Contents* und *Workflows: Read and write*) oder sich über **„Sign in with your browser“** anmelden. Dann braucht man den Token gar nicht mehr. Windows merkt sich die Anmeldung.
+
+---
+
+## Prompt 25
+
+> Ja, pushen
+
+*[Claude hat gepusht. Die Anmeldung lief über den Browser. Danach hat Claude den GitHub-Actions-Lauf geprüft: Der Build war erfolgreich, die Veröffentlichung scheiterte mit „Ensure GitHub Pages has been enabled“, weil GitHub Pages im Repo noch nicht eingeschaltet war.]*
