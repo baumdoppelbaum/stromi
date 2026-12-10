@@ -1,0 +1,88 @@
+// Deutsch – die Grundsprache. Alle anderen Sprachen haben dieselben Schlüssel.
+// Fehlt in einer Sprache ein Text, wird automatisch der deutsche genommen.
+export default {
+  'menu.label': 'Ansicht wechseln',
+  'einstellungen.label': 'Einstellungen',
+
+  'suche.platzhalter': 'Gerät suchen …',
+  'suche.keine': 'Kein Gerät gefunden',
+  'plus.label': 'Gerät hinzufügen',
+
+  'aktiv.titel': 'Laufende Geräte',
+  'aktiv.leer': 'Noch keine Geräte. Tippe auf ＋ oder suche ein Gerät.',
+  'aktiv.entfernen': '{name} entfernen',
+
+  'tacho.titel': 'Jetziger Verbrauch',
+  'tacho.hinweis': 'Tippe auf „berechnen“',
+
+  'stufe.sparsam': 'sparsamer Verbrauch',
+  'stufe.normal': 'normaler Verbrauch',
+  'stufe.mittel': 'mittelmäßiger Verbrauch',
+  'stufe.hoch': 'hoher Verbrauch',
+  'stufe.zuHoch': 'zu hoher Verbrauch',
+
+  'bis.label': 'Bis wann laufen die Geräte?',
+  'bis.dauer': 'noch {dauer}',
+
+  'knopf.berechnen': 'berechnen',
+  'knopf.rechenweg': 'Rechenweg',
+  'knopf.eco': 'eco\nHilfe',
+  'knopf.schliessen': 'Fertig',
+
+  'ergebnis.bis': 'Bis {zeit} Uhr',
+  'ergebnis.veraltet': 'Etwas wurde geändert – tippe nochmal auf „berechnen“.',
+  'fehler.keineGeraete': 'Füge zuerst mindestens ein Gerät hinzu.',
+
+  'rechenweg.titel': 'Rechenweg',
+  'rechenweg.leer': 'Tippe zuerst auf „berechnen“, dann siehst du hier die Rechnung.',
+  'rechenweg.formel': 'Energie (kWh) = Leistung (W) × Zeit (h) ÷ 1000\nZeit (h) = Minuten ÷ 60',
+  'rechenweg.zeit': 'Zeit: jetzt bis {zeit} Uhr = {dauer} (≈ {stunden} h)',
+  'rechenweg.jetzt': 'Leistung jetzt',
+  'rechenweg.summe': 'Summe',
+  'rechenweg.kosten': 'Kosten',
+
+  'auswahl.titel': 'Gerät hinzufügen',
+
+  'einstellungen.titel': 'Einstellungen',
+  'einstellungen.sprache': 'Sprache',
+  'einstellungen.uebersetzung': 'Die Übersetzungen wurden von einer KI erstellt und nicht von Muttersprachlern geprüft.',
+  'einstellungen.preis': 'Strompreis',
+  'einstellungen.preisHinweis': 'Steht auf deiner Stromrechnung. Durchschnitt in Deutschland: ca. 0,38 €/kWh.',
+  'einstellungen.geraete': 'Geräte',
+  'einstellungen.geraeteHinweis': 'Tippe auf ein Gerät, um es zu ändern.',
+  'einstellungen.neuesGeraet': 'Neues Gerät',
+
+  'geraet.titelNeu': 'Neues Gerät',
+  'geraet.titelBearbeiten': 'Gerät bearbeiten',
+  'geraet.name': 'Name',
+  'geraet.symbol': 'Symbol (Emoji)',
+  'geraet.watt': 'Leistung in Watt',
+  'geraet.speichern': 'Speichern',
+  'geraet.loeschen': 'Löschen',
+  'geraet.zuruecksetzen': 'Auf Originalwert zurücksetzen',
+  'geraet.abbrechen': 'Abbrechen',
+  'geraet.eigenes': 'eigenes Gerät',
+  'geraet.angepasst': 'angepasst',
+  'geraet.fehlerName': 'Bitte gib einen Namen ein.',
+  'geraet.fehlerWatt': 'Bitte gib eine Leistung zwischen 1 und 20.000 W ein.',
+  'geraet.loeschenFrage': '„{name}“ wirklich löschen?',
+
+  'eco.titel': 'eco Hilfe',
+  'eco.bald': 'Hier bekommst du bald Spartipps passend zu deinen Geräten. 🌱',
+
+  'verlauf.titel': 'Verlauf',
+  'verlauf.bald': 'Hier kommt bald das Säulendiagramm mit deinem Tages- und Wochenverbrauch. 📊',
+
+  'einheit.h': 'h',
+  'einheit.min': 'min',
+
+  // Namen der (Platzhalter-)Geräte
+  'name.fernseher': 'Fernseher',
+  'name.laptop': 'Laptop',
+  'name.wasserkocher': 'Wasserkocher',
+  'name.foehn': 'Föhn',
+  'name.spielkonsole': 'Spielkonsole',
+  'name.handy': 'Handy laden',
+  'name.lampe': 'Lampe (LED)',
+  'name.mikrowelle': 'Mikrowelle',
+};

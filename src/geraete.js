@@ -1,16 +1,17 @@
-// Liste der Geräte, die man in der App auswählen kann.
+// Liste der eingebauten Geräte.
 // watt = Leistung des Geräts in Watt (W), während es läuft.
+// Der Name steht in den Sprachdateien unter 'name.<id>' (z. B. 'name.fernseher').
 //
 // ACHTUNG: Das sind Platzhalter-Geräte (Dummy-Werte).
 // Hier kommt später unsere echte Geräteliste aus der Word-Datei rein.
 
 export const GERAETE = [
-  { id: 'fernseher', name: 'Fernseher', icon: '📺', watt: 100 },
-  { id: 'laptop', name: 'Laptop', icon: '💻', watt: 60 },
-  { id: 'wasserkocher', name: 'Wasserkocher', icon: '🫖', watt: 2000 },
-  { id: 'foehn', name: 'Föhn', icon: '💨', watt: 1800 },
-  { id: 'spielkonsole', name: 'Spielkonsole', icon: '🎮', watt: 150 },
-  { id: 'handy', name: 'Handy laden', icon: '📱', watt: 10 },
-  { id: 'lampe', name: 'Lampe (LED)', icon: '💡', watt: 8 },
-  { id: 'mikrowelle', name: 'Mikrowelle', icon: '🍲', watt: 800 },
+  { id: 'fernseher', icon: '📺', watt: 100 },
+  { id: 'laptop', icon: '💻', watt: 60 },
+  { id: 'wasserkocher', icon: '🫖', watt: 2000 },
+  { id: 'foehn', icon: '💨', watt: 1800 },
+  { id: 'spielkonsole', icon: '🎮', watt: 150 },
+  { id: 'handy', icon: '📱', watt: 10 },
+  { id: 'lampe', icon: '💡', watt: 8 },
+  { id: 'mikrowelle', icon: '🍲', watt: 800 },
 ];

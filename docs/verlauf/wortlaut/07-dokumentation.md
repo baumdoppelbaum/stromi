@@ -50,3 +50,15 @@ Ich selbst nicht. Ich sehe ihn nie und brauche ihn auch nicht. **Git braucht ihn
 > Ja, pushen
 
 *[Claude hat gepusht. Die Anmeldung lief über den Browser. Danach hat Claude den GitHub-Actions-Lauf geprüft: Der Build war erfolgreich, die Veröffentlichung scheiterte mit „Ensure GitHub Pages has been enabled“, weil GitHub Pages im Repo noch nicht eingeschaltet war.]*
+
+---
+
+## Prompt 26
+
+> Ist eingestellt
+
+*[Claude hat den ergänzten Verlauf committet und gepusht. Der neue Lauf hat die App erfolgreich veröffentlicht. Danach hat Claude die Live-Seite in iPhone-Größe geprüft: Seite, App-Icon, Manifest und Offline-Modus funktionieren.]*
+
+### Antwort
+
+Stromi ist online: **https://baumdoppelbaum.github.io/stromi/**

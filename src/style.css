@@ -115,7 +115,7 @@ button {
 
 .suche-lupe {
   position: absolute;
-  left: 12px;
+  inset-inline-start: 12px;
   top: 50%;
   transform: translateY(-50%);
   font-size: 15px;
@@ -124,7 +124,7 @@ button {
 }
 
 .suche input {
-  padding-left: 38px;
+  padding-inline-start: 38px;
   background: var(--karte);
   height: 48px;
 }
@@ -186,6 +186,7 @@ h2 {
 }
 
 /* 16px+ Schrift verhindert, dass iOS beim Antippen hineinzoomt */
+select,
 input {
   font: inherit;
   font-size: 17px;
@@ -199,9 +200,78 @@ input {
   appearance: none;
 }
 
-input:focus {
+select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-leise) 50%),
+    linear-gradient(135deg, var(--text-leise) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  padding-inline-end: 36px;
+}
+
+[dir='rtl'] select {
+  background-position: 14px 50%, 20px 50%;
+}
+
+input:disabled {
+  opacity: 0.6;
+}
+
+input:focus,
+select:focus {
   outline: none;
   border-color: var(--akzent);
+}
+
+.zeile {
+  display: flex;
+  gap: 12px;
+}
+
+.zeile .feld {
+  flex: 1;
+  margin-top: 0;
+}
+
+.zeile .feld-schmal {
+  flex: 0 0 110px;
+}
+
+.abschnitt {
+  margin: 24px 0 4px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.pfeil {
+  color: var(--text-leise);
+  font-size: 22px;
+  padding: 0 6px;
+}
+
+[dir='rtl'] .pfeil {
+  transform: scaleX(-1);
+}
+
+.fehler {
+  margin: 0 0 12px;
+  color: var(--rot);
+  font-size: 14px;
+}
+
+.fehler:empty {
+  display: none;
+}
+
+.knopf-gefahr {
+  margin-top: 10px;
+  background: transparent;
+  color: var(--rot);
+}
+
+/* Arabisch: Tacho spiegeln (niedrig rechts, hoch links) */
+[dir='rtl'] .tacho-svg {
+  transform: scaleX(-1);
 }
 
 input.ungueltig {
@@ -336,7 +406,7 @@ input.ungueltig {
 
 .ergebnis small {
   display: block;
-  text-align: right;
+  text-align: end;
   color: var(--text-leise);
 }
 

@@ -1,7 +1,19 @@
 import './style.css';
-import { GERAETE } from './geraete.js';
-import { t, uebersetzeSeite } from './i18n.js';
+import { SPRACHEN } from './sprachen/index.js';
+import { t, uebersetzeSeite, setzeSprache, erkenneSprache, aktuelleSprache } from './i18n.js';
 import { erstelleTacho } from './tacho.js';
+import {
+  daten,
+  speichere,
+  neueId,
+  alleGeraete,
+  findeGeraet,
+  speichereGeraet,
+  loescheGeraet,
+  setzeZurueck,
+  MAX_WATT,
+  STANDARD_ICON,
+} from './daten.js';
 import {
   berechneKwh,
   berechneKosten,
@@ -16,27 +28,7 @@ import {
   formatDauer,
 } from './rechner.js';
 
-// ---------- Gespeicherte Daten (bleiben auf dem Gerät, auch nach dem Schließen) ----------
-
-const SPEICHER_SCHLUESSEL = 'stromi-daten-v2';
-const STANDARD_PREIS = 0.38; // €/kWh
-
-function ladeDaten() {
-  try {
-    const d = JSON.parse(localStorage.getItem(SPEICHER_SCHLUESSEL));
-    if (d && Array.isArray(d.aktiv) && d.preis > 0) return d;
-  } catch {
-    // kaputte Daten -> neu anfangen
-  }
-  return { preis: STANDARD_PREIS, aktiv: [] };
-}
-
-const daten = ladeDaten();
 let ergebnis = null; // Ergebnis der letzten Berechnung (oder null)
-
-function speichere() {
-  localStorage.setItem(SPEICHER_SCHLUESSEL, JSON.stringify(daten));
-}
 
 // ---------- Kurzschreibweise für Elemente ----------
 
@@ -51,62 +43,64 @@ function neu(tag, klasse, text) {
 
 const setzeTacho = erstelleTacho($('tacho'));
 
-// ---------- Geräte hinzufügen / entfernen ----------
+/** Eine Zeile für ein Gerät (Icon, Name, Unterzeile) – wird in mehreren Listen benutzt. */
+function geraeteZeile(geraet, unterzeile = formatWatt(geraet.watt)) {
+  const li = neu('li', 'eintrag');
+  li.append(neu('span', 'eintrag-icon', geraet.icon));
+  const text = neu('div', 'eintrag-text');
+  text.append(neu('strong', '', geraet.name), neu('small', '', unterzeile));
+  li.append(text);
+  return li;
+}
+
+// ---------- Laufende Geräte ----------
 
 function fuegeGeraetHinzu(geraet) {
-  daten.aktiv.push({
-    uid: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
-    id: geraet.id,
-    name: geraet.name,
-    icon: geraet.icon,
-    watt: geraet.watt,
-  });
+  daten.aktiv.push({ uid: neueId(), id: geraet.id });
   speichere();
   wurdeGeaendert();
 }
 
 function entferneGeraet(uid) {
-  daten.aktiv = daten.aktiv.filter((g) => g.uid !== uid);
+  daten.aktiv = daten.aktiv.filter((a) => a.uid !== uid);
   speichere();
   wurdeGeaendert();
 }
 
-/** Eine Zeile für ein Gerät (Icon, Name, Watt) – wird in mehreren Listen benutzt. */
-function geraeteZeile(geraet) {
-  const li = neu('li', 'eintrag');
-  li.append(neu('span', 'eintrag-icon', geraet.icon));
-  const text = neu('div', 'eintrag-text');
-  text.append(neu('strong', '', geraet.name), neu('small', '', formatWatt(geraet.watt)));
-  li.append(text);
-  return li;
+/** Laufende Geräte mit aktuellen Daten (Name in der gewählten Sprache, angepasste Watt). */
+function laufendeGeraete() {
+  return daten.aktiv
+    .map((a) => ({ uid: a.uid, geraet: findeGeraet(a.id) }))
+    .filter((a) => a.geraet);
 }
 
 function zeigeAktiveGeraete() {
   const liste = $('aktiv');
   liste.replaceChildren();
-  for (const geraet of daten.aktiv) {
+  const laufend = laufendeGeraete();
+  for (const { uid, geraet } of laufend) {
     const li = geraeteZeile(geraet);
     const x = neu('button', 'loeschen', '✕');
     x.type = 'button';
     x.setAttribute('aria-label', t('aktiv.entfernen', { name: geraet.name }));
-    x.addEventListener('click', () => entferneGeraet(geraet.uid));
+    x.addEventListener('click', () => entferneGeraet(uid));
     li.append(x);
     liste.append(li);
   }
-  $('aktiv-leer').hidden = daten.aktiv.length > 0;
+  $('aktiv-leer').hidden = laufend.length > 0;
 }
 
 // ---------- Suche ----------
 
 function zeigeTreffer() {
-  const suchtext = $('suche').value.trim().toLowerCase();
+  const suchtext = $('suche').value.trim().toLocaleLowerCase();
   const treffer = $('treffer');
   treffer.replaceChildren();
   if (!suchtext) {
     treffer.hidden = true;
     return;
   }
-  const gefunden = GERAETE.filter((g) => g.name.toLowerCase().includes(suchtext));
+  const gefunden = alleGeraete().filter((g) => g.name.toLocaleLowerCase().includes(suchtext));
   if (gefunden.length === 0) {
     treffer.append(neu('li', 'treffer-leer', t('suche.keine')));
   }
@@ -132,11 +126,10 @@ function zeigeTreffer() {
 function oeffneAuswahl() {
   const liste = $('auswahl-liste');
   liste.replaceChildren();
-  for (const geraet of GERAETE) {
+  for (const geraet of alleGeraete()) {
     const li = geraeteZeile(geraet);
     li.classList.add('waehlbar');
-    const plus = neu('span', 'auswahl-plus', '＋');
-    li.append(plus);
+    li.append(neu('span', 'auswahl-plus', '＋'));
     li.addEventListener('click', () => {
       fuegeGeraetHinzu(geraet);
       li.classList.add('hinzugefuegt');
@@ -164,14 +157,19 @@ function zeigeDauerBis() {
 // ---------- Berechnen ----------
 
 function berechne() {
-  if (daten.aktiv.length === 0) {
+  const laufend = laufendeGeraete();
+  if (laufend.length === 0) {
     $('meldung').textContent = t('fehler.keineGeraete');
     return;
   }
   const uhrzeit = $('bis').value || standardUhrzeit();
   const minuten = minutenBis(uhrzeit);
   zeigeDauerBis();
-  const posten = daten.aktiv.map((g) => ({ ...g, kwh: berechneKwh(g.watt, minuten) }));
+  const posten = laufend.map(({ geraet }) => ({
+    id: geraet.id,
+    watt: geraet.watt,
+    kwh: berechneKwh(geraet.watt, minuten),
+  }));
   const watt = posten.reduce((s, p) => s + p.watt, 0);
   const kwh = posten.reduce((s, p) => s + p.kwh, 0);
 
@@ -226,13 +224,14 @@ function oeffneRechenweg() {
     const e = ergebnis;
     // Im Rechenweg immer 3 Nachkommastellen, damit man die Rechnung nachvollziehen kann.
     const kwh3 = (wert) => formatZahl(wert, 3) + ' kWh';
-    const min = `${formatZahl(e.minuten, 0)} min`;
+    const min = `${formatZahl(e.minuten, 0)} ${t('einheit.min')}`;
     inhalt.append(
       zeile(t('rechenweg.formel'), 'formel'),
       zeile(t('rechenweg.zeit', { zeit: e.uhrzeit, dauer: min, stunden: formatZahl(e.minuten / 60, 3) })),
     );
     for (const p of e.posten) {
-      inhalt.append(zeile(`${p.icon} ${p.name}: ${formatZahl(p.watt, 0)} W × ${min} ÷ 60 ÷ 1000 = ${kwh3(p.kwh)}`));
+      const g = findeGeraet(p.id) ?? { icon: STANDARD_ICON, name: '?' };
+      inhalt.append(zeile(`${g.icon} ${g.name}: ${formatZahl(p.watt, 0)} W × ${min} ÷ 60 ÷ 1000 = ${kwh3(p.kwh)}`));
     }
     const summeText = e.posten.map((p) => formatZahl(p.kwh, 3)).join(' + ');
     inhalt.append(
@@ -244,7 +243,27 @@ function oeffneRechenweg() {
   $('dlg-rechenweg').showModal();
 }
 
-// ---------- Einstellungen ----------
+// ---------- Einstellungen: Sprache ----------
+
+function zeigeSprachauswahl() {
+  const auswahl = $('sprache');
+  auswahl.replaceChildren();
+  for (const s of SPRACHEN) {
+    const option = neu('option', '', s.name);
+    option.value = s.code;
+    auswahl.append(option);
+  }
+  auswahl.value = aktuelleSprache();
+}
+
+function aendereSprache() {
+  daten.sprache = $('sprache').value;
+  speichere();
+  setzeSprache(daten.sprache);
+  zeigeAlles();
+}
+
+// ---------- Einstellungen: Strompreis ----------
 
 function aenderePreis() {
   const preis = leseZahl($('preis').value);
@@ -253,6 +272,89 @@ function aenderePreis() {
   if (!gueltig || preis === daten.preis) return;
   daten.preis = preis;
   speichere();
+  wurdeGeaendert();
+}
+
+// ---------- Einstellungen: Geräteliste ----------
+
+function zeigeGeraeteListe() {
+  const liste = $('geraete-liste');
+  liste.replaceChildren();
+  for (const geraet of alleGeraete()) {
+    let unterzeile = formatWatt(geraet.watt);
+    if (geraet.eigen) unterzeile += ' · ' + t('geraet.eigenes');
+    else if (geraet.watt !== geraet.original) unterzeile += ' · ' + t('geraet.angepasst');
+    const li = geraeteZeile(geraet, unterzeile);
+    li.classList.add('waehlbar');
+    li.append(neu('span', 'pfeil', '›'));
+    li.addEventListener('click', () => oeffneGeraetDialog(geraet.id));
+    liste.append(li);
+  }
+}
+
+let bearbeiteteId = null; // null = neues Gerät
+
+function oeffneGeraetDialog(id = null) {
+  bearbeiteteId = id;
+  const geraet = id ? findeGeraet(id) : null;
+  const eingebaut = geraet && !geraet.eigen;
+
+  $('geraet-titel').textContent = t(geraet ? 'geraet.titelBearbeiten' : 'geraet.titelNeu');
+  $('geraet-name').value = geraet?.name ?? '';
+  $('geraet-icon').value = geraet?.icon ?? '';
+  $('geraet-watt').value = geraet?.watt ?? '';
+  // Bei eingebauten Geräten kann man nur die Watt-Zahl ändern.
+  $('geraet-name').disabled = eingebaut;
+  $('geraet-icon').disabled = eingebaut;
+  $('geraet-zurueck').hidden = !(eingebaut && geraet.watt !== geraet.original);
+  $('geraet-loeschen').hidden = !geraet?.eigen;
+  $('geraet-fehler').textContent = '';
+  $('dlg-geraet').showModal();
+}
+
+/** Nimmt nur das erste Zeichen (Emoji) aus dem Symbol-Feld. */
+function erstesZeichen(text) {
+  const eingabe = text.trim();
+  if (!eingabe) return STANDARD_ICON;
+  if (window.Intl?.Segmenter) {
+    return new Intl.Segmenter().segment(eingabe)[Symbol.iterator]().next().value.segment;
+  }
+  return Array.from(eingabe)[0];
+}
+
+function speichereGeraetDialog(event) {
+  event.preventDefault();
+  const name = $('geraet-name').value.trim();
+  const watt = Math.round(leseZahl($('geraet-watt').value));
+  if (!name) {
+    $('geraet-fehler').textContent = t('geraet.fehlerName');
+    return;
+  }
+  if (!(watt >= 1 && watt <= MAX_WATT)) {
+    $('geraet-fehler').textContent = t('geraet.fehlerWatt');
+    return;
+  }
+  speichereGeraet({ id: bearbeiteteId, name, icon: erstesZeichen($('geraet-icon').value), watt });
+  $('dlg-geraet').close();
+  nachGeraeteAenderung();
+}
+
+function loescheGeraetDialog() {
+  const geraet = findeGeraet(bearbeiteteId);
+  if (!geraet || !confirm(t('geraet.loeschenFrage', { name: geraet.name }))) return;
+  loescheGeraet(bearbeiteteId);
+  $('dlg-geraet').close();
+  nachGeraeteAenderung();
+}
+
+function setzeGeraetZurueck() {
+  setzeZurueck(bearbeiteteId);
+  $('dlg-geraet').close();
+  nachGeraeteAenderung();
+}
+
+function nachGeraeteAenderung() {
+  zeigeGeraeteListe();
   wurdeGeaendert();
 }
 
@@ -265,10 +367,25 @@ function wechsleAnsicht() {
   $('ansicht-verlauf').hidden = !zeigeVerlauf;
 }
 
+// ---------- Alles (neu) anzeigen, z. B. nach Sprachwechsel ----------
+
+function zeigeAlles() {
+  uebersetzeSeite();
+  $('uebersetzung-hinweis').hidden = aktuelleSprache() === 'de';
+  $('sprache').value = aktuelleSprache();
+  $('preis').value = formatZahl(daten.preis, 4);
+  $('suche').value = '';
+  zeigeTreffer();
+  zeigeAktiveGeraete();
+  zeigeDauerBis();
+  zeigeErgebnis();
+  zeigeGeraeteListe();
+}
+
 // ---------- Start ----------
 
-uebersetzeSeite();
-$('preis').value = formatZahl(daten.preis, 4);
+setzeSprache(daten.sprache ?? erkenneSprache());
+zeigeSprachauswahl();
 $('bis').value = standardUhrzeit();
 
 $('suche').addEventListener('input', zeigeTreffer);
@@ -282,21 +399,24 @@ $('rechenweg').addEventListener('click', oeffneRechenweg);
 $('zahnrad').addEventListener('click', () => $('dlg-einstellungen').showModal());
 $('eco').addEventListener('click', () => $('dlg-eco').showModal());
 $('menu').addEventListener('click', wechsleAnsicht);
+$('sprache').addEventListener('change', aendereSprache);
 $('preis').addEventListener('input', aenderePreis);
 $('preis').addEventListener('blur', () => {
   $('preis').value = formatZahl(daten.preis, 4);
   $('preis').classList.remove('ungueltig');
 });
+$('neues-geraet').addEventListener('click', () => oeffneGeraetDialog(null));
+$('geraet-form').addEventListener('submit', speichereGeraetDialog);
+$('geraet-loeschen').addEventListener('click', loescheGeraetDialog);
+$('geraet-zurueck').addEventListener('click', setzeGeraetZurueck);
 
-// Alle Fenster: "Fertig" schließt, Tippen auf den dunklen Hintergrund auch
+// Alle Fenster: oberer Knopf schließt, Tippen auf den dunklen Hintergrund auch
 document.querySelectorAll('dialog').forEach((dlg) => {
   dlg.querySelector('.fenster-zu').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => e.target === dlg && dlg.close());
 });
 
-// "noch X h Y min" jede Minute aktualisieren
+// "noch X h Y min" regelmäßig aktualisieren
 setInterval(zeigeDauerBis, 30000);
 
-zeigeAktiveGeraete();
-zeigeDauerBis();
-zeigeErgebnis();
+zeigeAlles();

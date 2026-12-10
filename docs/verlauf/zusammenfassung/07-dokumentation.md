@@ -13,3 +13,5 @@
 **Entschieden:** Für die Commits nehmen wir Platzhalter-Angaben: **„Stromi Team“ / stromi-team@example.com** (reservierte Beispiel-Adresse, gehört niemandem).
 
 **Erster Upload zu GitHub:** Der Push hat geklappt, die Anmeldung lief einmalig über den Browser. Damit wird der Token nicht mehr gebraucht. Der automatische Build war erfolgreich, die Veröffentlichung noch nicht, weil GitHub Pages im Repo erst eingeschaltet werden muss (*Settings → Pages → Source: GitHub Actions*).
+
+**Nach dem Einschalten:** Der nächste Lauf war erfolgreich. Stromi ist online unter **https://baumdoppelbaum.github.io/stromi/** 🎉

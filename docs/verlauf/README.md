@@ -24,4 +24,5 @@ Hinweise zum Wortlaut:
 | 04 | Version 0.1 – erster Rechner | [04](wortlaut/04-version-0-1.md) | [04](zusammenfassung/04-version-0-1.md) |
 | 05 | Skizzen, Design und Sprachen | [05](wortlaut/05-design.md) | [05](zusammenfassung/05-design.md) |
 | 06 | Version 0.2 – neue Startseite | [06](wortlaut/06-version-0-2.md) | [06](zusammenfassung/06-version-0-2.md) |
-| 07 | Dokumentation | [07](wortlaut/07-dokumentation.md) | [07](zusammenfassung/07-dokumentation.md) |
+| 07 | Dokumentation und erster Upload | [07](wortlaut/07-dokumentation.md) | [07](zusammenfassung/07-dokumentation.md) |
+| 08 | Version 0.3 – Einstellungen, 16 Sprachen, Geräteliste | [08](wortlaut/08-version-0-3.md) | [08](zusammenfassung/08-version-0-3.md) |

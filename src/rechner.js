@@ -72,9 +72,11 @@ export function formatWatt(watt) {
 export function formatDauer(minuten) {
   const h = Math.floor(minuten / 60);
   const m = minuten % 60;
-  if (h === 0) return `${m} min`;
-  if (m === 0) return `${h} h`;
-  return `${h} h ${m} min`;
+  const hText = `${formatZahl(h, 0)} ${t('einheit.h')}`;
+  const mText = `${formatZahl(m, 0)} ${t('einheit.min')}`;
+  if (h === 0) return mText;
+  if (m === 0) return hText;
+  return `${hText} ${mText}`;
 }
 
 export function stufeText(watt) {

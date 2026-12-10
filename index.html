@@ -107,6 +107,14 @@
         <h2 data-i18n="einstellungen.titel"></h2>
         <button class="fenster-zu" type="button" data-i18n="knopf.schliessen"></button>
       </div>
+      <!-- Sprache -->
+      <label class="feld">
+        <span data-i18n="einstellungen.sprache"></span>
+        <select id="sprache"></select>
+      </label>
+      <p id="uebersetzung-hinweis" class="leise klein" data-i18n="einstellungen.uebersetzung"></p>
+
+      <!-- Strompreis -->
       <label class="feld">
         <span data-i18n="einstellungen.preis"></span>
         <div class="eingabe-einheit">
@@ -115,7 +123,40 @@
         </div>
       </label>
       <p class="leise klein" data-i18n="einstellungen.preisHinweis"></p>
-      <p class="leise klein" data-i18n="einstellungen.bald"></p>
+
+      <!-- Geräteliste -->
+      <h3 class="abschnitt" data-i18n="einstellungen.geraete"></h3>
+      <p class="leise klein" data-i18n="einstellungen.geraeteHinweis"></p>
+      <ul id="geraete-liste" class="liste"></ul>
+      <button id="neues-geraet" class="knopf knopf-zweit" type="button">＋ <span data-i18n="einstellungen.neuesGeraet"></span></button>
+    </dialog>
+
+    <!-- Gerät anlegen / bearbeiten -->
+    <dialog id="dlg-geraet" class="fenster">
+      <div class="fenster-kopf">
+        <h2 id="geraet-titel"></h2>
+        <button class="fenster-zu" type="button" data-i18n="geraet.abbrechen"></button>
+      </div>
+      <form id="geraet-form" novalidate>
+        <label class="feld">
+          <span data-i18n="geraet.name"></span>
+          <input id="geraet-name" type="text" maxlength="40" autocomplete="off" />
+        </label>
+        <div class="zeile">
+          <label class="feld feld-schmal">
+            <span data-i18n="geraet.symbol"></span>
+            <input id="geraet-icon" type="text" maxlength="8" autocomplete="off" placeholder="🔌" />
+          </label>
+          <label class="feld">
+            <span data-i18n="geraet.watt"></span>
+            <input id="geraet-watt" type="number" inputmode="numeric" min="1" max="20000" step="1" />
+          </label>
+        </div>
+        <p id="geraet-fehler" class="fehler" role="alert"></p>
+        <button class="knopf" type="submit" data-i18n="geraet.speichern"></button>
+        <button id="geraet-zurueck" class="knopf knopf-zweit" type="button" data-i18n="geraet.zuruecksetzen"></button>
+        <button id="geraet-loeschen" class="knopf knopf-gefahr" type="button" data-i18n="geraet.loeschen"></button>
+      </form>
     </dialog>
 
     <dialog id="dlg-eco" class="fenster">
