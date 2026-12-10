@@ -15,6 +15,7 @@ wie viel Strom das war und was es gekostet hat.
 
 | Dokument | Inhalt |
 |---|---|
+| [`docs/journal-kurz.md`](docs/journal-kurz.md) | Ganz kurze Fassung fürs Journal: ein Absatz und 4 Screenshots |
 | [`docs/journal-zusammenfassung.md`](docs/journal-zusammenfassung.md) | Kurze Zusammenfassung der Entwicklung (fürs Journal) |
 | [`docs/projektverlauf-gesamt.md`](docs/projektverlauf-gesamt.md) | Alle Anfragen und Antworten wörtlich, mit Screenshots, in einem Dokument |
 | [`docs/verlauf/`](docs/verlauf/) | Derselbe Verlauf in einzelnen Schritten, wörtlich und zusammengefasst |
