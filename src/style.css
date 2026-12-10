@@ -290,6 +290,27 @@ input.ungueltig {
   max-width: 140px;
 }
 
+.bis-zeile[hidden] {
+  display: none;
+}
+
+#zeile-dauer {
+  gap: 6px;
+}
+
+.bis-zeile .dauer-feld {
+  inline-size: 64px;
+  text-align: center;
+}
+
+#dauer-ende {
+  margin-inline-start: 6px;
+}
+
+.zeit-umschalter {
+  max-width: 320px;
+}
+
 /* ---------- Gerätelisten ---------- */
 
 .liste {
@@ -719,6 +740,105 @@ input.ungueltig {
   border-radius: 10px;
   background: color-mix(in srgb, var(--eco) 15%, transparent);
   font-weight: 600;
+}
+
+/* ---- Deine Auswertung ---- */
+#eco-inhalt .umschalter {
+  margin: 8px 0 4px;
+}
+
+.unterabschnitt {
+  margin: 18px 0 2px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-leise);
+}
+
+.auswertung-kopf {
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+
+.fresser-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fresser {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.fresser-text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.fresser-text p {
+  margin: 4px 0 0;
+}
+
+.fresser-zeile {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 4px;
+}
+
+.fresser-prozent {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-balken {
+  flex: 1;
+  block-size: 10px;
+  border-radius: 5px;
+  background: var(--feld);
+  overflow: hidden;
+}
+
+.mini-balken-wert {
+  block-size: 100%;
+  border-radius: 5px;
+  background: var(--eco);
+}
+
+.mini-balken.laeuft .mini-balken-wert {
+  opacity: 0.5;
+}
+
+.trend {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.trend-zeile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.trend-kw {
+  inline-size: 56px;
+  color: var(--text-leise);
+}
+
+.trend-wert {
+  inline-size: 78px;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.auffaellig {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, #ffd60a 22%, transparent);
 }
 
 .woche-urteil {

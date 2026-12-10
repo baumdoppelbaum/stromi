@@ -17,17 +17,51 @@ Grundformel wie überall in Stromi: `kWh = Watt × Minuten ÷ 60 ÷ 1000`, `€ 
 | 💨 Vape | nicht ewig am Ladekabel lassen (und am besten gar nicht dampfen) | 1 Stunde weniger laden pro Tag | Elf Bar 5 W: 5 × 60 ÷ 60 ÷ 1000 × 365 = **1,83 kWh = 0,69 €/Jahr** |
 | 🍟 Airfryer | Airfryer statt Backofen für kleine Portionen | 3× pro Woche 20 min Airfryer statt 30 min Backofen (3.000 W, mit Vorheizen) | Ninja 2.400 W: (3.000 × 30 − 2.400 × 20) ÷ 60 ÷ 1000 × 156 = **109,2 kWh = 41,50 €/Jahr** |
 
-**Welche Tipps erscheinen?** Die zu den Geräten, die gerade laufen oder diese Woche im Verlauf vorkommen.
-Pro Kategorie zählt das Gerät mit der höchsten Leistung. Gibt es keine, erscheinen alle 7 Tipps mit
-„andere Marke“ (Durchschnitt).
+**Welche Tipps erscheinen?** Die zu den Geräten, die gerade laufen oder im gewählten Zeitraum im Verlauf
+vorkommen. Pro Kategorie zählt das Gerät mit der höchsten Leistung. Gibt es keine, erscheinen alle 7 Tipps mit
+„andere Marke“ (Durchschnitt). Die Tipps sind nach der größten Einsparung sortiert.
+
+### Mit deiner echten Nutzung (ab v0.7)
+
+Gibt es im gewählten Zeitraum Verlaufsdaten für die Kategorie, rechnet der Tipp mit **deiner** Nutzung statt mit
+der festen Annahme oben. `mal pro Woche = Anzahl ÷ Tage × 7`, `Minuten pro Tag = Laufzeit ÷ Tage`.
+
+| Gerät | Rechnung mit echter Nutzung | Beispiel |
+|---|---|---|
+| 🫖 Wasserkocher | jedes Mal 1,5 min kürzer: W × 1,5 min × mal/Woche × 52 | 2.400 W, 2,75×/Woche: 0,06 kWh × 2,75 × 52 = **8,58 kWh** |
+| 📺 Fernseher | halb so lange, höchstens 1 h weniger am Tag: W × weniger × 365 | 79 W, 2 h 15 min/Tag → 1 h weniger: **28,84 kWh** |
+| 🍲 Mikrowelle | was du schon sparst: (1.500 W × 10 min − W × 3 min) × mal/Woche × 52 | 1.500 W, 5,5×/Woche: 0,175 kWh × 5,5 × 52 = **50,05 kWh** |
+| 🧹 Staubsauger | halb so lange, höchstens 10 min weniger pro Woche: W × weniger × 52 | 890 W, 2 h 25 min/Woche → 10 min: **7,71 kWh** |
+| 💨 Vape | halb so lange, höchstens 1 h weniger am Tag: W × weniger × 365 | 12 W, 24 min/Tag → 12 min: **0,876 kWh** |
+| 🍟 Airfryer | was du schon sparst: (3.000 W × 30 min − W × 20 min) × mal/Woche × 52 | 2.400 W, 4,25×/Woche: 0,7 kWh × 4,25 × 52 = **154,7 kWh** |
+| 📱 Handy | bleibt bei der festen Annahme (Standby hängt nicht von der Ladezeit ab) | |
+
+## Deine Auswertung (ab v0.7)
+
+Alles wird **auf dem Gerät** aus dem gespeicherten Verlauf gerechnet, nichts wird verschickt (Code: `auswertung()`
+in [`src/eco.js`](../src/eco.js)).
+
+| Teil | Wie es berechnet wird |
+|---|---|
+| Zeitraum | **Diese Woche:** Montag 0:00 bis Ende der letzten Berechnung · **4 Wochen:** die 28 Tage davor bis dahin · **Alles:** ab dem ersten Eintrag |
+| Größte Stromfresser | kWh je Gerät im Zeitraum, Anteil am Gesamtverbrauch, die 3 größten. Balken = im Verhältnis zum größten |
+| Wie oft / wie lange | Anzahl der Einträge mit diesem Gerät, durchschnittliche Laufzeit; ab 14 Tagen Zeitraum auch „× pro Woche“ |
+| Wann am meisten | Jeder Eintrag wird stundenweise auf Wochentage und Tageszeiten verteilt: morgens 6–12, mittags/nachmittags 12–18, abends 18–22, nachts 22–6 Uhr |
+| Auffällig | Ein Einsatz lief mindestens **3× so lange wie sonst** (Median aller Einsätze des Geräts, mind. 3 Einsätze) **und** mindestens 30 min länger. Höchstens 3, neueste zuerst |
+| Trend | kWh der letzten 4 Kalenderwochen (die laufende heller). Nimmt der Verbrauch in fertigen Wochen 2× hintereinander ab oder zu, gibt es einen Hinweis |
+| Zu wenig Daten | Wurde an weniger als 3 Tagen berechnet, erscheint statt der Auswertung ein Hinweis |
+
+Die Beispieldaten enthalten absichtlich eine Auffälligkeit (Staubsauger 3 h vor 5 Tagen), damit man die Funktion sieht.
 
 ## Wochenvergleich
 
-Diese Woche ab Montag 0:00 bis zum Ende deiner letzten Berechnung (mindestens bis jetzt), verglichen mit
+Unabhängig vom gewählten Zeitraum: diese Woche ab Montag 0:00 bis zum Ende deiner letzten Berechnung (mindestens bis jetzt), verglichen mit
 genau dem gleichen Zeitraum eine Woche vorher. Unter 3 % Unterschied gilt als „ungefähr gleich“.
 Gibt es letzte Woche keine Daten, wird nicht bewertet.
 
 ## Zum Vergleich
+
+Gerechnet wird mit dem Verbrauch im gewählten Zeitraum.
 
 | Vergleich | Annahme |
 |---|---|

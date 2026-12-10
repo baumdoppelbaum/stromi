@@ -52,13 +52,24 @@
             <p id="tacho-stufe" class="tacho-stufe" data-i18n="tacho.hinweis"></p>
           </div>
 
-          <label class="feld">
+          <div class="feld">
             <span data-i18n="bis.label"></span>
-            <div class="bis-zeile">
-              <input id="bis" type="time" />
+            <div class="umschalter zeit-umschalter" role="tablist">
+              <button id="zeit-bis" type="button" role="tab" data-i18n="bis.modusBis"></button>
+              <button id="zeit-dauer" type="button" role="tab" data-i18n="bis.modusDauer"></button>
+            </div>
+            <div id="zeile-bis" class="bis-zeile">
+              <input id="bis" type="time" data-i18n-label="bis.modusBis" />
               <span id="bis-dauer" class="leise"></span>
             </div>
-          </label>
+            <div id="zeile-dauer" class="bis-zeile" hidden>
+              <input id="dauer-h" class="dauer-feld" data-i18n-label="einheit.h" type="number" inputmode="numeric" min="0" max="99" value="1" />
+              <span data-i18n="einheit.h"></span>
+              <input id="dauer-min" class="dauer-feld" data-i18n-label="einheit.min" type="number" inputmode="numeric" min="0" max="59" step="5" value="0" />
+              <span data-i18n="einheit.min"></span>
+              <span id="dauer-ende" class="leise"></span>
+            </div>
+          </div>
 
           <div id="ergebnis" class="ergebnis" hidden>
             <span id="ergebnis-titel"></span>

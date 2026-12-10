@@ -163,6 +163,41 @@ function standardUhrzeit() {
 function zeigeDauerBis() {
   const uhrzeit = $('bis').value;
   $('bis-dauer').textContent = uhrzeit ? t('bis.dauer', { dauer: formatDauer(minutenBis(uhrzeit)) }) : '';
+  const minuten = leseDauer();
+  $('dauer-ende').textContent = minuten ? '→ ' + t('ergebnis.bis', { zeit: uhrzeitIn(minuten) }) : '';
+}
+
+/** Uhrzeit (z. B. "22:15") in so vielen Minuten ab jetzt */
+function uhrzeitIn(minuten) {
+  return new Date(Date.now() + minuten * 60000).toTimeString().slice(0, 5);
+}
+
+/** Dauer aus den Feldern "h" und "min" in Minuten, oder null wenn ungültig (0 oder zu groß) */
+function leseDauer() {
+  const h = $('dauer-h').value === '' ? 0 : Number($('dauer-h').value);
+  const m = $('dauer-min').value === '' ? 0 : Number($('dauer-min').value);
+  if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || m < 0 || h > 99 || m > 59) return null;
+  const minuten = h * 60 + m;
+  return minuten > 0 ? minuten : null;
+}
+
+/** Umschalten zwischen "bis Uhrzeit" und "Dauer" */
+function zeigeZeitModus() {
+  const dauer = daten.zeitModus === 'dauer';
+  $('zeit-bis').classList.toggle('aktiv', !dauer);
+  $('zeit-dauer').classList.toggle('aktiv', dauer);
+  $('zeit-bis').setAttribute('aria-selected', !dauer);
+  $('zeit-dauer').setAttribute('aria-selected', dauer);
+  $('zeile-bis').hidden = dauer;
+  $('zeile-dauer').hidden = !dauer;
+}
+
+function setzeZeitModus(modus) {
+  if (daten.zeitModus === modus) return;
+  daten.zeitModus = modus;
+  speichere();
+  zeigeZeitModus();
+  wurdeGeaendert();
 }
 
 // ---------- Berechnen ----------
@@ -173,8 +208,19 @@ function berechne() {
     $('meldung').textContent = t('fehler.keineGeraete');
     return;
   }
-  const uhrzeit = $('bis').value || standardUhrzeit();
-  const minuten = minutenBis(uhrzeit);
+  let uhrzeit;
+  let minuten;
+  if (daten.zeitModus === 'dauer') {
+    minuten = leseDauer();
+    if (!minuten) {
+      $('meldung').textContent = t('fehler.dauer');
+      return;
+    }
+    uhrzeit = uhrzeitIn(minuten);
+  } else {
+    uhrzeit = $('bis').value || standardUhrzeit();
+    minuten = minutenBis(uhrzeit);
+  }
   zeigeDauerBis();
   const posten = laufend.map(({ geraet }) => ({
     id: geraet.id,
@@ -435,10 +481,15 @@ $('bis').value = standardUhrzeit();
 
 $('suche').addEventListener('input', zeigeTreffer);
 $('plus').addEventListener('click', oeffneAuswahl);
-$('bis').addEventListener('input', () => {
-  zeigeDauerBis();
-  wurdeGeaendert();
-});
+for (const id of ['bis', 'dauer-h', 'dauer-min']) {
+  $(id).addEventListener('input', () => {
+    zeigeDauerBis();
+    wurdeGeaendert();
+  });
+}
+$('zeit-bis').addEventListener('click', () => setzeZeitModus('bis'));
+$('zeit-dauer').addEventListener('click', () => setzeZeitModus('dauer'));
+zeigeZeitModus();
 $('berechnen').addEventListener('click', berechne);
 $('rechenweg').addEventListener('click', oeffneRechenweg);
 $('zahnrad').addEventListener('click', () => $('dlg-einstellungen').showModal());

@@ -8,6 +8,7 @@
 //   eigene: [{ id, name, icon, watt }],   selbst angelegte Geräte
 //   watt:   { 'fernseher-lg': 80, ... }   angepasste Watt-Zahlen eingebauter Geräte
 //   verlauf: [...]                        gespeicherte Berechnungen (siehe verlauf.js)
+//   zeitModus: 'bis' | 'dauer'            Zeit als Uhrzeit oder als Dauer eingeben
 // }
 
 import { GERAETE } from './geraete.js';
@@ -32,6 +33,7 @@ function lade() {
     eigene: Array.isArray(d.eigene) ? d.eigene : [],
     watt: d.watt && typeof d.watt === 'object' ? d.watt : {},
     verlauf: Array.isArray(d.verlauf) ? d.verlauf : [],
+    zeitModus: d.zeitModus === 'dauer' ? 'dauer' : 'bis', // "bis Uhrzeit" oder "Dauer"
   };
 }
 

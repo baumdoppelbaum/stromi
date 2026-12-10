@@ -187,6 +187,17 @@ export function ladeBeispieldaten(jetzt = new Date()) {
       });
     }
   }
+  // Eine Auffälligkeit für die eco Hilfe: vor 5 Tagen lief der Staubsauger 3 Stunden (vergessen auszuschalten?)
+  const sauger = GERAETE.find((g) => g.id === 'staubsauger-bosch');
+  const start = +plusTage(heute, -5) + 15 * 60 * MINUTE;
+  daten.verlauf.push({
+    id: neueId(),
+    start,
+    ende: start + 180 * MINUTE,
+    preis: daten.preis,
+    posten: [{ id: sauger.id, name: sauger.marke, icon: sauger.icon, watt: sauger.watt }],
+    beispiel: true,
+  });
   speichere();
 }
 

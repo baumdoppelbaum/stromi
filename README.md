@@ -30,6 +30,8 @@ Kosten (€)    = Energie (kWh) × Strompreis (€/kWh)
 Beispiel: Wasserkocher mit 2000 W, 6 Minuten (= 0,1 h) bei 0,38 €/kWh
 → 2000 × 0,1 ÷ 1000 = **0,2 kWh** → 0,2 × 0,38 = **0,08 €**
 
+Wie lange die Geräte laufen, gibst du entweder als **Uhrzeit** („bis 22:00“) oder als **Dauer** („1 h 30 min“) ein.
+
 ## Verlauf
 
 Jedes „berechnen“ wird automatisch im Verlauf gespeichert (☰ oben links). Dort zeigt ein Säulendiagramm den
@@ -45,9 +47,19 @@ Verbrauch pro Tag oder pro Woche. Die Farben bedeuten (pro Tag, bei Wochen × 7)
 
 ## eco Hilfe
 
-Der türkise Knopf **eco Hilfe** zeigt Spartipps zu deinen Geräten – mit ausgerechneter Einsparung pro Jahr –,
-einen Wochenvergleich, anschauliche Vergleiche (Handy-Ladungen, Stunden Fernsehen, km E-Auto) und ein
-**Strom-Quiz** mit 5 Fragen. Annahmen und Rechenwege: [`docs/eco-tipps.md`](docs/eco-tipps.md)
+Der türkise Knopf **eco Hilfe** wertet deinen gespeicherten Verlauf aus – komplett auf dem Gerät, nichts wird
+verschickt:
+
+- **Deine Auswertung** (diese Woche / 4 Wochen / alles): größte Stromfresser mit Balken, wie oft und wie lange
+  du sie nutzt, an welchem Wochentag und zu welcher Tageszeit du am meisten verbrauchst, Auffälligkeiten
+  (z. B. ein Gerät lief viel länger als sonst)
+- **Wochenvergleich und Trend** der letzten 4 Wochen
+- **Spartipps nach deiner echten Nutzung**, die größte Ersparnis zuerst
+- Vergleiche (Handy-Ladungen, Stunden Fernsehen, km E-Auto), allgemeine Tipps und ein **Strom-Quiz**
+
+Annahmen und Rechenwege: [`docs/eco-tipps.md`](docs/eco-tipps.md)
+
+<img src="docs/screenshots/2026-12-10-v0.7-2-iphone-auswertung.png" alt="Deine Auswertung" width="220"> <img src="docs/screenshots/2026-12-10-v0.7-5-iphone-tipps-echte-nutzung.png" alt="Spartipps nach echter Nutzung" width="220">
 
 ## Aufbau
 
@@ -62,7 +74,7 @@ einen Wochenvergleich, anschauliche Vergleiche (Handy-Ladungen, Stunden Fernsehe
 | `src/daten.js` | Speichern auf dem Gerät, Geräteliste (eigene Geräte, angepasste Watt) |
 | `src/verlauf.js` | Verlauf speichern, Verbrauch pro Tag/Woche ausrechnen, Beispieldaten |
 | `src/verlauf-ansicht.js` | Säulendiagramm, Legende und Einträge im Verlauf |
-| `src/eco.js` | eco Hilfe: Spartipps, Einsparungen, Wochenvergleich, Quiz-Fragen |
+| `src/eco.js` | eco Hilfe: Auswertung des Verlaufs, Spartipps, Einsparungen, Wochenvergleich, Trend, Quiz-Fragen |
 | `src/eco-ansicht.js` | eco-Fenster und Quiz anzeigen |
 | `src/main.js` | Bedienung: Geräte hinzufügen, berechnen, Rechenweg, Einstellungen |
 | `src/style.css` | Aussehen (iOS-Stil, heller und dunkler Modus) |

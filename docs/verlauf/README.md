@@ -30,3 +30,4 @@ Hinweise zum Wortlaut:
 | 10 | Version 0.5 – Verlauf mit Säulendiagramm | [10](wortlaut/10-version-0-5.md) | [10](zusammenfassung/10-version-0-5.md) |
 | 11 | Version 0.6 – eco Hilfe mit Spartipps und Quiz | [11](wortlaut/11-version-0-6.md) | [11](zusammenfassung/11-version-0-6.md) |
 | 12 | Benachrichtigungen – erst mal weggelassen | [12](wortlaut/12-benachrichtigungen.md) | [12](zusammenfassung/12-benachrichtigungen.md) |
+| 13 | Version 0.7 – Auswertung aus deinen Daten, Zeiteingabe als Dauer | [13](wortlaut/13-version-0-7.md) | [13](zusammenfassung/13-version-0-7.md) |
