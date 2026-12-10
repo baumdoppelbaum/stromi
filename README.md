@@ -6,11 +6,21 @@ wie viel Strom das war und was es gekostet hat.
 
 👉 **App öffnen:** https://baumdoppelbaum.github.io/stromi/
 
-<img src="docs/screenshots/2026-12-10-v0.4-1-iphone-start.png" alt="Stromi auf dem iPhone" width="220"> <img src="docs/screenshots/2026-12-10-v0.5-1-iphone-tag.png" alt="Stromi Verlauf" width="220">
+**Version 1.0** – Abgabe am 11.12.2026 (Git-Tag [`v1.0`](https://github.com/baumdoppelbaum/stromi/tree/v1.0))
+
+<img src="docs/screenshots/2026-12-10-v0.7-1-iphone-dauer-eingabe.png" alt="Stromi auf dem iPhone" width="220"> <img src="docs/screenshots/2026-12-10-v0.5-1-iphone-tag.png" alt="Stromi Verlauf" width="220"> <img src="docs/screenshots/2026-12-10-v0.7-2-iphone-auswertung.png" alt="Stromi eco Hilfe" width="220">
 <img src="docs/screenshots/2026-12-10-v0.4-6-monitor-hell.png" alt="Stromi auf dem Monitor" width="520">
 
-Weitere Zwischenstände: [`docs/screenshots/`](docs/screenshots/) · Entwürfe: [`docs/skizzen/`](docs/skizzen/) ·
-So ist die App entstanden (Prompts und Antworten): [`docs/verlauf/`](docs/verlauf/)
+## Dokumentation
+
+| Dokument | Inhalt |
+|---|---|
+| [`docs/journal-zusammenfassung.md`](docs/journal-zusammenfassung.md) | Kurze Zusammenfassung der Entwicklung (fürs Journal) |
+| [`docs/projektverlauf-gesamt.md`](docs/projektverlauf-gesamt.md) | Alle Anfragen und Antworten wörtlich, mit Screenshots, in einem Dokument |
+| [`docs/verlauf/`](docs/verlauf/) | Derselbe Verlauf in einzelnen Schritten, wörtlich und zusammengefasst |
+| [`docs/geraeteliste.md`](docs/geraeteliste.md) | Unsere Geräteliste und welche Watt-Werte wir übernommen haben |
+| [`docs/eco-tipps.md`](docs/eco-tipps.md) | Annahmen und Rechenwege der eco Hilfe |
+| [`docs/screenshots/`](docs/screenshots/) · [`docs/skizzen/`](docs/skizzen/) | Screenshots aller Zwischenstände und unsere Entwürfe |
 
 ## Auf dem iPhone / iPad installieren
 
@@ -103,3 +113,11 @@ npm run dev
 
 Bei jedem Push auf `main` wird die App automatisch neu gebaut und auf GitHub Pages veröffentlicht
 (`.github/workflows/deploy.yml`).
+
+## Versionen und Branches
+
+| Name | Bedeutung |
+|---|---|
+| Tag `v1.0` | Die abgegebene Version (Stand 10.12.2026) – bleibt für immer unverändert |
+| Branch `main` | Die veröffentlichte App. Nur Änderungen hier landen auf https://baumdoppelbaum.github.io/stromi/ |
+| Branch `weiterentwicklung` | Hier wird weitergearbeitet. Ändert die veröffentlichte App **nicht**, bis er in `main` übernommen wird |

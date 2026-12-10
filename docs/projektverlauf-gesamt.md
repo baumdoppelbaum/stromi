@@ -1,0 +1,1090 @@
+# Stromi – Gesamter Projektverlauf
+
+Schulprojekt zum Thema **Stromverbrauch im Alltag** · entwickelt am 10.12.2026 zusammen mit der KI **Claude** (Anthropic, Claude Code)
+
+👉 App: https://baumdoppelbaum.github.io/stromi/ · Abgegebene Version: **1.0** (Git-Tag `v1.0`)
+
+Dieses Dokument enthält **alle unsere Anfragen (Prompts) wörtlich** und Claudes Antworten, Schritt für Schritt, mit Screenshots.
+Die Kurzfassung fürs Journal steht in [journal-zusammenfassung.md](journal-zusammenfassung.md), die einzelnen Schritte in [verlauf/](verlauf/).
+
+Hinweise:
+- Die Prompts stehen genau so drin, wie wir sie getippt haben (inklusive Tippfehler).
+- Lange Antworten sind an einigen Stellen gekürzt (markiert mit „gekürzt“).
+- Was Claude im Hintergrund gemacht hat (installieren, Dateien schreiben, testen), steht *kursiv in eckigen Klammern*.
+
+## Inhalt
+
+| Nr. | Schritt |
+|---|---|
+| 01 | [GitHub-Zugang und Werkzeuge](#schritt-01) |
+| 02 | [Repository und Projektidee](#schritt-02) |
+| 03 | [Planung: Plattform und Technik](#schritt-03) |
+| 04 | [Version 0.1: erster Rechner](#schritt-04) |
+| 05 | [Skizzen, Design und Sprachen](#schritt-05) |
+| 06 | [Version 0.2: neue Startseite](#schritt-06) |
+| 07 | [Dokumentation](#schritt-07) |
+| 08 | [Version 0.3: Einstellungen, 16 Sprachen, Geräteliste](#schritt-08) |
+| 09 | [Version 0.4: Echte Geräteliste und Breitbild-Ansicht](#schritt-09) |
+| 10 | [Version 0.5: Verlauf mit Säulendiagramm](#schritt-10) |
+| 11 | [Version 0.6: eco Hilfe mit Spartipps und Quiz](#schritt-11) |
+| 12 | [Benachrichtigungen: erst mal weggelassen](#schritt-12) |
+| 13 | [Version 0.7: Auswertung aus deinen Daten und Zeiteingabe als Dauer](#schritt-13) |
+| 14 | [Dauer: Standardwerte auf 0](#schritt-14) |
+| 15 | [Neue Version sofort anzeigen](#schritt-15) |
+| 16 | [Version 1.0: Abgabe](#schritt-16) |
+
+
+---
+
+<a id="schritt-01"></a>
+
+## 01 – GitHub-Zugang und Werkzeuge
+
+Datum: 10.12.2026
+
+---
+
+### Prompt 1
+
+> Wir wollen eine Webapp erstellen und diese soll auf Github versioniert werden.
+>
+> welche permissions brauchst du in dem token?
+
+#### Antwort
+
+Am besten ein **Fine-grained Personal Access Token**, das nur für dieses eine Repository gilt.
+
+**Empfohlenes Vorgehen**
+
+1. **Leg das Repository selbst auf GitHub an.** Dann braucht das Token keine Admin-Rechte.
+2. Erstell das Token unter *GitHub → Settings → Developer settings → Fine-grained tokens*:
+   - **Repository access:** *Only select repositories* → nur das neue Repo
+   - **Expiration:** zum Beispiel 30 bis 90 Tage
+
+**Repository permissions**
+
+| Permission | Stufe | Wofür |
+|---|---|---|
+| **Contents** | Read and write | Commits pushen, Branches anlegen |
+| **Metadata** | Read | Pflicht, wird automatisch gesetzt |
+| **Pull requests** | Read and write | PRs öffnen und kommentieren |
+| **Workflows** | Read and write | Nur nötig, wenn ich GitHub Actions anlege (`.github/workflows/`) |
+| **Actions** | Read | CI-Status und Logs lesen, wenn ein Build fehlschlägt |
+| **Issues** | Read and write | Optional, falls wir mit Issues arbeiten |
+| **Pages** | Read and write | Optional, nur für ein Deployment auf GitHub Pages |
+
+**Administration** sollte ich nicht bekommen. Sie wäre nur nötig, wenn ich das Repo selbst anlegen soll. Dann müsste das Token aber auch Zugriff auf *All repositories* haben, was deutlich mehr Rechte bedeutet.
+
+Falls du ein **classic Token** nimmst, reichen die Scopes `repo` und `workflow`. Es gilt dann aber für alle deine Repos.
+
+**Wichtig: Token nicht in den Chat kopieren.** Melde die GitHub CLI selbst in deinem Terminal an (`gh auth login`) … Danach kann ich `git` und `gh` nutzen, ohne das Token je zu sehen. Alternativ kannst du dich im Browser anmelden, ganz ohne Token.
+
+Sag mir Bescheid, wenn das Repo angelegt und `gh` angemeldet ist. Dann brauche ich noch den Repo-Namen und den geplanten Stack, zum Beispiel React/Vite, Next.js oder etwas anderes.
+
+---
+
+### Prompt 2
+
+> ok hab n token, wie wikllst den haben
+
+#### Antwort
+
+Bitte schick mir das Token nicht hier in den Chat. Melde dich damit selbst in deinem Terminal an. Das Token landet dann sicher im Windows-Anmeldespeicher, und ich kann `git` und `gh` nutzen, ohne es je zu sehen.
+
+1. Prüfen, ob die GitHub CLI installiert ist: `gh --version` (falls nicht: `winget install --id GitHub.cli`)
+2. Mit dem Token anmelden: `gh auth login` → *GitHub.com* → *HTTPS* → *Yes* → *Paste an authentication token*
+3. Kontrollieren: `gh auth status`
+
+Wenn dort „Logged in to github.com“ steht, sag Bescheid. Dazu brauche ich noch den **Repo-Namen** und den **Stack**.
+
+---
+
+### Prompt 3
+
+> installier mir alles nötige
+
+*[Claude hat geprüft, was installiert ist (nichts außer winget), und dann Git, GitHub CLI und Node.js per winget installiert.]*
+
+#### Antwort
+
+Git, die GitHub CLI und Node.js mit npm sind installiert und starten:
+
+| Tool | Version |
+|---|---|
+| Git | 2.56.1 |
+| GitHub CLI (`gh`) | 2.106.1 |
+| Node.js (LTS) | 26.15.0 |
+| npm | 11.21.3 |
+
+**Deine nächsten Schritte:** Neues Terminal öffnen, `gh auth login`, dann Name und E-Mail für Commits mit `git config --global user.name/user.email` festlegen, dann `gh auth status` prüfen.
+
+---
+
+### Prompt 4
+
+> ich hab ein finegrained token
+
+#### Antwort
+
+Ein Fine-grained Token funktioniert mit `gh auth login` genauso, du musst nichts anders machen. *(Schritt-für-Schritt-Anleitung wie oben.)*
+
+Bei Fine-grained Tokens zeigt `gh auth status` keine Scopes an, das ist normal. Achte darauf, dass das Token für das richtige Repo freigegeben ist.
+
+---
+
+### Prompt 5
+
+> will mich nicht einloggen in terminal
+
+#### Antwort
+
+Das geht auch ohne Terminal. Zwei Möglichkeiten:
+
+**Option A: Anmeldung im Browser beim ersten Push (am einfachsten).** Git für Windows bringt den **Git Credential Manager** mit. Beim ersten `git push` öffnet sich automatisch ein GitHub-Fenster. Nachteil: Das gilt nur für `git`, nicht für `gh` (keine Pull Requests, kein CI-Status).
+
+**Option B: Token als Umgebungsvariable setzen (ohne Terminal).** Über „Umgebungsvariablen für dieses Konto bearbeiten“ eine Variable `GH_TOKEN` anlegen. Das Token wird dabei unverschlüsselt im Windows-Profil gespeichert.
+
+Mein Vorschlag: **Option A**, wenn es dir nur ums Versionieren geht.
+
+---
+
+### Prompt 6
+
+> browser
+
+#### Antwort
+
+Gut, dann melden wir dich im Browser an. Beim ersten Push öffnet sich ein GitHub-Fenster, dort wählst du **„Sign in with your browser“** und klickst auf **Authorize**.
+
+Ich brauche noch: **Repo-URL** (Repo ohne README anlegen), **Name und E-Mail** für die Commits (am besten die GitHub-Noreply-Adresse) und **was für eine Webapp** es werden soll.
+
+---
+
+<a id="schritt-02"></a>
+
+## 02 – Repository und Projektidee
+
+Datum: 10.12.2026
+
+---
+
+### Prompt 7
+
+> öffne die seite
+
+*[Claude hat github.com/new im eingebauten Browser geöffnet. Es erschien die GitHub-Anmeldung.]*
+
+#### Antwort
+
+Ich habe github.com/new rechts im Browser geöffnet. Zuerst erscheint die GitHub-Anmeldung. **Melde dich dort bitte selbst an.** Passwörter darf ich nicht eingeben.
+
+Danach: Repository-Name eintragen, Public oder Private wählen, **kein** Häkchen bei README/.gitignore/License, dann **Create repository**.
+
+---
+
+### Prompt 8
+
+> ich hab schon ein repo und ein finegrained token
+
+#### Antwort
+
+Passt, dann brauchst du die Seite nicht mehr.
+
+Das Token kannst du sogar direkt verwenden. Beim ersten Push öffnet sich das Anmeldefenster des **Git Credential Manager**. Dort gibt es neben „Browser“ auch den Reiter **„Token“**. Da fügst du dein Fine-grained Token ein, ganz ohne Terminal und ohne dass ich es sehe.
+
+Ich brauche noch: Repo-Link, Name und E-Mail, und was die Webapp machen soll.
+
+---
+
+### Prompt 9
+
+> https://github.com/baumdoppelbaum/stromi
+
+*[Claude hat mit `git ls-remote` geprüft, ob das Repo erreichbar ist.]*
+
+#### Antwort
+
+Ich erreiche **baumdoppelbaum/stromi**. Es ist noch leer, ohne Branches und Commits, also können wir sauber starten. Das Token wird erst beim ersten Push abgefragt, im Fenster des Git Credential Manager unter dem Reiter **„Token“**.
+
+Jetzt fehlt nur noch: Name und E-Mail, was Stromi machen soll (der Name klingt nach Strom – Verbrauch tracken, Zählerstände, Kosten?) und der Stack.
+
+---
+
+### Prompt 10
+
+> genau wir haben ein schulprojekt mit dem thema stromverbrauch im alltag. wir wollen eine webapp erstellen die berechnen kann wie viel strom man vebraucht, in die webapp sollte man reinschreiben können, welches gerät man benutzt hat und wie lange. die webapp soll automatisch den stromverbrauch berechnnen und die kosten in euro anzeigen.
+
+*[Claude hat begonnen, ein React-Projekt anzulegen. Das wurde abgebrochen.]*
+
+---
+
+<a id="schritt-03"></a>
+
+## 03 – Planung: Plattform und Technik
+
+Datum: 10.12.2026
+
+---
+
+### Prompt 11
+
+> warte noch,
+>
+> es soll ne webapp für apple geräte werden.
+> sag mir erst mal deine empfehlung welche programmiersprache usw du verwendest
+
+#### Antwort
+
+Für Apple-Geräte empfehle ich eine **PWA (Progressive Web App)**.
+
+| | PWA (Web) | Native iOS-App (Swift) |
+|---|---|---|
+| Läuft auf | iPhone, iPad, Mac (Safari) und auch Android/Windows | nur Apple |
+| Entwickeln auf Windows | ✅ geht | ❌ braucht einen Mac mit Xcode |
+| Kosten | 0 € | 99 €/Jahr Apple-Developer-Account für den App Store |
+| Installieren | Safari → Teilen → **„Zum Home-Bildschirm“** | App Store oder TestFlight |
+| Hosting | kostenlos auf **GitHub Pages** | — |
+| Offline | ✅ möglich | ✅ |
+
+**Stack-Vorschlag:** HTML, CSS und **JavaScript** ohne Framework (klein und gut erklärbar), **Vite** als Werkzeug, `vite-plugin-pwa`, Daten im Browser (`localStorage`), Design im iOS-Stil, Veröffentlichung über **GitHub Actions → GitHub Pages**.
+
+**Funktionen:** Gerät aus Liste wählen oder eigenes anlegen, Dauer eingeben, automatische Berechnung (**kWh = Watt × Stunden ÷ 1000**, **Kosten = kWh × Strompreis**), einstellbarer Strompreis, Liste mit Summe und Hochrechnung.
+
+**Alternative:** React + TypeScript – für diesen Umfang aber Overkill.
+
+---
+
+### Prompt 12
+
+> generell erst mal durchdiskutieren bevor du loslegst
+
+*[Claude hat sich gemerkt: erst besprechen, dann bauen.]*
+
+#### Antwort
+
+Verstanden. Ich habe mir gemerkt, dass wir erst besprechen und ich erst loslege, wenn du ausdrücklich Bescheid gibst.
+
+Punkte zum Klären:
+1. **Plattform** – PWA oder echte iOS-App?
+2. **Sprache** – reines JavaScript oder React + TypeScript?
+3. **Funktionen** – eigene Geräte? Hochrechnung? Diagramm? Spartipps?
+4. **Strompreis** – fest oder einstellbar?
+5. **Daten** – lokal speichern oder mit der Klasse teilen?
+6. **Veröffentlichung** – z. B. über GitHub Pages?
+7. **Rahmen** – Abgabetermin, Vorgaben vom Lehrer?
+
+---
+
+### Prompt 13
+
+> ich will github pages verwenden
+
+#### Antwort
+
+Gut, dann nehmen wir **GitHub Pages**. Die App wäre dann unter **`https://baumdoppelbaum.github.io/stromi/`** erreichbar.
+
+- GitHub Pages hostet nur statische Webseiten → passt genau zur PWA.
+- Daten können nur lokal auf dem Gerät gespeichert werden.
+- Im kostenlosen GitHub-Plan muss das Repo **öffentlich** sein.
+
+Dafür nötig: Im Repo *Settings → Pages → Source* auf **„GitHub Actions“** stellen und im Token **Workflows: Read and write** ergänzen.
+
+Noch offen: Sprache, Funktionen, Strompreis, Abgabetermin.
+
+---
+
+### Prompt 14
+
+> ok sprache darfst du entscheiden.
+> funktionen erst mal gering halten. danach werden wir noch optimieren.
+> strompreis einstellbar.
+> abgabetermin ist erst mal egal.
+>
+> sosnt passt alles soweit
+
+#### Antwort
+
+So würde ich Stromi bauen:
+
+**Technik:** HTML, CSS und reines **JavaScript**, **Vite**, **PWA**, **GitHub Pages**.
+
+**Funktionen (erste Version):**
+1. Gerät aus einer kurzen Liste wählen
+2. Nutzungsdauer in Stunden und Minuten
+3. Strompreis einstellbar, Standard 0,38 €/kWh
+4. Automatische Berechnung von kWh und Kosten
+5. Liste der Einträge mit Summe und Löschen-Knopf
+6. Speicherung auf dem Gerät
+
+Soll ich mit diesem Plan loslegen?
+
+---
+
+<a id="schritt-04"></a>
+
+## 04 – Version 0.1: erster Rechner
+
+Datum: 10.12.2026
+
+---
+
+### Prompt 15
+
+> geräte haben wir schon einige vorbereitet da kriegst ne word datei nachher
+> leg mal erst mit 5 dummy geräten los
+
+*[Claude hat das Projekt mit Vite und PWA-Plugin angelegt, Gerätelisten-, Rechen- und Anzeige-Code geschrieben, App-Icons erzeugt, den GitHub-Pages-Workflow angelegt, gebaut und im Browser getestet.]*
+
+### Prompt 16 (während der Arbeit)
+
+> mach bitte immer wieder nach zwischenständen screenshots der app und leg die im repo mit ab
+
+*[Claude hat sich das gemerkt, ein Screenshot-Skript geschrieben und die ersten drei Screenshots in `docs/screenshots/` abgelegt.]*
+
+#### Antwort
+
+Die erste Version von Stromi ist fertig und läuft lokal. Committet ist noch nichts, weil mir Name und E-Mail für Git fehlen.
+
+**Was funktioniert:**
+- 5 Platzhalter-Geräte in `src/geraete.js`: Fernseher, Laptop, Wasserkocher, Föhn, Spielkonsole
+- Dauer in Stunden und Minuten eingeben, Vorschau der Kosten vor dem Hinzufügen
+- Strompreis einstellbar, Standard 0,38 €/kWh
+- Liste mit Löschen-Knopf und Gesamtsumme
+- Daten bleiben gespeichert, App läuft auch offline
+- iOS-Look mit hellem und dunklem Modus, App-Icon mit Blitz
+
+**Getestet:** 3 h Spielkonsole, 6 min Wasserkocher und 2,5 h Fernseher → 0,9 kWh und 0,34 €.
+
+**Screenshots:** Ab jetzt nach jedem Zwischenstand in `docs/screenshots/`.
+
+**Bevor ich pushen kann:** Name und E-Mail, Pages auf „GitHub Actions“ stellen, im Token **Workflows: Read and write** ergänzen.
+
+#### Screenshots
+
+<img src="screenshots/2026-12-10-v0.1-mit-eintraegen-hell.png" width="260">
+
+---
+
+<a id="schritt-05"></a>
+
+## 05 – Skizzen, Design und Sprachen
+
+Datum: 10.12.2026
+
+---
+
+### Prompt 17
+
+> so soll die App in etwa aussehen.
+>
+> sag mal was du alles auf den bildern erkennst
+
+*[Dazu zwei Skizzen:]*
+
+<img src="skizzen/skizze-1-startseite.webp" width="380"> <img src="skizzen/skizze-2-verlauf.png" width="380">
+
+#### Antwort
+
+**Bild 1 – Startseite mit Echtzeit-Anzeige**
+- **☰ Menü-Button** links oben (schaltet zwischen Echtzeit und Säulendiagramm um)
+- **Blumen-Symbol** rechts oben – unklar: Logo, Profil oder Einstellungen?
+- **⊕ Plus-Button**: *„mehrere Geräte gleichzeitig beobachten“*
+- **🔍 Suchfeld**: *„Suchanzeige für die Stromgeräte“*
+- **„jetziger Verbrauch“** als bunte **Tacho-Anzeige** von Blau über Grün und Gelb bis Rot
+- **Button „berechnen“**: berechnet, wie viel kWh jetzt gerade benutzt wird – auch bis zu einer selbst gewählten Uhrzeit
+- **„eco Hilfe“**: findet die größten Verbraucher und gibt Spartipps
+- **Benachrichtigungen**: ab einem Limit, bei ungewohnt hohem Verbrauch, Lob bei geringerem Verbrauch
+
+**Bild 2 – Verlauf als Säulendiagramm**
+- Umschalter **„Tagesverbrauch | Wochenverbrauch“**
+- Farbiges Säulendiagramm Mo–So mit kWh-Werten
+- Zeitraum, z. B. „16. November bis 22. November 2026“
+- Farb-Legende: dunkelrot = zu hoch, rot = hoch, gelb = mittelmäßig, grün = normal, blau = sparsam
+
+**Punkte zum Besprechen:**
+1. Eine Webapp kann den echten Verbrauch nicht messen – sie **rechnet** aus den eingetragenen Geräten.
+2. Für „gerade jetzt“ passt **Watt**, für „bis zur Uhrzeit“ **kWh** – ich würde beides zeigen.
+3. Die Beispielwerte in der Skizze sind sehr hoch (ein Haushalt verbraucht etwa 5–15 kWh pro Tag).
+4. Benachrichtigungen gehen bei einer PWA nur eingeschränkt (ohne Server keine echten Push-Nachrichten).
+5. Was ist das Blumen-Symbol?
+6. Reihenfolge: Layout → echte Geräteliste → Verlauf/Diagramm → eco-Hilfe → Benachrichtigungen.
+
+---
+
+### Prompt 18
+
+> Das Blumensymbol soll ein Zahnrad darstellen. Is nicht die beste leistung gewesen
+>
+> au0erdem will ich noch ein button mit dem ich den rechenweg einsehen kann
+> der rest macht mich glücklich
+
+#### Antwort
+
+Alles klar, dann ist das rechts oben ein Zahnrad ⚙️ für die **Einstellungen**. Dahin wandert auch der Strompreis.
+
+**Neu: Button „Rechenweg“** – öffnet ein Fenster, das die Rechnung mit euren Zahlen Schritt für Schritt zeigt, z. B.:
+
+> Wasserkocher: 2000 W × 0,1 h ÷ 1000 = 0,2 kWh
+> Fernseher: 100 W × 2,5 h ÷ 1000 = 0,25 kWh
+> Summe: 0,45 kWh · Kosten: 0,45 kWh × 0,38 €/kWh = 0,17 €
+
+**Schritt 1: neue Startseite nach eurer Skizze** (☰, ⚙️, ⊕ + Suche, Tacho, Uhrzeit, berechnen, Rechenweg, eco-Hilfe als Platzhalter).
+
+---
+
+### Prompt 19
+
+> in den einstellungen soll man auch die sprachen ändern können :
+>
+> * englisch
+
+*(abgebrochen und ergänzt:)*
+
+> in den einstellungen soll man auch die sprachen ändern können :
+>
+> * deutsch
+> * englisch
+> * ukrainisch
+> * rusisch
+> * mandarin
+> * philipinisch
+
+*(abgebrochen und ergänzt:)*
+
+> * rumänisch
+> * latein
+> * mongolisch
+> * französisch
+> * madagassisch
+> * törkisch
+> * Arabisch
+> * bosnisch
+> * kroatisch
+> * chinesisch
+> * schwedisch
+>
+> außerdem will ich in den einstellungen die geräteliste aller gespeicherten geräte einsehen können und neue geräte eintragen können
+
+#### Antwort
+
+**1. Sprachen – Punkte zum Klären**
+- **a)** Mandarin und Chinesisch sind für eine App dieselbe Sprache. Meint ihr vereinfachtes oder traditionelles Chinesisch?
+- **b)** Arabisch wird von rechts nach links geschrieben – das Layout muss sich spiegeln.
+- **c)** Bei Madagassisch, Mongolisch und Filipino können Fehler in den Übersetzungen sein, Latein hat für moderne Wörter keine festen Begriffe. Kann jemand gegenlesen?
+- **d)** Startsprache: die iPhone-Sprache (sonst Deutsch) oder immer Deutsch?
+- **e)** Zahlen und Datum passend zur Sprache, Währung bleibt Euro.
+
+**2. Geräteliste in den Einstellungen:** alle Geräte ansehen, neue anlegen. Fragen: bearbeiten/löschen? Watt-Zahl eurer Geräte änderbar?
+
+**Reihenfolge:** Einstellungen mit Sprachen und Geräteliste als Schritt 2.
+
+---
+
+### Prompt 20
+
+> a: wir nehmen das tradiotionelle chinesisch.
+> b: arabisch auch
+> c: nicht korrigieren können
+> d: passt
+> e: ähmmm passt
+> reihenfolge passt so für mich vallah
+
+#### Antwort
+
+**Sprachen (16):** Deutsch, Englisch, Ukrainisch, Russisch, Chinesisch (traditionell, 繁體中文), Filipino, Rumänisch, Latein, Mongolisch, Französisch, Madagassisch, Türkisch, Arabisch, Bosnisch, Kroatisch, Schwedisch.
+
+- Arabisch mit gespiegeltem Layout
+- Übersetzungen schreibe ich; im README kommt ein Hinweis, dass sie nicht von Muttersprachlern geprüft sind
+- Startsprache = iPhone-Sprache, sonst Deutsch
+
+**Reihenfolge:** 1. Startseite · 2. Einstellungen · 3. Word-Geräteliste · 4. Verlauf/Diagramm · 5. eco-Hilfe · 6. Benachrichtigungen
+
+**Geräteliste – Vorschlag:** eigene Geräte anlegen, bearbeiten, löschen; eure Geräte: Watt änderbar, nicht löschbar, mit „Zurücksetzen“.
+
+---
+
+<a id="schritt-06"></a>
+
+## 06 – Version 0.2: neue Startseite
+
+Datum: 10.12.2026
+
+---
+
+### Prompt 21
+
+> ja passt, bau erst mal dummy geräte, die liste kommt nachher
+
+*[Claude hat alle Texte zentral abgelegt (Vorbereitung für Sprachen), den Tacho als Grafik gebaut, die Startseite nach der Skizze neu geschrieben, die Fenster für Rechenweg, Einstellungen und eco-Hilfe angelegt, im Browser getestet, einen Rundungsfehler im Rechenweg korrigiert und Screenshots erstellt.]*
+
+#### Antwort
+
+Schritt 1 ist fertig: Die neue Startseite sieht jetzt aus wie eure Skizze, und ich habe alles im Browser durchgeklickt.
+
+**Was drin ist**
+- **☰** wechselt zur Verlauf-Ansicht (noch Platzhalter)
+- **⚙️** öffnet die Einstellungen, vorerst nur mit dem Strompreis
+- **＋** öffnet eine Liste aller Geräte; mehrere Geräte gleichzeitig gehen
+- **🔍 Suchfeld**: nach „wa“ erscheint der Wasserkocher
+- **Bunter Tacho** mit 5 Farbstufen von Blau („sparsam“) bis Dunkelrot („zu hoch“)
+- **„Bis wann laufen die Geräte?“** mit Uhrzeit-Auswahl
+- **„berechnen“** zeigt kWh und € bis zu dieser Uhrzeit
+- **„Rechenweg“** zeigt jede Rechnung Schritt für Schritt
+- **„eco Hilfe“** als runder Button (Inhalt noch Platzhalter)
+- 8 Platzhalter-Geräte
+
+**Getestet:** Wasserkocher, Fernseher und Handy für 61 Minuten → 2,145 kWh × 0,38 € = 0,82 €. Bei 0,50 €/kWh → 1,07 €.
+
+**Grenzen der Farbstufen:** unter 100 W sparsam, unter 500 W normal, unter 1.500 W mittel, unter 3.000 W hoch, darüber zu hoch.
+
+#### Screenshots
+
+<img src="screenshots/2026-12-10-v0.2-1-start-hell.png" width="200">
+<img src="screenshots/2026-12-10-v0.2-2-suche-hell.png" width="200">
+<img src="screenshots/2026-12-10-v0.2-5-geraet-hinzufuegen-hell.png" width="200">
+<img src="screenshots/2026-12-10-v0.2-3-berechnet-hell.png" width="200">
+<img src="screenshots/2026-12-10-v0.2-4-rechenweg-hell.png" width="200">
+<img src="screenshots/2026-12-10-v0.2-3-berechnet-dunkel.png" width="200">
+
+---
+
+<a id="schritt-07"></a>
+
+## 07 – Dokumentation
+
+Datum: 10.12.2026
+
+---
+
+### Prompt 22
+
+> dokumentier bitte in einem seperaten ordner gleich meine promts an dich und deine Antworten in den jeweiligen schritten.
+> parallel dazu auch noch das gleiche nochmal abspeichern aber als von dir zusammengefasste version meiner anfragen und deiner antworten.
+>
+> ich will dass du danach wenn das projekt fertig ist, ein textdokument anlegst wo man den verlauf sehen kann mit meinen anfragen, deinen antworten und den dazugehörigen screenshots
+
+*[Claude hat den Ordner `docs/verlauf/` mit den Unterordnern `wortlaut/` und `zusammenfassung/` angelegt, die Skizzen nach `docs/skizzen/` kopiert und sich gemerkt, den Verlauf nach jedem Schritt weiterzuführen und am Projektende ein Gesamtdokument zu erstellen.]*
+
+#### Antwort
+
+Der Verlauf ist jetzt in `docs/verlauf/` dokumentiert – einmal wörtlich, einmal zusammengefasst, aufgeteilt in 7 Schritte. Ab jetzt ergänze ich beides nach jedem Schritt. Wenn das Projekt fertig ist, erstelle ich daraus ein Textdokument mit allen Anfragen, Antworten und Screenshots.
+
+**Hinweis:** Euer Repo ist öffentlich, also kann nach dem Push jeder den Verlauf lesen, auch die Prompts. Es steht nichts Privates drin, kein Token und keine E-Mail.
+
+Welchen Namen und welche E-Mail soll ich für die Commits eintragen?
+
+---
+
+### Prompt 23
+
+> kannst du dummy werte nehmen?
+
+*[Claude hat nur für dieses Repo den Namen „Stromi Team“ und die E-Mail „stromi-team@example.com“ eingetragen und den ersten Commit erstellt.]*
+
+#### Antwort
+
+Ja. Ich habe für dieses Repo den Platzhalter **„Stromi Team“** mit **stromi-team@example.com** eingetragen. `example.com` ist eine reservierte Beispiel-Adresse, die niemandem gehört. Die Commits werden deshalb keinem GitHub-Konto zugeordnet, sondern nur unter diesem Namen angezeigt.
+
+---
+
+### Prompt 24 (während der Arbeit)
+
+> brauchst du den finegrained token eigentlich noch?
+
+#### Antwort
+
+Ich selbst nicht. Ich sehe ihn nie und brauche ihn auch nicht. **Git braucht ihn aber einmal**, nämlich beim ersten Push. Im Anmeldefenster kann man entweder den Token einfügen (er braucht dann *Contents* und *Workflows: Read and write*) oder sich über **„Sign in with your browser“** anmelden. Dann braucht man den Token gar nicht mehr. Windows merkt sich die Anmeldung.
+
+---
+
+### Prompt 25
+
+> Ja, pushen
+
+*[Claude hat gepusht. Die Anmeldung lief über den Browser. Danach hat Claude den GitHub-Actions-Lauf geprüft: Der Build war erfolgreich, die Veröffentlichung scheiterte mit „Ensure GitHub Pages has been enabled“, weil GitHub Pages im Repo noch nicht eingeschaltet war.]*
+
+---
+
+### Prompt 26
+
+> Ist eingestellt
+
+*[Claude hat den ergänzten Verlauf committet und gepusht. Der neue Lauf hat die App erfolgreich veröffentlicht. Danach hat Claude die Live-Seite in iPhone-Größe geprüft: Seite, App-Icon, Manifest und Offline-Modus funktionieren.]*
+
+#### Antwort
+
+Stromi ist online: **https://baumdoppelbaum.github.io/stromi/**
+
+---
+
+<a id="schritt-08"></a>
+
+## 08 – Version 0.3: Einstellungen, 16 Sprachen, Geräteliste
+
+Datum: 10.12.2026
+
+---
+
+### Prompt 27
+
+> Ja, Schritt 2
+
+*[Claude hat 16 Sprachdateien geschrieben (je 68 Texte), die Sprachumschaltung mit automatischer Erkennung der iPhone-Sprache und Rechts-nach-links-Layout für Arabisch gebaut, die Geräteverwaltung (eigene Geräte anlegen/bearbeiten/löschen, Watt eingebauter Geräte anpassen/zurücksetzen) programmiert, mit einem Prüfskript kontrolliert, dass alle Sprachen vollständig sind, im Browser getestet und Screenshots erstellt.]*
+
+#### Antwort
+
+Schritt 2 ist fertig: Die Einstellungen haben jetzt Sprachen, Strompreis und eine Geräteliste.
+
+**Sprachen**
+- 16 Sprachen, Auswahl im ⚙️-Fenster; jede Sprache steht in ihrer eigenen Schrift (Deutsch, English, Українська, Русский, 繁體中文, Filipino, Română, Latina, Монгол, Français, Malagasy, Türkçe, العربية, Bosanski, Hrvatski, Svenska)
+- Beim ersten Start nimmt Stromi die Sprache des iPhones, sonst Deutsch
+- **Arabisch** wird komplett gespiegelt: Menü rechts, Zahnrad links, Tacho von rechts (blau) nach links (rot)
+- Zahlen, Euro-Beträge und Einheiten passen sich der Sprache an (z. B. „0,82 €“ auf Deutsch, „€0.82“ auf Englisch, „ч/мин“ auf Russisch)
+- In allen Sprachen außer Deutsch steht ein Hinweis, dass die Übersetzungen von einer KI stammen und nicht geprüft sind
+- Ein Prüfskript hat kontrolliert: alle 16 Sprachen haben alle 68 Texte
+
+**Geräteliste**
+- Alle Geräte mit Symbol und Watt; Kennzeichnung „angepasst“ bzw. „eigenes Gerät“
+- **＋ Neues Gerät**: Name, Symbol (Emoji) und Watt eingeben
+- **Eingebaute Geräte**: nur die Watt-Zahl änderbar, mit „Auf Originalwert zurücksetzen“
+- **Eigene Geräte**: alles änderbar, auch löschen (mit Sicherheitsabfrage)
+- Eigene Geräte tauchen sofort in der Suche und in der ＋-Auswahl auf
+- Ändert man Watt-Zahlen, rechnen laufende Geräte sofort mit dem neuen Wert
+
+**Getestet:** Wasserkocher + Fernseher (auf 80 W angepasst) + Aquarium (eigenes Gerät, 45 W) + Fernseher = 2.205 W; nach „Zurücksetzen“ des Fernsehers auf 100 W = 2.245 W ✔️. Falsche Eingaben („abc“ als Watt) werden mit Fehlermeldung abgelehnt ✔️.
+
+#### Screenshots
+
+<img src="screenshots/2026-12-10-v0.3-1-einstellungen.png" width="200">
+<img src="screenshots/2026-12-10-v0.3-2-einstellungen-geraeteliste.png" width="200">
+<img src="screenshots/2026-12-10-v0.3-3-geraet-bearbeiten.png" width="200">
+<img src="screenshots/2026-12-10-v0.3-4-neues-geraet.png" width="200">
+<img src="screenshots/2026-12-10-v0.3-5-start-englisch.png" width="200">
+<img src="screenshots/2026-12-10-v0.3-5-start-arabisch.png" width="200">
+<img src="screenshots/2026-12-10-v0.3-5-start-chinesisch.png" width="200">
+<img src="screenshots/2026-12-10-v0.3-6-rechenweg-arabisch.png" width="200">
+
+---
+
+<a id="schritt-09"></a>
+
+## 09 – Version 0.4: Echte Geräteliste und Breitbild-Ansicht
+
+Datum: 10.12.2026
+
+---
+
+### Prompt 28
+
+> *[3 Screenshots unserer Geräte-Tabelle]* hab doch nur screenshots. bei den watt ranges kannst du den mittelwert nehmen oder ein von dir realistisch eingeschätzten wert.
+>
+> bitte schreib rein welche werte du für welches gerät übernimmst
+
+<img src="geraeteliste/tabelle-1.png" width="200"> <img src="geraeteliste/tabelle-2.png" width="200"> <img src="geraeteliste/tabelle-3.png" width="200">
+
+#### Antwort (gekürzt)
+
+Claude hat alle Werte aus den Screenshots abgelesen und einen Vorschlag zum Absegnen gemacht, mit Tabellen pro Kategorie (die fertige Tabelle steht in [docs/geraeteliste.md](geraeteliste.md)):
+
+- **Fernseher, Wasserkocher, Staubsauger, Airfryer:** Werte direkt übernommen
+- **Handy:** Die Tabelle nennt die *maximale* Ladeleistung, die nur in den ersten Minuten erreicht wird. Mit dem Maximalwert käme das 3- bis 4-fache des echten Verbrauchs heraus. Vorschlag: realistische Werte (z. B. iPhone 15 W statt 25 W)
+- **Mikrowelle:** die Spalte „Watt“ (aus der Steckdose) nehmen, nicht die Garleistung. Der Unterschied ist ein guter Lerneffekt
+- **Vapes:** Bereiche als Mittelwert (Vaporesso 8 W, GeekVape 12 W)
+- **Schreibweisen:** Russel → Russell Hobbs, Greek Vape → GeekVape; LG hieß früher „Lucky-Goldstar“
+- **Anzeige:** gruppiert nach Kategorie, z. B. „Fernseher · Samsung“, die Suche findet Kategorie und Marke
+
+Offene Fragen: 1. Handy Mittelwert oder Schätzung? 2. Alte Platzhalter-Geräte löschen? 3. Pro Kategorie „andere Marke“ mit Durchschnitt? 4. Tabelle als `docs/geraeteliste.md` ins Repo?
+
+---
+
+### Prompt 29
+
+> das sieht super aus.
+>
+> bau auch gleich noch eine widescreen ansicht für Monitore und iPads
+
+#### Antwort
+
+Claude hat die vier Fragen nach seinen Vorschlägen umgesetzt (realistische Handy-Werte, Platzhalter weg, „andere Marke“ dazu, Tabelle im Repo) und gebaut:
+
+**Geräteliste**
+- 7 Kategorien mit je 5 Marken + „andere Marke“ (Durchschnitt) = 42 Geräte
+- In der ＋-Auswahl und in den Einstellungen nach Kategorien gruppiert, eigene Geräte unter „⭐ Eigene Geräte“
+- Die Suche findet Kategorie *und* Marke („samsung“ findet Fernseher, Handy und Mikrowelle)
+- Kategorienamen in allen 16 Sprachen, Markennamen bleiben gleich
+- `docs/geraeteliste.md`: alle Werte mit Quelle und Begründung, dazu eure Original-Tabelle
+
+**Breitbild-Ansicht (ab 740 px Breite, also jedes iPad und jeder Monitor)**
+- Zwei Spalten: links Suche, laufende Geräte und eco Hilfe, rechts der Tacho mit Ergebnis
+- Der Tacho bleibt beim Scrollen stehen und ist größer
+- Fenster (Einstellungen usw.) erscheinen in der Mitte statt unten
+
+**Getestet:** Wasserkocher Russell Hobbs (2.400 W) + Fernseher Samsung (79 W) + Aquarium (45 W) = 2.524 W ✔️. Gespeicherte Geräte aus der alten Version verschwinden sauber, eigene Geräte bleiben erhalten ✔️.
+
+#### Screenshots
+
+<img src="screenshots/2026-12-10-v0.4-1-iphone-start.png" width="180">
+<img src="screenshots/2026-12-10-v0.4-2-iphone-auswahl-kategorien.png" width="180">
+<img src="screenshots/2026-12-10-v0.4-3-iphone-einstellungen-geraete.png" width="180">
+<img src="screenshots/2026-12-10-v0.4-4-ipad-hochkant.png" width="260">
+<img src="screenshots/2026-12-10-v0.4-5-ipad-quer.png" width="400">
+<img src="screenshots/2026-12-10-v0.4-6-monitor-hell.png" width="400">
+<img src="screenshots/2026-12-10-v0.4-7-monitor-dunkel.png" width="400">
+
+---
+
+<a id="schritt-10"></a>
+
+## 10 – Version 0.5: Verlauf mit Säulendiagramm
+
+Datum: 10.12.2026
+
+---
+
+### Prompt 30
+
+> Ja, Schritt 4
+
+#### Antwort (gekürzt)
+
+Claude hat die Skizze 2 noch einmal beschrieben (Umschalter Tag/Woche, farbige Säulen mit kWh, Zeitraum in Blau, Legende mit 5 Farben) und Fragen zum Abstimmen gestellt:
+
+1. **Wann landet etwas im Verlauf?** Vorschlag: ein eigener Knopf „In Verlauf speichern“; über Mitternacht wird auf beide Tage aufgeteilt
+2. **Farben der Säulen:** eigene kWh-Grenzen pro Tag (sparsam < 1, normal 1–3, mittel 3–5, hoch 5–8, zu hoch ≥ 8 kWh), Woche × 7. Hinweis: Die Zahlen auf der Skizze (2241 kWh pro Tag) wären unrealistisch hoch
+3. **Wochenverbrauch:** die letzten 6 Kalenderwochen
+4. **Zurückblättern** mit ‹ ›
+5. **Unter dem Diagramm:** Summe in kWh und €; Säule antippen zeigt die Einträge, die man auch löschen kann
+6. **Beispieldaten** für Screenshots und Präsentation
+7. **iPad/Monitor:** Diagramm groß, Details daneben
+
+---
+
+### Prompt 31
+
+> im verlauf wenn man auf berechnen drückt
+>
+> die zahlen auf der skizze sind egal, die berechneten werte müssen passen
+>
+> punkt 6 ist gut
+> passt soweit sonst
+
+#### Antwort
+
+Claude hat den Verlauf gebaut:
+
+**Speichern beim „berechnen“**
+- Jedes „berechnen“ speichert automatisch einen Eintrag („✓ Im Verlauf gespeichert“)
+- Tippt man nochmal auf „berechnen“, ersetzt die neue Rechnung den noch laufenden Rest der alten. Der Teil bis jetzt bleibt erhalten, nichts wird doppelt gezählt
+- Läuft etwas über Mitternacht, wird der Verbrauch auf beide Tage aufgeteilt
+
+**Diagramm (wie Skizze 2)**
+- Umschalter Tagesverbrauch / Wochenverbrauch
+- Farbige Säulen mit kWh darüber, Wochentage bzw. Kalenderwochen darunter
+- Zeitraum in Blau mit ‹ › zum Blättern, darunter die Summe in kWh und €
+- Legende „Bedeutung der Farben“ mit den kWh-Grenzen
+- Säule antippen zeigt darunter alle Einträge des Tages bzw. der Woche (Uhrzeit, Geräte, kWh, €), mit ✕ zum Löschen
+
+**Einstellungen → Verlauf:** Beispieldaten laden/entfernen (die letzten 6 Wochen), ganzen Verlauf löschen
+
+**Geprüft, dass die Werte passen:**
+
+| Test | Ergebnis | im Diagramm |
+|---|---|---|
+| Mikrowelle Bosch 1.250 W, 89 min | 1,85 kWh · 0,70 € | Do 1,85 kWh · 0,70 € ✔️ |
+| 3× „berechnen“ hintereinander | – | 1 Eintrag ✔️ |
+| Gleiches Gerät 21:57 bis 01:00 (183 min) | 3,79 kWh | Do 2,54 + Fr 1,25 = 3,79 kWh ✔️ |
+| Nach 60 min iPhone dazu, neu berechnen | 3,84 kWh | alter Eintrag auf 60 min gekürzt (1,25 kWh) + neuer Eintrag ✔️ |
+| Fernseher Samsung + Airfryer Philips, 60 min | 2,08 kWh · 0,79 € | 2,08 kWh · 0,79 € ✔️ |
+| Summe der 7 Tage letzte Woche | 10,20 kWh | Säule KW 49: 10,2 kWh ✔️ |
+
+Außerdem: Der „Löschen“-Knopf war versehentlich orange statt rot – korrigiert. Auf Arabisch läuft das Diagramm von rechts nach links.
+
+#### Screenshots
+
+<img src="screenshots/2026-12-10-v0.5-1-iphone-tag.png" width="200">
+<img src="screenshots/2026-12-10-v0.5-2-iphone-woche.png" width="200">
+<img src="screenshots/2026-12-10-v0.5-3-iphone-letzte-woche-montag.png" width="200">
+<img src="screenshots/2026-12-10-v0.5-4-iphone-einstellungen-verlauf.png" width="200">
+<img src="screenshots/2026-12-10-v0.5-7-iphone-arabisch.png" width="200">
+<img src="screenshots/2026-12-10-v0.5-5-ipad-quer.png" width="420">
+<img src="screenshots/2026-12-10-v0.5-6-monitor-dunkel.png" width="420">
+
+---
+
+<a id="schritt-11"></a>
+
+## 11 – Version 0.6: eco Hilfe mit Spartipps und Quiz
+
+Datum: 10.12.2026
+
+---
+
+### Prompt 32
+
+> Ja, Schritt 5
+
+#### Antwort (gekürzt)
+
+Claude hat einen Vorschlag für die eco Hilfe gemacht – kein allgemeiner Text, sondern passend zu den eigenen Geräten und mit echten Zahlen:
+
+1. **Tipps zu deinen Geräten** mit ausgerechneter Einsparung (z. B. Wasserkocher: nur so viel Wasser wie nötig → ca. 6 € im Jahr)
+2. **Wochenvergleich** aus dem Verlauf („8 % weniger als letzte Woche 🌱“)
+3. **Zum Vergleich:** Verbrauch umgerechnet in Handy-Ladungen, Stunden Fernsehen, km mit dem E-Auto
+4. **Allgemeine Tipps** (Standby, LED, Energielabel)
+
+Fragen: 1. Eigene Spartipps? 2. Passen die Vergleiche? 3. Sollen Tipps etwas in der App ändern? 4. Ein kleines Quiz?
+
+---
+
+### Prompt 33
+
+> 1. keine eigenen spartipps. da darfst du kreativ sein
+> 2. punkt 3 passt
+> 3. nein Eco Hilfe soll nur tipps anzeigen
+> 4. quiz klingt gut
+
+#### Antwort
+
+Claude hat die eco Hilfe gebaut:
+
+- **7 Spartipps** (einer pro Gerätekategorie). Es erscheinen die Tipps zu den Geräten, die laufen oder diese Woche im Verlauf sind. Die Einsparung pro Jahr wird mit der Watt-Zahl des eigenen Geräts und dem eigenen Strompreis ausgerechnet
+- **Wochenvergleich:** diese Woche (inkl. der Berechnungen) gegen den gleichen Zeitraum letzte Woche, in Prozent
+- **Zum Vergleich:** Handy-Ladungen, Stunden Fernsehen, km mit dem E-Auto
+- **4 allgemeine Tipps**
+- **Strom-Quiz** mit 5 Fragen („Was verbraucht mehr?“, „Was kostet das?“, „Wie lange mit 1 kWh?“). Nach jeder Antwort sieht man die Rechnung. Die richtigen Antworten werden mit den aktuellen Watt-Zahlen ausgerechnet
+- Alle Annahmen und Rechenwege stehen in [docs/eco-tipps.md](eco-tipps.md)
+
+**Beim Testen gefunden und behoben:**
+- Direkt nach „berechnen“ zeigte der Wochenvergleich 0 kWh, weil nur „bis jetzt“ gezählt wurde. Jetzt zählt die berechnete Zeit mit – so passt der Wert zum Diagramm
+- Ohne Daten aus der letzten Woche stand „ungefähr gleich viel“ – jetzt wird dann nicht bewertet
+
+**Nachgerechnet:** Wasserkocher Bosch 2.400 W × 6 min × 365 = 87,6 kWh = 33,29 € ✔️ · Mikrowelle 63,87 kWh = 24,27 € ✔️ · 12,7 kWh ÷ 0,015 = 847 Handy-Ladungen ✔️ · Quiz: alle 5 richtigen Antworten passen zur Rechnung ✔️
+
+#### Screenshots
+
+<img src="screenshots/2026-12-10-v0.6-1-iphone-eco-tipps.png" width="200">
+<img src="screenshots/2026-12-10-v0.6-2-iphone-eco-woche-vergleich.png" width="200">
+<img src="screenshots/2026-12-10-v0.6-3-iphone-eco-allgemein-quiz.png" width="200">
+<img src="screenshots/2026-12-10-v0.6-4-iphone-quiz-frage.png" width="200">
+<img src="screenshots/2026-12-10-v0.6-5-iphone-quiz-antwort.png" width="200">
+<img src="screenshots/2026-12-10-v0.6-6-iphone-quiz-ergebnis.png" width="200">
+<img src="screenshots/2026-12-10-v0.6-8-iphone-eco-arabisch.png" width="200">
+<img src="screenshots/2026-12-10-v0.6-9-iphone-eco-dunkel-englisch.png" width="200">
+<img src="screenshots/2026-12-10-v0.6-7-ipad-eco.png" width="420">
+
+---
+
+<a id="schritt-12"></a>
+
+## 12 – Benachrichtigungen: erst mal weggelassen
+
+Datum: 10.12.2026
+
+---
+
+### Prompt 34
+
+> für was waren nochmal die benachrichtigungen?
+
+#### Antwort (gekürzt)
+
+Die Benachrichtigungen standen in der ersten Skizze mit drei Anlässen:
+
+1. **Ab einem Limit** – man legt selbst eine Grenze fest (z. B. 3 kWh pro Tag) und bekommt einen Hinweis, wenn sie erreicht ist
+2. **Bei ungewohnt hohem Verbrauch** – z. B. „heute schon doppelt so viel wie an einem normalen Tag“
+3. **Lob bei geringerem Verbrauch** – z. B. „diese Woche 20 % weniger“ (ähnlich zeigt das schon der Wochenvergleich in der eco Hilfe)
+
+Einschränkung: Ohne eigenen Server kann eine Web-App auf dem iPhone keine echten Push-Nachrichten schicken, wenn sie geschlossen ist. Deshalb wären es Hinweise **in der App** (nach „berechnen“ oder beim Öffnen).
+
+---
+
+### Prompt 35
+
+> lassen wir erst mal weg
+
+#### Antwort
+
+Schritt 6 (Benachrichtigungen) wird vorerst nicht gebaut. Damit sind alle geplanten Schritte außer den Benachrichtigungen fertig (Version 0.6).
+
+---
+
+<a id="schritt-13"></a>
+
+## 13 – Version 0.7: Auswertung aus deinen Daten und Zeiteingabe als Dauer
+
+Datum: 10.12.2026
+
+---
+
+### Prompt 36
+
+> ist es möglich in der webapp die eco hilfe anhand der gespeicherten und berechneten daten zu generieren?
+
+#### Antwort (gekürzt)
+
+Ja, teilweise passiert das schon: Welche Tipps erscheinen, die Einsparungen und der Wochenvergleich kommen aus den eigenen Daten. Die Tipp-Texte sind aber fest. Zwei Möglichkeiten:
+
+1. **Mehr Auswertung der gespeicherten Daten (ohne KI):** größte Stromfresser, wie oft und wie lange Geräte laufen, Trend, Wochentag, Tipps nach größter Ersparnis sortiert. Läuft komplett auf dem Gerät, offline, in allen 16 Sprachen
+2. **Echte KI-Texte:** bräuchte einen KI-Dienst mit API-Schlüssel. Auf GitHub Pages wäre der Schlüssel für alle sichtbar, sicher ginge es nur mit eigenem Server. Außerdem würden Verbrauchsdaten verschickt und es kostet Geld
+
+Vorschlag: Möglichkeit 1.
+
+---
+
+### Prompt 37
+
+> lokal auf dem gerät bitte
+
+#### Antwort (gekürzt)
+
+Vorschlag „Deine Auswertung“ (letzte 4 Wochen): 1. größte Stromfresser, 2. wie oft/wie lange, 3. Spartipps nach echter Nutzung und nach Ersparnis sortiert, 4. Trend, 5. wann am meisten verbraucht wird, 6. Auffälligkeiten. Bei zu wenig Daten ein Hinweis.
+
+Fragen: 1. Zeitraum fest oder umschaltbar? 2. Tageszeit und Auffälligkeiten dabei? 3. Text oder kleine Balken? 4. Fehlt etwas?
+
+---
+
+### Prompt 38
+
+> 1. umschalten
+> 2. kann mit rein
+> 3. kleine Balken
+> 4. ne mach mal so.
+>
+> bau außerdem noch ein dass man beim berechnen angeben kann bis wann die geräte laufen oder wie lang die geräte laufen
+
+#### Rückfrage von Claude
+
+> Heute gibt es beim Berechnen eine Uhrzeit „bis“, die für alle laufenden Geräte gemeinsam gilt. Wie soll die neue Eingabe „bis wann / wie lange“ funktionieren? – Pro Gerät / Gemeinsam für alle
+
+**Antwort:** Gemeinsam für alle
+
+#### Antwort
+
+Claude hat Version 0.7 gebaut:
+
+**Deine Auswertung** (oben im eco-Fenster, umschaltbar: diese Woche / 4 Wochen / alles)
+- Zeitraum mit Gesamtverbrauch und Kosten
+- **Größte Stromfresser** mit kleinen Balken: Anteil, kWh, €, wie oft genutzt, wie lange im Schnitt, wie oft pro Woche
+- **Wann du am meisten verbrauchst:** Wochentag und Tageszeit
+- **Auffällig:** Einsätze, die mindestens 3× so lange liefen wie sonst
+- **Trend:** die letzten 4 Wochen als Balken, Hinweis wenn es 2 Wochen hintereinander weniger oder mehr wird
+- **Spartipps** rechnen jetzt mit der echten Nutzung (z. B. „Du kochst ca. 2,8× pro Woche Wasser …“) und sind nach der größten Ersparnis sortiert
+- Weniger als 3 Tage Daten → Hinweis statt Auswertung
+- Alles wird auf dem Gerät gerechnet, nichts wird verschickt
+
+**Zeiteingabe beim Berechnen:** Umschalter „bis Uhrzeit“ / „Dauer“. Bei „Dauer“ gibt man Stunden und Minuten ein, daneben steht, bis wann die Geräte dann laufen. Die Auswahl wird gespeichert.
+
+**Nachgerechnet:** Dauer 1 h 30 min mit Wasserkocher Bosch + Fernseher Samsung = 2.479 W × 90 min = 3,7185 kWh → 3,72 kWh / 1,41 € ✔️ · Stromfresser, Anteile, Anzahl und Durchschnittsdauer mit einer unabhängigen Rechnung verglichen ✔️ · Spartipps mit echter Nutzung (Airfryer 154,7 kWh, Mikrowelle 50,05 kWh, Wasserkocher 8,58 kWh, Vape 0,876 kWh) ✔️ · Trend-Balken KW 50 = Wochenvergleich ✔️
+
+Die Rechenwege stehen in [docs/eco-tipps.md](eco-tipps.md).
+
+#### Screenshots
+
+<img src="screenshots/2026-12-10-v0.7-1-iphone-dauer-eingabe.png" width="200">
+<img src="screenshots/2026-12-10-v0.7-2-iphone-auswertung.png" width="200">
+<img src="screenshots/2026-12-10-v0.7-3-iphone-wann-auffaellig.png" width="200">
+<img src="screenshots/2026-12-10-v0.7-4-iphone-trend.png" width="200">
+<img src="screenshots/2026-12-10-v0.7-5-iphone-tipps-echte-nutzung.png" width="200">
+<img src="screenshots/2026-12-10-v0.7-6-iphone-auswertung-diese-woche.png" width="200">
+<img src="screenshots/2026-12-10-v0.7-8-iphone-auswertung-arabisch.png" width="200">
+<img src="screenshots/2026-12-10-v0.7-9-iphone-auswertung-dunkel-englisch.png" width="200">
+<img src="screenshots/2026-12-10-v0.7-7-ipad-auswertung.png" width="420">
+
+---
+
+<a id="schritt-14"></a>
+
+## 14 – Dauer: Standardwerte auf 0
+
+Datum: 10.12.2026
+
+---
+
+### Prompt 39
+
+> ich wollte doch noch beim berechnen die möglichkeit bis zu einem Zeitpunkt zu berechnen oder eine gewisse zeitspanne einzugeben
+
+#### Antwort (gekürzt)
+
+Das ist seit Version 0.7 eingebaut (Umschalter „bis Uhrzeit“ / „Dauer“). Wahrscheinlich war noch die alte Version zu sehen: Stromi speichert sich zum Offline-Nutzen auf dem Gerät. Nach einem Update zeigt es beim ersten Öffnen noch die alte Version und lädt die neue im Hintergrund. Abhilfe: Seite neu laden oder die App ganz schließen und neu öffnen.
+
+Rückfragen: Datum oder von–bis in der Vergangenheit gemeint? Soll die App nach einem Update sofort die neue Version zeigen?
+
+---
+
+### Prompt 40
+
+> lass die standart werte auf 0 in beiden feldern bei dauer
+
+#### Antwort
+
+Bei „Dauer“ stehen jetzt beide Felder am Anfang auf **0 h** und **0 min** (vorher 1 h 0 min). Tippt man so auf „berechnen“, kommt der Hinweis „Bitte eine Dauer zwischen 1 min und 99 h eingeben.“
+
+**Getestet:** 0 h 0 min → Hinweis ✔️ · 0 h 30 min mit Wasserkocher Bosch + Fernseher Samsung: 2.479 W × 30 min = 1,24 kWh ✔️
+
+---
+
+<a id="schritt-15"></a>
+
+## 15 – Neue Version sofort anzeigen
+
+Datum: 10.12.2026
+
+---
+
+### Prompt 41
+
+> Ja, einbauen
+
+(Antwort auf die Frage: „Soll die App nach einem Update sofort die neue Version zeigen?“)
+
+#### Antwort
+
+Claude hat eingebaut, dass Stromi nach einem Update **gleich beim ersten Öffnen** die neue Version zeigt.
+
+**Was beim Testen herauskam:** Die neue Version wurde zwar heruntergeladen, blieb aber „in Wartestellung“, bis die App ganz geschlossen war – auch über mehrere Aufrufe hinweg. Deshalb war vorhin die Dauer-Eingabe nicht zu sehen.
+
+**Was jetzt passiert:**
+- Beim Öffnen sucht Stromi sofort nach einer neuen Version
+- Auch wenn man die App wieder in den Vordergrund holt (z. B. vom Home-Bildschirm), wird gesucht – und sonst einmal pro Stunde
+- Ist eine neue Version da, wird sie sofort aktiviert und die Seite lädt einmal kurz neu
+- Geräte, Verlauf und Einstellungen bleiben dabei erhalten
+
+**Getestet** mit zwei Testversionen: Version B war installiert, Version C wurde veröffentlicht → beim ersten Öffnen hat die Seite einmal von selbst neu geladen und Version C gezeigt, die laufenden Geräte waren noch da ✔️
+
+**Wichtig:** Wer Stromi schon installiert hat, muss **dieses eine Mal noch** neu laden oder die App ganz schließen und neu öffnen. Ab dann kommen Updates von selbst.
+
+Code: [`src/update.js`](../src/update.js), Einstellungen in [`vite.config.js`](../vite.config.js)
+
+---
+
+<a id="schritt-16"></a>
+
+## 16 – Version 1.0: Abgabe
+
+Datum: 10.12.2026
+
+---
+
+### Prompt 42
+
+> das ist jetzt die finale version für morgen.
+>
+> morgen müssen wir die App abgeben und ein Journal abgeben.
+> ich würde aber parallel weiterentwickeln.
+>
+> zieh bitte eine version 1.0 von dem aktuellen Stand und erstelle danach ein Branch zum weiterentwickeln.
+>
+> mach davor aber die finale Dokumentation und erstell mir ein kurze zusammenfassung von dem Verlauf der heutigen App entwicklung. die Initialen punkte mit dem anlegen des github projekts kannst du dabei ignorieren. Diese brauch ich für mein Journal welches ich morgen mit der App abgebenmuss
+
+#### Antwort
+
+Claude hat den Abschluss gemacht:
+
+1. **Gesamtdokument** des ganzen Verlaufs mit allen Anfragen, Antworten und Screenshots: [docs/projektverlauf-gesamt.md](projektverlauf-gesamt.md)
+2. **Kurze Zusammenfassung für das Journal** (ohne die Schritte zum Anlegen des GitHub-Projekts): [docs/journal-zusammenfassung.md](journal-zusammenfassung.md)
+3. **README** auf den Stand von Version 1.0 gebracht
+4. **Version 1.0** als Git-Tag `v1.0` festgehalten – das ist die abgegebene Version
+5. **Branch `weiterentwicklung`** zum Weiterarbeiten angelegt
+
+**Wichtig für die Abgabe:** Die App unter https://baumdoppelbaum.github.io/stromi/ wird nur aus dem Branch `main` veröffentlicht. Was im Branch `weiterentwicklung` passiert, ändert die abgegebene App also nicht. Erst wenn man `weiterentwicklung` später in `main` übernimmt, wird die neue Version veröffentlicht.

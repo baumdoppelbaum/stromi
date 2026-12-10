@@ -33,3 +33,7 @@ Hinweise zum Wortlaut:
 | 13 | Version 0.7 – Auswertung aus deinen Daten, Zeiteingabe als Dauer | [13](wortlaut/13-version-0-7.md) | [13](zusammenfassung/13-version-0-7.md) |
 | 14 | Dauer: Standardwerte auf 0 | [14](wortlaut/14-dauer-standardwerte.md) | [14](zusammenfassung/14-dauer-standardwerte.md) |
 | 15 | Neue Version sofort anzeigen | [15](wortlaut/15-sofort-aktualisieren.md) | [15](zusammenfassung/15-sofort-aktualisieren.md) |
+| 16 | Version 1.0 – Abgabe | [16](wortlaut/16-version-1-0.md) | [16](zusammenfassung/16-version-1-0.md) |
+
+**Alles in einem Dokument:** [`../projektverlauf-gesamt.md`](../projektverlauf-gesamt.md) (alle Schritte im Wortlaut mit Screenshots) ·
+**Kurzfassung fürs Journal:** [`../journal-zusammenfassung.md`](../journal-zusammenfassung.md)
