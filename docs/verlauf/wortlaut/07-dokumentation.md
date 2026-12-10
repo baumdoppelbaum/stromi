@@ -1,0 +1,34 @@
+# 07 – Dokumentation (Wortlaut)
+
+Datum: 10.12.2026
+
+---
+
+## Prompt 22
+
+> dokumentier bitte in einem seperaten ordner gleich meine promts an dich und deine Antworten in den jeweiligen schritten.
+> parallel dazu auch noch das gleiche nochmal abspeichern aber als von dir zusammengefasste version meiner anfragen und deiner antworten.
+>
+> ich will dass du danach wenn das projekt fertig ist, ein textdokument anlegst wo man den verlauf sehen kann mit meinen anfragen, deinen antworten und den dazugehörigen screenshots
+
+*[Claude hat den Ordner `docs/verlauf/` mit den Unterordnern `wortlaut/` und `zusammenfassung/` angelegt, die Skizzen nach `docs/skizzen/` kopiert und sich gemerkt, den Verlauf nach jedem Schritt weiterzuführen und am Projektende ein Gesamtdokument zu erstellen.]*
+
+### Antwort
+
+Der Verlauf ist jetzt in `docs/verlauf/` dokumentiert – einmal wörtlich, einmal zusammengefasst, aufgeteilt in 7 Schritte. Ab jetzt ergänze ich beides nach jedem Schritt. Wenn das Projekt fertig ist, erstelle ich daraus ein Textdokument mit allen Anfragen, Antworten und Screenshots.
+
+**Hinweis:** Euer Repo ist öffentlich, also kann nach dem Push jeder den Verlauf lesen, auch die Prompts. Es steht nichts Privates drin, kein Token und keine E-Mail.
+
+Welchen Namen und welche E-Mail soll ich für die Commits eintragen?
+
+---
+
+## Prompt 23
+
+> kannst du dummy werte nehmen?
+
+*[Claude hat nur für dieses Repo den Namen „Stromi Team“ und die E-Mail „stromi-team@example.com“ eingetragen und den ersten Commit erstellt.]*
+
+### Antwort
+
+Ja. Ich habe für dieses Repo den Platzhalter **„Stromi Team“** mit **stromi-team@example.com** eingetragen. `example.com` ist eine reservierte Beispiel-Adresse, die niemandem gehört. Die Commits werden deshalb keinem GitHub-Konto zugeordnet, sondern nur unter diesem Namen angezeigt.

@@ -1,0 +1,27 @@
+# Projektverlauf Stromi
+
+Hier ist dokumentiert, wie Stromi zusammen mit der KI **Claude** (Anthropic, Claude Code) entstanden ist.
+
+| Ordner | Inhalt |
+|---|---|
+| [`wortlaut/`](wortlaut/) | Unsere Anfragen (Prompts) **wörtlich** und Claudes Antworten, Schritt für Schritt |
+| [`zusammenfassung/`](zusammenfassung/) | Die gleichen Schritte, **kurz zusammengefasst**: Was wurde gefragt, was wurde entschieden, was wurde gebaut |
+| [`../skizzen/`](../skizzen/) | Unsere handgezeichneten Entwürfe der App |
+| [`../screenshots/`](../screenshots/) | Screenshots der App nach jedem Zwischenstand |
+
+Hinweise zum Wortlaut:
+- Die Prompts stehen genau so drin, wie wir sie getippt haben (inklusive Tippfehler).
+- Claudes Antworten sind übernommen; bei den ersten Schritten (vor dieser Dokumentation) sind lange Befehlsanleitungen und Tabellen an einigen Stellen leicht gekürzt.
+- Was Claude zwischendurch im Hintergrund gemacht hat (Programme installieren, Dateien schreiben, testen), steht *kursiv in eckigen Klammern*.
+
+## Schritte
+
+| Nr. | Schritt | Wortlaut | Zusammenfassung |
+|---|---|---|---|
+| 01 | GitHub-Zugang und Werkzeuge | [01](wortlaut/01-github-zugang.md) | [01](zusammenfassung/01-github-zugang.md) |
+| 02 | Repository und Projektidee | [02](wortlaut/02-repo-und-idee.md) | [02](zusammenfassung/02-repo-und-idee.md) |
+| 03 | Planung: Plattform und Technik | [03](wortlaut/03-planung.md) | [03](zusammenfassung/03-planung.md) |
+| 04 | Version 0.1 – erster Rechner | [04](wortlaut/04-version-0-1.md) | [04](zusammenfassung/04-version-0-1.md) |
+| 05 | Skizzen, Design und Sprachen | [05](wortlaut/05-design.md) | [05](zusammenfassung/05-design.md) |
+| 06 | Version 0.2 – neue Startseite | [06](wortlaut/06-version-0-2.md) | [06](zusammenfassung/06-version-0-2.md) |
+| 07 | Dokumentation | [07](wortlaut/07-dokumentation.md) | [07](zusammenfassung/07-dokumentation.md) |

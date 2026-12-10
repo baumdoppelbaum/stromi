@@ -1,0 +1,450 @@
+/* Farben im Stil von iOS – hell und dunkel */
+:root {
+  color-scheme: light dark;
+  --hintergrund: #f2f2f7;
+  --karte: #ffffff;
+  --text: #1c1c1e;
+  --text-leise: #6e6e73;
+  --linie: #e5e5ea;
+  --feld: #f2f2f7;
+  --akzent: #ff9f0a;
+  --akzent-text: #1c1c1e;
+  --eco: #00c7be;
+  --rot: #ff3b30;
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hintergrund: #000000;
+    --karte: #1c1c1e;
+    --text: #f2f2f7;
+    --text-leise: #98989f;
+    --linie: #38383a;
+    --feld: #2c2c2e;
+    --rot: #ff453a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--hintergrund);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  /* Abstand zur "Notch" und zum Home-Balken auf dem iPhone */
+  padding: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 16px)
+    calc(env(safe-area-inset-bottom) + 24px) calc(env(safe-area-inset-left) + 16px);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Kopfzeile ---------- */
+
+.kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.kopf h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.rund-knopf {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--karte);
+  font-size: 20px;
+}
+
+.rund-knopf:active,
+.plus-knopf:active,
+.knopf:active,
+.eco-knopf:active {
+  opacity: 0.7;
+}
+
+/* ---------- ⊕ + Suche ---------- */
+
+.suchzeile {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.plus-knopf {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 2px solid #ff2d92;
+  border-radius: 50%;
+  background: var(--karte);
+  color: #ff2d92;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.suche {
+  position: relative;
+  flex: 1;
+}
+
+.suche-lupe {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.suche input {
+  padding-left: 38px;
+  background: var(--karte);
+  height: 48px;
+}
+
+.treffer {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  margin: 0;
+  padding: 4px 12px;
+  list-style: none;
+  background: var(--karte);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.18);
+}
+
+.treffer-leer {
+  padding: 12px 0;
+  color: var(--text-leise);
+}
+
+/* ---------- Karten, Felder ---------- */
+
+.karte {
+  background: var(--karte);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.leise {
+  color: var(--text-leise);
+  margin: 0;
+}
+
+.klein {
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.feld {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.feld > span {
+  font-size: 13px;
+  color: var(--text-leise);
+}
+
+/* 16px+ Schrift verhindert, dass iOS beim Antippen hineinzoomt */
+input {
+  font: inherit;
+  font-size: 17px;
+  color: var(--text);
+  background: var(--feld);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 46px;
+  width: 100%;
+  appearance: none;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--akzent);
+}
+
+input.ungueltig {
+  border-color: var(--rot);
+}
+
+.eingabe-einheit,
+.bis-zeile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.eingabe-einheit input,
+.bis-zeile input {
+  max-width: 140px;
+}
+
+/* ---------- Gerätelisten ---------- */
+
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.eintrag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--linie);
+}
+
+.eintrag:last-child {
+  border-bottom: none;
+}
+
+.eintrag-icon {
+  font-size: 26px;
+  width: 36px;
+  text-align: center;
+}
+
+.eintrag-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.eintrag-text small {
+  color: var(--text-leise);
+}
+
+.waehlbar {
+  cursor: pointer;
+}
+
+.waehlbar:active,
+.hinzugefuegt {
+  background: var(--feld);
+}
+
+.auswahl-plus {
+  color: #ff2d92;
+  font-size: 22px;
+  padding: 0 8px;
+}
+
+.loeschen {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: var(--text-leise);
+  font-size: 16px;
+  border-radius: 50%;
+}
+
+.loeschen:active {
+  background: var(--feld);
+  color: var(--rot);
+}
+
+/* ---------- Tacho ---------- */
+
+.tacho {
+  text-align: center;
+}
+
+.tacho-svg {
+  width: 100%;
+  max-width: 300px;
+  display: block;
+  margin: 0 auto;
+}
+
+.tacho-zeiger {
+  transform-origin: 100px 100px;
+  transition: transform 0.8s cubic-bezier(0.34, 1.4, 0.64, 1);
+  stroke: var(--text);
+  fill: var(--text);
+}
+
+.tacho-wert {
+  margin: 4px 0 0;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tacho-stufe {
+  margin: 0 0 8px;
+  font-weight: 600;
+  color: var(--text-leise);
+}
+
+.ergebnis {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 12px 0;
+  border-top: 1px solid var(--linie);
+  font-size: 17px;
+}
+
+.ergebnis strong {
+  font-size: 22px;
+}
+
+.ergebnis small {
+  display: block;
+  text-align: right;
+  color: var(--text-leise);
+}
+
+.meldung {
+  margin: 0 0 12px;
+  color: var(--text-leise);
+  font-size: 14px;
+}
+
+.meldung:empty {
+  display: none;
+}
+
+/* ---------- Buttons ---------- */
+
+.knopf {
+  width: 100%;
+  min-height: 50px;
+  border: none;
+  border-radius: 25px;
+  background: var(--akzent);
+  color: var(--akzent-text);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.knopf-zweit {
+  margin-top: 10px;
+  background: var(--feld);
+  color: var(--text);
+}
+
+.eco-zeile {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 16px;
+}
+
+.eco-knopf {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid var(--eco);
+  background: var(--karte);
+  color: var(--eco);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: pre-line;
+}
+
+/* ---------- Fenster (Dialoge) ---------- */
+
+.fenster {
+  width: min(560px, 100%);
+  max-height: 85vh;
+  margin: auto auto 0;
+  border: none;
+  border-radius: 20px 20px 0 0;
+  padding: 16px 16px calc(env(safe-area-inset-bottom) + 24px);
+  background: var(--karte);
+  color: var(--text);
+}
+
+@media (min-width: 600px) {
+  .fenster {
+    margin: auto;
+    border-radius: 20px;
+  }
+}
+
+.fenster::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+
+.fenster-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.fenster-kopf h2 {
+  margin: 0;
+}
+
+.fenster-zu {
+  border: none;
+  background: none;
+  color: var(--akzent);
+  font-weight: 600;
+  font-size: 17px;
+  padding: 10px 4px;
+}
+
+.rechenweg p {
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+
+.rechenweg .formel {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--feld);
+  font-weight: 600;
+  white-space: pre-line;
+}
+
+.rechenweg .fett {
+  font-weight: 700;
+}

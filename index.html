@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Stromi – Stromverbrauch berechnen</title>
+    <meta name="description" content="Berechne, wie viel Strom deine Geräte verbrauchen und was das kostet." />
+
+    <!-- Damit Stromi auf iPhone/iPad wie eine App wirkt ("Zum Home-Bildschirm") -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Stromi" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  </head>
+  <body>
+    <main class="app">
+      <!-- Kopfzeile: ☰ Ansicht wechseln · Titel · ⚙️ Einstellungen -->
+      <header class="kopf">
+        <button id="menu" class="rund-knopf" type="button" data-i18n-label="menu.label">☰</button>
+        <h1>⚡ Stromi</h1>
+        <button id="zahnrad" class="rund-knopf" type="button" data-i18n-label="einstellungen.label">⚙️</button>
+      </header>
+
+      <!-- ============ Ansicht 1: Echtzeit ============ -->
+      <div id="ansicht-echtzeit">
+        <!-- ⊕ + Suche -->
+        <div class="suchzeile">
+          <button id="plus" class="plus-knopf" type="button" data-i18n-label="plus.label">＋</button>
+          <div class="suche">
+            <span class="suche-lupe" aria-hidden="true">🔍</span>
+            <input id="suche" type="search" autocomplete="off" data-i18n-placeholder="suche.platzhalter" />
+            <ul id="treffer" class="treffer" role="listbox" hidden></ul>
+          </div>
+        </div>
+
+        <!-- Laufende Geräte -->
+        <section class="karte">
+          <h2 data-i18n="aktiv.titel"></h2>
+          <ul id="aktiv" class="liste"></ul>
+          <p id="aktiv-leer" class="leise" data-i18n="aktiv.leer"></p>
+        </section>
+
+        <!-- Tacho -->
+        <section class="karte tacho-karte">
+          <h2 data-i18n="tacho.titel"></h2>
+          <div id="tacho" class="tacho">
+            <p id="tacho-wert" class="tacho-wert">–</p>
+            <p id="tacho-stufe" class="tacho-stufe" data-i18n="tacho.hinweis"></p>
+          </div>
+
+          <label class="feld">
+            <span data-i18n="bis.label"></span>
+            <div class="bis-zeile">
+              <input id="bis" type="time" />
+              <span id="bis-dauer" class="leise"></span>
+            </div>
+          </label>
+
+          <div id="ergebnis" class="ergebnis" hidden>
+            <span id="ergebnis-titel"></span>
+            <span><strong id="ergebnis-kosten"></strong><small id="ergebnis-kwh"></small></span>
+          </div>
+          <p id="meldung" class="meldung" role="status"></p>
+
+          <button id="berechnen" class="knopf" type="button" data-i18n="knopf.berechnen"></button>
+          <button id="rechenweg" class="knopf knopf-zweit" type="button" data-i18n="knopf.rechenweg"></button>
+        </section>
+
+        <div class="eco-zeile">
+          <button id="eco" class="eco-knopf" type="button" data-i18n="knopf.eco"></button>
+        </div>
+      </div>
+
+      <!-- ============ Ansicht 2: Verlauf (kommt in Schritt 4) ============ -->
+      <div id="ansicht-verlauf" hidden>
+        <section class="karte">
+          <h2 data-i18n="verlauf.titel"></h2>
+          <p class="leise" data-i18n="verlauf.bald"></p>
+        </section>
+      </div>
+    </main>
+
+    <!-- ============ Fenster (Dialoge) ============ -->
+
+    <dialog id="dlg-auswahl" class="fenster">
+      <div class="fenster-kopf">
+        <h2 data-i18n="auswahl.titel"></h2>
+        <button class="fenster-zu" type="button" data-i18n="knopf.schliessen"></button>
+      </div>
+      <ul id="auswahl-liste" class="liste auswahl"></ul>
+    </dialog>
+
+    <dialog id="dlg-rechenweg" class="fenster">
+      <div class="fenster-kopf">
+        <h2 data-i18n="rechenweg.titel"></h2>
+        <button class="fenster-zu" type="button" data-i18n="knopf.schliessen"></button>
+      </div>
+      <div id="rechenweg-inhalt" class="rechenweg"></div>
+    </dialog>
+
+    <dialog id="dlg-einstellungen" class="fenster">
+      <div class="fenster-kopf">
+        <h2 data-i18n="einstellungen.titel"></h2>
+        <button class="fenster-zu" type="button" data-i18n="knopf.schliessen"></button>
+      </div>
+      <label class="feld">
+        <span data-i18n="einstellungen.preis"></span>
+        <div class="eingabe-einheit">
+          <input id="preis" type="text" inputmode="decimal" autocomplete="off" />
+          <span>€/kWh</span>
+        </div>
+      </label>
+      <p class="leise klein" data-i18n="einstellungen.preisHinweis"></p>
+      <p class="leise klein" data-i18n="einstellungen.bald"></p>
+    </dialog>
+
+    <dialog id="dlg-eco" class="fenster">
+      <div class="fenster-kopf">
+        <h2 data-i18n="eco.titel"></h2>
+        <button class="fenster-zu" type="button" data-i18n="knopf.schliessen"></button>
+      </div>
+      <p class="leise" data-i18n="eco.bald"></p>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
