@@ -1,4 +1,5 @@
 import './style.css';
+import './update.js';
 import { SPRACHEN } from './sprachen/index.js';
 import { t, uebersetzeSeite, setzeSprache, erkenneSprache, aktuelleSprache } from './i18n.js';
 import { erstelleTacho } from './tacho.js';

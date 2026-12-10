@@ -7,6 +7,12 @@ export default defineConfig({
   plugins: [
     VitePWA({
       registerType: 'autoUpdate', // neue Version wird automatisch geladen
+      injectRegister: false, // Registrierung passiert selbst in src/update.js (mit sofortigem Neuladen)
+      workbox: {
+        // Neue Version sofort aktivieren, statt zu warten, bis die App ganz geschlossen wurde
+        skipWaiting: true,
+        clientsClaim: true,
+      },
       includeAssets: ['icons/apple-touch-icon.png'],
       manifest: {
         name: 'Stromi – Stromverbrauch berechnen',

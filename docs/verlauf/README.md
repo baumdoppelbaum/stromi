@@ -32,3 +32,4 @@ Hinweise zum Wortlaut:
 | 12 | Benachrichtigungen – erst mal weggelassen | [12](wortlaut/12-benachrichtigungen.md) | [12](zusammenfassung/12-benachrichtigungen.md) |
 | 13 | Version 0.7 – Auswertung aus deinen Daten, Zeiteingabe als Dauer | [13](wortlaut/13-version-0-7.md) | [13](zusammenfassung/13-version-0-7.md) |
 | 14 | Dauer: Standardwerte auf 0 | [14](wortlaut/14-dauer-standardwerte.md) | [14](zusammenfassung/14-dauer-standardwerte.md) |
+| 15 | Neue Version sofort anzeigen | [15](wortlaut/15-sofort-aktualisieren.md) | [15](zusammenfassung/15-sofort-aktualisieren.md) |

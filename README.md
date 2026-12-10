@@ -19,6 +19,7 @@ So ist die App entstanden (Prompts und Antworten): [`docs/verlauf/`](docs/verlau
 3. **„Zum Home-Bildschirm“** wählen
 
 Danach startet Stromi wie eine normale App – mit eigenem Icon und auch offline.
+Neue Versionen kommen automatisch: Beim Öffnen lädt Stromi einmal kurz neu, deine Daten bleiben erhalten.
 
 ## So rechnet Stromi
 
@@ -76,6 +77,7 @@ Annahmen und Rechenwege: [`docs/eco-tipps.md`](docs/eco-tipps.md)
 | `src/verlauf-ansicht.js` | Säulendiagramm, Legende und Einträge im Verlauf |
 | `src/eco.js` | eco Hilfe: Auswertung des Verlaufs, Spartipps, Einsparungen, Wochenvergleich, Trend, Quiz-Fragen |
 | `src/eco-ansicht.js` | eco-Fenster und Quiz anzeigen |
+| `src/update.js` | Neue Versionen sofort laden (Service Worker) |
 | `src/main.js` | Bedienung: Geräte hinzufügen, berechnen, Rechenweg, Einstellungen |
 | `src/style.css` | Aussehen (iOS-Stil, heller und dunkler Modus) |
 | `vite.config.js` | Build-Einstellungen und App-Einstellungen (PWA) |
