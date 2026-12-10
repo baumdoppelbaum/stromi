@@ -60,12 +60,15 @@ export default {
   'verlauf.bald': 'Yakında burada günlük ve haftalık tüketiminin sütun grafiği olacak. 📊',
   'einheit.h': 'sa',
   'einheit.min': 'dk',
-  'name.fernseher': 'Televizyon',
-  'name.laptop': 'Dizüstü bilgisayar',
-  'name.wasserkocher': 'Su ısıtıcı',
-  'name.foehn': 'Saç kurutma makinesi',
-  'name.spielkonsole': 'Oyun konsolu',
-  'name.handy': 'Telefon şarjı',
-  'name.lampe': 'Lamba (LED)',
-  'name.mikrowelle': 'Mikrodalga fırın',
+
+  // Gerätekategorien (Markennamen werden nicht übersetzt)
+  'kategorie.fernseher': 'Televizyon',
+  'kategorie.handy': 'Telefon şarjı',
+  'kategorie.mikrowelle': 'Mikrodalga',
+  'kategorie.wasserkocher': 'Su ısıtıcısı',
+  'kategorie.staubsauger': 'Elektrikli süpürge',
+  'kategorie.vape': 'Vape şarjı',
+  'kategorie.airfryer': 'Airfryer',
+  'kategorie.eigene': '⭐ Cihazlarım',
+  'marke.andere': 'diğer marka',
 };

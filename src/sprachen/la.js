@@ -60,12 +60,15 @@ export default {
   'verlauf.bald': 'Mox hic diagramma columnarum consumptionis tuae diurnae et hebdomadalis apparebit. 📊',
   'einheit.h': 'h',
   'einheit.min': 'min',
-  'name.fernseher': 'Televisio',
-  'name.laptop': 'Computatrum portabile',
-  'name.wasserkocher': 'Ahenum electricum',
-  'name.foehn': 'Siccatorium capillorum',
-  'name.spielkonsole': 'Machina lusoria',
-  'name.handy': 'Telephonum onerare',
-  'name.lampe': 'Lucerna (LED)',
-  'name.mikrowelle': 'Furnus microundarum',
+
+  // Gerätekategorien (Markennamen werden nicht übersetzt)
+  'kategorie.fernseher': 'Televisio',
+  'kategorie.handy': 'Telephonum onerans',
+  'kategorie.mikrowelle': 'Furnus microundarum',
+  'kategorie.wasserkocher': 'Aquae calefactorium',
+  'kategorie.staubsauger': 'Pulveris haurium',
+  'kategorie.vape': 'Vaporatorium onerans',
+  'kategorie.airfryer': 'Frixorium aerium',
+  'kategorie.eigene': '⭐ Instrumenta mea',
+  'marke.andere': 'alia nota',
 };

@@ -7,6 +7,7 @@ import {
   speichere,
   neueId,
   alleGeraete,
+  geraeteNachKategorie,
   findeGeraet,
   speichereGeraet,
   loescheGeraet,
@@ -44,13 +45,22 @@ function neu(tag, klasse, text) {
 const setzeTacho = erstelleTacho($('tacho'));
 
 /** Eine Zeile für ein Gerät (Icon, Name, Unterzeile) – wird in mehreren Listen benutzt. */
-function geraeteZeile(geraet, unterzeile = formatWatt(geraet.watt)) {
+function geraeteZeile(geraet, unterzeile = formatWatt(geraet.watt), name = geraet.name) {
   const li = neu('li', 'eintrag');
   li.append(neu('span', 'eintrag-icon', geraet.icon));
   const text = neu('div', 'eintrag-text');
-  text.append(neu('strong', '', geraet.name), neu('small', '', unterzeile));
+  text.append(neu('strong', '', name), neu('small', '', unterzeile));
   li.append(text);
   return li;
+}
+
+/** Füllt eine Liste nach Kategorien gruppiert: Überschrift, dann die Marken darunter. */
+function fuelleGruppiert(liste, baueZeile) {
+  liste.replaceChildren();
+  for (const gruppe of geraeteNachKategorie()) {
+    liste.append(neu('li', 'gruppe', gruppe.titel));
+    for (const geraet of gruppe.geraete) liste.append(baueZeile(geraet));
+  }
 }
 
 // ---------- Laufende Geräte ----------
@@ -124,10 +134,8 @@ function zeigeTreffer() {
 // ---------- ⊕ Auswahlfenster mit allen Geräten ----------
 
 function oeffneAuswahl() {
-  const liste = $('auswahl-liste');
-  liste.replaceChildren();
-  for (const geraet of alleGeraete()) {
-    const li = geraeteZeile(geraet);
+  fuelleGruppiert($('auswahl-liste'), (geraet) => {
+    const li = geraeteZeile(geraet, formatWatt(geraet.watt), geraet.kurz);
     li.classList.add('waehlbar');
     li.append(neu('span', 'auswahl-plus', '＋'));
     li.addEventListener('click', () => {
@@ -135,8 +143,8 @@ function oeffneAuswahl() {
       li.classList.add('hinzugefuegt');
       setTimeout(() => li.classList.remove('hinzugefuegt'), 400);
     });
-    liste.append(li);
-  }
+    return li;
+  });
   $('dlg-auswahl').showModal();
 }
 
@@ -278,18 +286,15 @@ function aenderePreis() {
 // ---------- Einstellungen: Geräteliste ----------
 
 function zeigeGeraeteListe() {
-  const liste = $('geraete-liste');
-  liste.replaceChildren();
-  for (const geraet of alleGeraete()) {
+  fuelleGruppiert($('geraete-liste'), (geraet) => {
     let unterzeile = formatWatt(geraet.watt);
-    if (geraet.eigen) unterzeile += ' · ' + t('geraet.eigenes');
-    else if (geraet.watt !== geraet.original) unterzeile += ' · ' + t('geraet.angepasst');
-    const li = geraeteZeile(geraet, unterzeile);
+    if (!geraet.eigen && geraet.watt !== geraet.original) unterzeile += ' · ' + t('geraet.angepasst');
+    const li = geraeteZeile(geraet, unterzeile, geraet.kurz);
     li.classList.add('waehlbar');
     li.append(neu('span', 'pfeil', '›'));
     li.addEventListener('click', () => oeffneGeraetDialog(geraet.id));
-    liste.append(li);
-  }
+    return li;
+  });
 }
 
 let bearbeiteteId = null; // null = neues Gerät

@@ -478,6 +478,75 @@ input.ungueltig {
   }
 }
 
+/* Überschrift einer Gerätekategorie in den Listen */
+.liste .gruppe {
+  list-style: none;
+  margin-top: 14px;
+  padding: 6px 0 2px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-leise);
+}
+
+.liste .gruppe:first-child {
+  margin-top: 0;
+}
+
+/* ---------- Breitbild: iPad (ab iPad mini hochkant) und Monitor ---------- */
+
+@media (min-width: 740px) {
+  .app {
+    max-width: 1120px;
+    padding-left: calc(env(safe-area-inset-left) + 32px);
+    padding-right: calc(env(safe-area-inset-right) + 32px);
+  }
+
+  /* Zwei Spalten: links Suche + Geräte + eco, rechts der Tacho */
+  .echtzeit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'suche tacho'
+      'aktiv tacho'
+      'eco   tacho';
+    grid-template-rows: auto auto 1fr;
+    column-gap: 24px;
+    align-items: start;
+  }
+
+  .suchzeile {
+    grid-area: suche;
+  }
+
+  .aktiv-karte {
+    grid-area: aktiv;
+  }
+
+  .tacho-karte {
+    grid-area: tacho;
+    position: sticky;
+    top: 16px;
+  }
+
+  .eco-zeile {
+    grid-area: eco;
+  }
+
+  .tacho-svg {
+    max-width: 380px;
+  }
+
+  .tacho-wert {
+    font-size: 44px;
+  }
+
+  .fenster {
+    width: min(680px, 100%);
+  }
+}
+
 .fenster::backdrop {
   background: rgb(0 0 0 / 0.4);
 }

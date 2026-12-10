@@ -60,12 +60,15 @@ export default {
   'verlauf.bald': 'Bientôt, le diagramme en barres de ta consommation quotidienne et hebdomadaire apparaîtra ici. 📊',
   'einheit.h': 'h',
   'einheit.min': 'min',
-  'name.fernseher': 'Télévision',
-  'name.laptop': 'Ordinateur portable',
-  'name.wasserkocher': 'Bouilloire',
-  'name.foehn': 'Sèche-cheveux',
-  'name.spielkonsole': 'Console de jeux',
-  'name.handy': 'Recharge du téléphone',
-  'name.lampe': 'Lampe (LED)',
-  'name.mikrowelle': 'Micro-ondes',
+
+  // Gerätekategorien (Markennamen werden nicht übersetzt)
+  'kategorie.fernseher': 'Télévision',
+  'kategorie.handy': 'Recharge du téléphone',
+  'kategorie.mikrowelle': 'Micro-ondes',
+  'kategorie.wasserkocher': 'Bouilloire',
+  'kategorie.staubsauger': 'Aspirateur',
+  'kategorie.vape': 'Recharge de vape',
+  'kategorie.airfryer': 'Friteuse à air',
+  'kategorie.eigene': '⭐ Mes appareils',
+  'marke.andere': 'autre marque',
 };

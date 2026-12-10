@@ -6,7 +6,7 @@ wie viel Strom das war und was es gekostet hat.
 
 👉 **App öffnen:** https://baumdoppelbaum.github.io/stromi/
 
-<img src="docs/screenshots/2026-12-10-v0.2-3-berechnet-hell.png" alt="Stromi Screenshot" width="260"> <img src="docs/screenshots/2026-12-10-v0.3-2-einstellungen-geraeteliste.png" alt="Stromi Einstellungen" width="260">
+<img src="docs/screenshots/2026-12-10-v0.4-1-iphone-start.png" alt="Stromi auf dem iPhone" width="220"> <img src="docs/screenshots/2026-12-10-v0.4-6-monitor-hell.png" alt="Stromi auf dem Monitor" width="520">
 
 Weitere Zwischenstände: [`docs/screenshots/`](docs/screenshots/) · Entwürfe: [`docs/skizzen/`](docs/skizzen/) ·
 So ist die App entstanden (Prompts und Antworten): [`docs/verlauf/`](docs/verlauf/)
@@ -34,7 +34,7 @@ Beispiel: Wasserkocher mit 2000 W, 6 Minuten (= 0,1 h) bei 0,38 €/kWh
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Aufbau der Seite |
-| `src/geraete.js` | Liste der Geräte mit Watt-Angabe (noch Platzhalter) |
+| `src/geraete.js` | Unsere Geräteliste (7 Kategorien, je 5 Marken), Werte erklärt in [`docs/geraeteliste.md`](docs/geraeteliste.md) |
 | `src/rechner.js` | Rechenformeln, Verbrauchsstufen und Zahlenformat |
 | `src/tacho.js` | Die bunte Tacho-Anzeige |
 | `src/i18n.js` | Sprache wechseln, Texte holen, iPhone-Sprache erkennen |

@@ -60,12 +60,15 @@ export default {
   'verlauf.bald': 'În curând aici va apărea diagrama cu bare a consumului tău zilnic și săptămânal. 📊',
   'einheit.h': 'h',
   'einheit.min': 'min',
-  'name.fernseher': 'Televizor',
-  'name.laptop': 'Laptop',
-  'name.wasserkocher': 'Fierbător',
-  'name.foehn': 'Uscător de păr',
-  'name.spielkonsole': 'Consolă de jocuri',
-  'name.handy': 'Încărcare telefon',
-  'name.lampe': 'Lampă (LED)',
-  'name.mikrowelle': 'Cuptor cu microunde',
+
+  // Gerätekategorien (Markennamen werden nicht übersetzt)
+  'kategorie.fernseher': 'Televizor',
+  'kategorie.handy': 'Încărcare telefon',
+  'kategorie.mikrowelle': 'Cuptor cu microunde',
+  'kategorie.wasserkocher': 'Fierbător',
+  'kategorie.staubsauger': 'Aspirator',
+  'kategorie.vape': 'Încărcare vape',
+  'kategorie.airfryer': 'Friteuză cu aer',
+  'kategorie.eigene': '⭐ Dispozitivele mele',
+  'marke.andere': 'altă marcă',
 };

@@ -60,12 +60,15 @@ export default {
   'verlauf.bald': 'Скоро здесь будет столбчатая диаграмма твоего дневного и недельного потребления. 📊',
   'einheit.h': 'ч',
   'einheit.min': 'мин',
-  'name.fernseher': 'Телевизор',
-  'name.laptop': 'Ноутбук',
-  'name.wasserkocher': 'Электрочайник',
-  'name.foehn': 'Фен',
-  'name.spielkonsole': 'Игровая приставка',
-  'name.handy': 'Зарядка телефона',
-  'name.lampe': 'Лампа (LED)',
-  'name.mikrowelle': 'Микроволновка',
+
+  // Gerätekategorien (Markennamen werden nicht übersetzt)
+  'kategorie.fernseher': 'Телевизор',
+  'kategorie.handy': 'Зарядка телефона',
+  'kategorie.mikrowelle': 'Микроволновка',
+  'kategorie.wasserkocher': 'Электрочайник',
+  'kategorie.staubsauger': 'Пылесос',
+  'kategorie.vape': 'Зарядка вейпа',
+  'kategorie.airfryer': 'Аэрогриль',
+  'kategorie.eigene': '⭐ Мои устройства',
+  'marke.andere': 'другая марка',
 };

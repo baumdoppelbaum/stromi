@@ -60,12 +60,15 @@ export default {
   'verlauf.bald': 'قريبًا سيظهر هنا مخطط أعمدة لاستهلاكك اليومي والأسبوعي. 📊',
   'einheit.h': 'س',
   'einheit.min': 'د',
-  'name.fernseher': 'تلفاز',
-  'name.laptop': 'حاسوب محمول',
-  'name.wasserkocher': 'غلاية كهربائية',
-  'name.foehn': 'مجفف شعر',
-  'name.spielkonsole': 'جهاز ألعاب',
-  'name.handy': 'شحن الهاتف',
-  'name.lampe': 'مصباح (LED)',
-  'name.mikrowelle': 'ميكروويف',
+
+  // Gerätekategorien (Markennamen werden nicht übersetzt)
+  'kategorie.fernseher': 'تلفاز',
+  'kategorie.handy': 'شحن الهاتف',
+  'kategorie.mikrowelle': 'ميكروويف',
+  'kategorie.wasserkocher': 'غلاية كهربائية',
+  'kategorie.staubsauger': 'مكنسة كهربائية',
+  'kategorie.vape': 'شحن السيجارة الإلكترونية',
+  'kategorie.airfryer': 'قلاية هوائية',
+  'kategorie.eigene': '⭐ أجهزتي',
+  'marke.andere': 'علامة أخرى',
 };

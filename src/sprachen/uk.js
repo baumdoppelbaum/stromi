@@ -60,12 +60,15 @@ export default {
   'verlauf.bald': 'Незабаром тут буде стовпчикова діаграма твого денного й тижневого споживання. 📊',
   'einheit.h': 'год',
   'einheit.min': 'хв',
-  'name.fernseher': 'Телевізор',
-  'name.laptop': 'Ноутбук',
-  'name.wasserkocher': 'Електрочайник',
-  'name.foehn': 'Фен',
-  'name.spielkonsole': 'Ігрова консоль',
-  'name.handy': 'Заряджання телефону',
-  'name.lampe': 'Лампа (LED)',
-  'name.mikrowelle': 'Мікрохвильовка',
+
+  // Gerätekategorien (Markennamen werden nicht übersetzt)
+  'kategorie.fernseher': 'Телевізор',
+  'kategorie.handy': 'Заряджання телефону',
+  'kategorie.mikrowelle': 'Мікрохвильовка',
+  'kategorie.wasserkocher': 'Електрочайник',
+  'kategorie.staubsauger': 'Пилосос',
+  'kategorie.vape': 'Заряджання вейпа',
+  'kategorie.airfryer': 'Аерогриль',
+  'kategorie.eigene': '⭐ Мої пристрої',
+  'marke.andere': 'інша марка',
 };

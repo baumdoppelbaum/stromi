@@ -60,12 +60,15 @@ export default {
   'verlauf.bald': '這裡很快會有顯示每日和每週用電的長條圖。📊',
   'einheit.h': '小時',
   'einheit.min': '分鐘',
-  'name.fernseher': '電視',
-  'name.laptop': '筆記型電腦',
-  'name.wasserkocher': '電熱水壺',
-  'name.foehn': '吹風機',
-  'name.spielkonsole': '遊戲機',
-  'name.handy': '手機充電',
-  'name.lampe': '燈（LED）',
-  'name.mikrowelle': '微波爐',
+
+  // Gerätekategorien (Markennamen werden nicht übersetzt)
+  'kategorie.fernseher': '電視',
+  'kategorie.handy': '手機充電',
+  'kategorie.mikrowelle': '微波爐',
+  'kategorie.wasserkocher': '電熱水壺',
+  'kategorie.staubsauger': '吸塵器',
+  'kategorie.vape': '電子菸充電',
+  'kategorie.airfryer': '氣炸鍋',
+  'kategorie.eigene': '⭐ 我的裝置',
+  'marke.andere': '其他品牌',
 };

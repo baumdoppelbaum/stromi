@@ -60,12 +60,15 @@ export default {
   'verlauf.bald': 'Malapit nang lumabas dito ang bar chart ng iyong araw-araw at lingguhang konsumo. 📊',
   'einheit.h': 'h',
   'einheit.min': 'min',
-  'name.fernseher': 'Telebisyon',
-  'name.laptop': 'Laptop',
-  'name.wasserkocher': 'Electric kettle',
-  'name.foehn': 'Hair dryer',
-  'name.spielkonsole': 'Game console',
-  'name.handy': 'Pag-charge ng cellphone',
-  'name.lampe': 'Ilaw (LED)',
-  'name.mikrowelle': 'Microwave',
+
+  // Gerätekategorien (Markennamen werden nicht übersetzt)
+  'kategorie.fernseher': 'Telebisyon',
+  'kategorie.handy': 'Pag-charge ng telepono',
+  'kategorie.mikrowelle': 'Microwave',
+  'kategorie.wasserkocher': 'Electric kettle',
+  'kategorie.staubsauger': 'Vacuum cleaner',
+  'kategorie.vape': 'Pag-charge ng vape',
+  'kategorie.airfryer': 'Air fryer',
+  'kategorie.eigene': '⭐ Aking mga device',
+  'marke.andere': 'ibang brand',
 };

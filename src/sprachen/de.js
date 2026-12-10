@@ -76,13 +76,14 @@ export default {
   'einheit.h': 'h',
   'einheit.min': 'min',
 
-  // Namen der (Platzhalter-)Geräte
-  'name.fernseher': 'Fernseher',
-  'name.laptop': 'Laptop',
-  'name.wasserkocher': 'Wasserkocher',
-  'name.foehn': 'Föhn',
-  'name.spielkonsole': 'Spielkonsole',
-  'name.handy': 'Handy laden',
-  'name.lampe': 'Lampe (LED)',
-  'name.mikrowelle': 'Mikrowelle',
+  // Gerätekategorien (Markennamen werden nicht übersetzt)
+  'kategorie.fernseher': 'Fernseher',
+  'kategorie.handy': 'Handy laden',
+  'kategorie.mikrowelle': 'Mikrowelle',
+  'kategorie.wasserkocher': 'Wasserkocher',
+  'kategorie.staubsauger': 'Staubsauger',
+  'kategorie.vape': 'Vape laden',
+  'kategorie.airfryer': 'Airfryer',
+  'kategorie.eigene': '⭐ Eigene Geräte',
+  'marke.andere': 'andere Marke',
 };

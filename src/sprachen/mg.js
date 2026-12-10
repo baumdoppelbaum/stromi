@@ -60,12 +60,15 @@ export default {
   'verlauf.bald': 'Tsy ho ela dia hiseho eto ny kisary andry momba ny fanjifanao isan’andro sy isan-kerinandro. 📊',
   'einheit.h': 'h',
   'einheit.min': 'min',
-  'name.fernseher': 'Fahitalavitra',
-  'name.laptop': 'Solosaina finday',
-  'name.wasserkocher': 'Fampangotrahana rano',
-  'name.foehn': 'Fanamainana volo',
-  'name.spielkonsole': 'Fitaovana filalaovana',
-  'name.handy': 'Famenoana bateria finday',
-  'name.lampe': 'Jiro (LED)',
-  'name.mikrowelle': 'Micro-onde',
+
+  // Gerätekategorien (Markennamen werden nicht übersetzt)
+  'kategorie.fernseher': 'Fahitalavitra',
+  'kategorie.handy': 'Famandrihana finday',
+  'kategorie.mikrowelle': 'Lafaoro micro-ondes',
+  'kategorie.wasserkocher': 'Fampangotrahan-drano',
+  'kategorie.staubsauger': 'Fitroka vovoka',
+  'kategorie.vape': 'Famandrihana vape',
+  'kategorie.airfryer': 'Air fryer',
+  'kategorie.eigene': '⭐ Ny fitaovako',
+  'marke.andere': 'marika hafa',
 };

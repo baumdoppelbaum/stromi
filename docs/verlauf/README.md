@@ -26,3 +26,4 @@ Hinweise zum Wortlaut:
 | 06 | Version 0.2 – neue Startseite | [06](wortlaut/06-version-0-2.md) | [06](zusammenfassung/06-version-0-2.md) |
 | 07 | Dokumentation und erster Upload | [07](wortlaut/07-dokumentation.md) | [07](zusammenfassung/07-dokumentation.md) |
 | 08 | Version 0.3 – Einstellungen, 16 Sprachen, Geräteliste | [08](wortlaut/08-version-0-3.md) | [08](zusammenfassung/08-version-0-3.md) |
+| 09 | Version 0.4 – echte Geräteliste, Breitbild für iPad und Monitor | [09](wortlaut/09-version-0-4.md) | [09](zusammenfassung/09-version-0-4.md) |

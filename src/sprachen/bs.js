@@ -60,12 +60,15 @@ export default {
   'verlauf.bald': 'Uskoro će ovdje biti stupčasti dijagram tvoje dnevne i sedmične potrošnje. 📊',
   'einheit.h': 'h',
   'einheit.min': 'min',
-  'name.fernseher': 'Televizor',
-  'name.laptop': 'Laptop',
-  'name.wasserkocher': 'Kuhalo za vodu',
-  'name.foehn': 'Fen za kosu',
-  'name.spielkonsole': 'Igraća konzola',
-  'name.handy': 'Punjenje mobitela',
-  'name.lampe': 'Lampa (LED)',
-  'name.mikrowelle': 'Mikrovalna pećnica',
+
+  // Gerätekategorien (Markennamen werden nicht übersetzt)
+  'kategorie.fernseher': 'Televizor',
+  'kategorie.handy': 'Punjenje telefona',
+  'kategorie.mikrowelle': 'Mikrovalna',
+  'kategorie.wasserkocher': 'Kuhalo za vodu',
+  'kategorie.staubsauger': 'Usisivač',
+  'kategorie.vape': 'Punjenje vejpa',
+  'kategorie.airfryer': 'Friteza na vrući zrak',
+  'kategorie.eigene': '⭐ Moji uređaji',
+  'marke.andere': 'druga marka',
 };

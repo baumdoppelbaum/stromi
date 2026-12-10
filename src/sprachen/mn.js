@@ -60,12 +60,15 @@ export default {
   'verlauf.bald': 'Удахгүй энд өдөр болон долоо хоногийн хэрэглээний баганан диаграм гарна. 📊',
   'einheit.h': 'ц',
   'einheit.min': 'мин',
-  'name.fernseher': 'Телевизор',
-  'name.laptop': 'Зөөврийн компьютер',
-  'name.wasserkocher': 'Цахилгаан данх',
-  'name.foehn': 'Үс хатаагч',
-  'name.spielkonsole': 'Тоглоомын консол',
-  'name.handy': 'Утас цэнэглэх',
-  'name.lampe': 'Чийдэн (LED)',
-  'name.mikrowelle': 'Богино долгионы зуух',
+
+  // Gerätekategorien (Markennamen werden nicht übersetzt)
+  'kategorie.fernseher': 'Телевизор',
+  'kategorie.handy': 'Утас цэнэглэх',
+  'kategorie.mikrowelle': 'Богино долгионы зуух',
+  'kategorie.wasserkocher': 'Цахилгаан данх',
+  'kategorie.staubsauger': 'Тоос сорогч',
+  'kategorie.vape': 'Вейп цэнэглэх',
+  'kategorie.airfryer': 'Агаарын шарагч',
+  'kategorie.eigene': '⭐ Миний төхөөрөмжүүд',
+  'marke.andere': 'өөр брэнд',
 };

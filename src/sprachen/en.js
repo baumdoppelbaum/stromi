@@ -60,12 +60,15 @@ export default {
   'verlauf.bald': 'A bar chart of your daily and weekly usage is coming here soon. 📊',
   'einheit.h': 'h',
   'einheit.min': 'min',
-  'name.fernseher': 'TV',
-  'name.laptop': 'Laptop',
-  'name.wasserkocher': 'Kettle',
-  'name.foehn': 'Hair dryer',
-  'name.spielkonsole': 'Games console',
-  'name.handy': 'Phone charging',
-  'name.lampe': 'Lamp (LED)',
-  'name.mikrowelle': 'Microwave',
+
+  // Gerätekategorien (Markennamen werden nicht übersetzt)
+  'kategorie.fernseher': 'TV',
+  'kategorie.handy': 'Phone charging',
+  'kategorie.mikrowelle': 'Microwave',
+  'kategorie.wasserkocher': 'Kettle',
+  'kategorie.staubsauger': 'Vacuum cleaner',
+  'kategorie.vape': 'Vape charging',
+  'kategorie.airfryer': 'Air fryer',
+  'kategorie.eigene': '⭐ My devices',
+  'marke.andere': 'other brand',
 };

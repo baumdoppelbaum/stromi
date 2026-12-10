@@ -60,12 +60,15 @@ export default {
   'verlauf.bald': 'Snart kommer ett stapeldiagram över din dagliga och veckovisa förbrukning här. 📊',
   'einheit.h': 'h',
   'einheit.min': 'min',
-  'name.fernseher': 'TV',
-  'name.laptop': 'Bärbar dator',
-  'name.wasserkocher': 'Vattenkokare',
-  'name.foehn': 'Hårtork',
-  'name.spielkonsole': 'Spelkonsol',
-  'name.handy': 'Mobilladdning',
-  'name.lampe': 'Lampa (LED)',
-  'name.mikrowelle': 'Mikrovågsugn',
+
+  // Gerätekategorien (Markennamen werden nicht übersetzt)
+  'kategorie.fernseher': 'TV',
+  'kategorie.handy': 'Laddning av mobil',
+  'kategorie.mikrowelle': 'Mikrovågsugn',
+  'kategorie.wasserkocher': 'Vattenkokare',
+  'kategorie.staubsauger': 'Dammsugare',
+  'kategorie.vape': 'Laddning av vape',
+  'kategorie.airfryer': 'Airfryer',
+  'kategorie.eigene': '⭐ Mina enheter',
+  'marke.andere': 'annat märke',
 };

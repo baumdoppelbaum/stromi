@@ -45,18 +45,42 @@ export function neueId() {
 
 // ---------- Geräteliste ----------
 
-/** Alle Geräte: eingebaute (mit übersetztem Namen und ggf. angepasster Watt-Zahl) + eigene. */
+/**
+ * Alle Geräte: eingebaute (mit übersetztem Namen und ggf. angepasster Watt-Zahl) + eigene.
+ * name  = voller Name, z. B. "Fernseher · Samsung"
+ * kurz  = Name innerhalb der Kategorie, z. B. "Samsung"
+ */
 export function alleGeraete() {
-  const eingebaut = GERAETE.map((g) => ({
-    id: g.id,
-    icon: g.icon,
-    name: t('name.' + g.id),
-    watt: daten.watt[g.id] ?? g.watt,
-    original: g.watt,
-    eigen: false,
-  }));
-  const eigene = daten.eigene.map((g) => ({ ...g, eigen: true }));
+  const eingebaut = GERAETE.map((g) => {
+    const kurz = g.marke ?? t('marke.andere');
+    return {
+      id: g.id,
+      icon: g.icon,
+      kategorie: g.kategorie,
+      kurz,
+      name: `${t('kategorie.' + g.kategorie)} · ${kurz}`,
+      watt: daten.watt[g.id] ?? g.watt,
+      original: g.watt,
+      eigen: false,
+    };
+  });
+  const eigene = daten.eigene.map((g) => ({ ...g, kurz: g.name, kategorie: 'eigene', eigen: true }));
   return [...eingebaut, ...eigene];
+}
+
+/** Geräte nach Kategorie gruppiert: [{ kategorie, titel, geraete: [...] }] */
+export function geraeteNachKategorie() {
+  const gruppen = [];
+  for (const g of alleGeraete()) {
+    let gruppe = gruppen.find((x) => x.kategorie === g.kategorie);
+    if (!gruppe) {
+      gruppe = { kategorie: g.kategorie, titel: `${g.icon} ${t('kategorie.' + g.kategorie)}`, geraete: [] };
+      if (g.kategorie === 'eigene') gruppe.titel = t('kategorie.eigene');
+      gruppen.push(gruppe);
+    }
+    gruppe.geraete.push(g);
+  }
+  return gruppen;
 }
 
 export function findeGeraet(id) {
