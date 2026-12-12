@@ -35,6 +35,7 @@ import { zeigeVerlauf, richteVerlaufEin, verlaufAufAnfang } from './verlauf-ansi
 import { zeigeEco } from './eco-ansicht.js';
 import { richteTropfenEin } from './tropfen.js';
 import { richteEinstellungenEin } from './einstellungen.js';
+import { richteThemaEin } from './thema.js';
 
 let ergebnis = null; // Ergebnis der letzten Berechnung (oder null)
 
@@ -586,6 +587,7 @@ richteEinstellungenEin();
 $('eco').addEventListener('click', () => zeigeAnsicht('eco'));
 $('nav-jetzt').addEventListener('click', () => zeigeAnsicht('jetzt'));
 $('nav-verlauf').addEventListener('click', () => zeigeAnsicht('verlauf'));
+richteThemaEin();
 richteTropfenEin();
 $('sprache').addEventListener('change', aendereSprache);
 $('preis').addEventListener('input', aenderePreis);

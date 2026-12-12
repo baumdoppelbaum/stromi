@@ -34,6 +34,51 @@
   }
 }
 
+/* ---------- Hell/Dunkel von Hand (data-thema am <html>) ---------- */
+:root[data-thema='hell'] {
+  --hintergrund: #f4f5f9;
+  --karte: #ffffff;
+  --text: #0f1222;
+  --text-leise: #6f7590;
+  --linie: #e8eaf1;
+  --feld: #eef0f6;
+  --akzent: #5b5bf6;
+  --akzent-2: #8b5cf6;
+  --akzent-verlauf: linear-gradient(135deg, var(--akzent), var(--akzent-2));
+  --akzent-text: #ffffff;
+  --eco: #10b981;
+  --gruen: #22c55e;
+  --gelb: #facc15;
+  --rot: #ef4444;
+  --radius: 28px;
+  --radius-klein: 16px;
+  --schatten: 0 1px 2px rgb(15 18 34 / 0.04), 0 12px 32px -12px rgb(15 18 34 / 0.14);
+
+  color-scheme: light;
+}
+
+:root[data-thema='dunkel'] {
+    --hintergrund: #0b0c11;
+    --karte: #16171f;
+    --text: #f3f4f8;
+    --text-leise: #8b90a6;
+    --linie: #262833;
+    --feld: #20222c;
+    --akzent: #6d6dff;
+    --rot: #f87171;
+    --schatten: 0 0 0 1px rgb(255 255 255 / 0.05), 0 20px 40px -20px rgb(0 0 0 / 0.6);
+  
+  color-scheme: dark;
+}
+
+/* Beim Umschalten gleiten alle Farben der Seite mit (nicht der Schalter selbst) */
+.thema-wechsel body,
+.thema-wechsel body *:not(.thema-umschalter, .thema-umschalter *) {
+  transition: background-color 0.42s ease, color 0.42s ease, border-color 0.42s ease, fill 0.42s ease,
+    box-shadow 0.42s ease !important;
+}
+
+
 * {
   box-sizing: border-box;
 }
@@ -1717,4 +1762,55 @@ body:has(dialog[open]) .unten {
 
 .rechenweg .fett {
   font-weight: 700;
+}
+
+/* ---------- Hell/Dunkel-Schalter: ein Tropfen-Umschalter mit Sonne (hell) und Mond (dunkel) ---------- */
+.umschalter.thema-umschalter {
+  flex: none;
+  gap: 2px;
+  margin: 0;
+  padding: 4px;
+  border-radius: 99px;
+  transition: background-color 0.42s ease;
+}
+
+.thema-umschalter button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  min-height: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 99px;
+  color: var(--text-leise);
+}
+
+.thema-umschalter svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* der Tropfen: links hell, rechts dunkel – die Farbe wechselt, während er fällt */
+.thema-umschalter .tropfen path {
+  fill: #ffffff;
+  transition: fill 0.38s ease;
+}
+
+.thema-umschalter.dunkel .tropfen path {
+  fill: #1e1b4b;
+}
+
+.thema-umschalter.hat-tropfen > #thema-hell.aktiv {
+  color: #f59e0b;
+}
+
+.thema-umschalter.hat-tropfen > #thema-dunkel.aktiv {
+  color: #e0e7ff;
+}
+
+/* der Tropfen ist hier die Fläche – die Knöpfe selbst bleiben durchsichtig */
+.thema-umschalter.hat-tropfen > button.aktiv {
+  background: transparent;
+  box-shadow: none;
 }

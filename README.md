@@ -90,6 +90,7 @@ Annahmen und Rechenwege: [`docs/eco-tipps.md`](docs/eco-tipps.md)
 | `src/eco-ansicht.js` | eco Hilfe und Quiz anzeigen |
 | `src/einstellungen.js` | Einstellungen: wachsen aus dem Zahnrad auf, Zahnrad schließt sie wieder; „Geräte“ gleitet nach oben zur eigenen Seite mit festem Kopf |
 | `src/tropfen.js` | Wassertropfen-Animation der Umschalter und der Leiste unten (löst sich, fällt mit Schwerkraft, federt nach) |
+| `src/thema.js` | Hell/Dunkel-Schalter in den Einstellungen (Tropfen-Umschalter mit Sonne und Mond), merkt sich die Wahl |
 | `src/update.js` | Neue Versionen sofort laden (Service Worker) |
 | `src/main.js` | Bedienung: Geräte hinzufügen, berechnen, Rechenweg, Einstellungen |
 | `src/style.css` | Aussehen (iOS-Stil, heller und dunkler Modus) |

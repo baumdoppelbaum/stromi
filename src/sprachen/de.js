@@ -48,6 +48,9 @@ export default {
   'auswahl.titel': 'Gerät hinzufügen',
 
   'einstellungen.titel': 'Einstellungen',
+  'thema.label': "Hell oder dunkel",
+  'thema.hell': "Hell",
+  'thema.dunkel': "Dunkel",
   'einstellungen.sprache': 'Sprache',
   'einstellungen.uebersetzung': 'Die Übersetzungen wurden von einer KI erstellt und nicht von Muttersprachlern geprüft.',
   'einstellungen.preis': 'Strompreis',
