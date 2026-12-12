@@ -14,7 +14,12 @@
 import { GERAETE } from './geraete.js';
 import { t } from './i18n.js';
 
-const SPEICHER_SCHLUESSEL = 'stromi-daten-v2';
+// Die Test-Version unter /stromi/v2/ liegt auf derselben Internetadresse wie die echte App
+// und würde sonst dieselben Daten verändern. Deshalb speichert sie unter einem eigenen Namen.
+// Beim ersten Öffnen übernimmt sie eine Kopie der Daten aus der echten App.
+const HAUPT_SCHLUESSEL = 'stromi-daten-v2';
+const IST_HAUPTVERSION = import.meta.env.BASE_URL === '/stromi/';
+const SPEICHER_SCHLUESSEL = IST_HAUPTVERSION ? HAUPT_SCHLUESSEL : `${HAUPT_SCHLUESSEL}-test`;
 export const STANDARD_PREIS = 0.38;
 export const MAX_WATT = 20000;
 export const STANDARD_ICON = '🔌';
@@ -22,7 +27,8 @@ export const STANDARD_ICON = '🔌';
 function lade() {
   let d = {};
   try {
-    d = JSON.parse(localStorage.getItem(SPEICHER_SCHLUESSEL)) ?? {};
+    const gespeichert = localStorage.getItem(SPEICHER_SCHLUESSEL) ?? localStorage.getItem(HAUPT_SCHLUESSEL);
+    d = JSON.parse(gespeichert) ?? {};
   } catch {
     // kaputte Daten -> neu anfangen
   }
