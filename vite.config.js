@@ -20,7 +20,7 @@ export default defineConfig({
         // Die Hauptversion darf Seitenaufrufe der Test-Version (/stromi/v2/) nicht abfangen
         navigateFallbackDenylist: IST_HAUPTVERSION ? [/^\/stromi\/v2\//] : [],
       },
-      includeAssets: ['icons/apple-touch-icon.png'],
+      includeAssets: ['icons/favicon.ico', 'icons/icon-32.png', 'icons/apple-touch-icon*.png'],
       manifest: {
         name: IST_HAUPTVERSION ? 'Stromi – Stromverbrauch berechnen' : 'Stromi v2 (Test)',
         short_name: IST_HAUPTVERSION ? 'Stromi' : 'Stromi v2',
@@ -32,10 +32,14 @@ export default defineConfig({
         scope: BASE,
         background_color: '#f2f2f7',
         theme_color: '#ff9f0a',
+        // any = normales Symbol, maskable = für runde/adaptive Android-Symbole (Logo im sicheren Bereich),
+        // monochrome = einfarbige Form für Androids „Themed Icons“
         icons: [
-          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'icons/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'icons/maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+          { src: 'icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'icons/monochrome-1024.png', sizes: '1024x1024', type: 'image/png', purpose: 'monochrome' },
         ],
       },
     }),
