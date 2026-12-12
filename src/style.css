@@ -73,29 +73,6 @@ button {
 
 /* ---------- Kopfzeile: Datum + großer Titel links ---------- */
 
-.kopf {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 0 12px;
-}
-
-.titel-datum {
-  display: block;
-  margin-bottom: 2px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-leise);
-}
-
-.kopf h1 {
-  margin: 0;
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
-}
-
 .rund-knopf {
   display: grid;
   place-items: center;
@@ -578,7 +555,7 @@ input.ungueltig {
 
 .tacho {
   /* Größe richtet sich nach der Bildschirmhöhe, damit am Handy alles ohne Scrollen passt */
-  --tacho-breite: clamp(170px, calc(100svh - 674px), 280px);
+  --tacho-breite: clamp(170px, calc(100svh - 618px), 300px);
   position: relative;
   text-align: center;
 }
@@ -808,15 +785,24 @@ input.ungueltig {
 
 /* ---------- Schwebende Leiste unten ---------- */
 
-.leiste {
+/* Behälter unten: Leiste und ⚙️ nebeneinander, mittig */
+.unten {
   position: fixed;
   z-index: 20;
   left: 50%;
   bottom: calc(env(safe-area-inset-bottom) + 16px);
   transform: translateX(-50%);
   display: flex;
-  gap: 4px;
+  align-items: center;
+  gap: 10px;
   max-width: calc(100vw - 24px);
+}
+
+.leiste {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  min-width: 0;
   padding: 6px;
   border-radius: 99px;
   /* deckend, damit Text dahinter die Beschriftung nicht stört */
@@ -856,15 +842,64 @@ input.ungueltig {
   color: var(--karte);
 }
 
+/* ⚙️ rechts neben der Leiste, gleich hoch */
+.unten-zahnrad {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 7%, transparent), 0 18px 40px -14px rgb(15 18 34 / 0.35);
+}
+
+/* ---------- Tropfen: gleitet flüssig hinter den aktiven Knopf (tropfen.js) ---------- */
+
+.umschalter,
+.leiste {
+  position: relative;
+  isolation: isolate;
+}
+
+.tropfen {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  border-radius: 12px;
+  background: var(--karte);
+  box-shadow: 0 2px 10px rgb(15 18 34 / 0.1);
+  pointer-events: none;
+  transform-origin: center;
+}
+
+.leiste .tropfen {
+  border-radius: 99px;
+  background: var(--text);
+  box-shadow: none;
+}
+
+/* Hat ein Umschalter seinen Tropfen, malt der Knopf selbst keinen Hintergrund mehr */
+.hat-tropfen > button.aktiv {
+  background: transparent;
+  box-shadow: none;
+}
+
+.hat-tropfen > button {
+  transition: color 0.3s ease, transform 0.15s ease;
+}
+
 .leiste .leiste-eco {
   color: var(--eco);
 }
 
-/* kleinere Handys: Knöpfe etwas enger */
-@media (max-width: 420px) {
+/* Handys: nur der aktive Knopf zeigt seinen Namen, die anderen nur das Symbol –
+   so passt die Leiste samt ⚙️ ohne abgeschnittene Wörter */
+@media (max-width: 480px) {
   .leiste button {
     gap: 6px;
-    padding: 12px 14px;
+    padding: 12px 16px;
+  }
+
+  .leiste button:not(.aktiv) span {
+    display: none;
   }
 }
 
@@ -1099,6 +1134,16 @@ input.ungueltig {
 }
 
 /* ---------- eco Hilfe ---------- */
+
+/* eco als eigene Ansicht: großer Titel wie früher im Fenster */
+.eco-karte .eco-titel {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--text);
+}
 
 .eco-inhalt .abschnitt:first-child {
   margin-top: 4px;
@@ -1377,10 +1422,6 @@ input.ungueltig {
     padding-right: calc(env(safe-area-inset-right) + 32px);
   }
 
-  .kopf h1 {
-    font-size: 40px;
-  }
-
   .echtzeit {
     flex: 1;
   }
@@ -1415,10 +1456,6 @@ input.ungueltig {
   .app {
     max-width: 1040px;
   }
-
-  .kopf h1 {
-    font-size: 44px;
-  }
 }
 
 @media (min-width: 740px) {
@@ -1431,7 +1468,7 @@ input.ungueltig {
 
   /* Tacho so groß, wie die Höhe es hergibt (der Rest der Seite braucht ca. 645 px) */
   .tacho {
-    --tacho-breite: clamp(170px, calc((100svh - 665px) * 1.2), 560px);
+    --tacho-breite: clamp(170px, calc((100svh - 590px) * 1.2), 600px);
   }
 
   .tacho-karte {
@@ -1470,12 +1507,12 @@ input.ungueltig {
 
 /* Solange ein Fenster (z. B. eco Hilfe) offen ist, wird die Seite dahinter unscharf */
 .app,
-.leiste {
+.unten {
   transition: filter 0.25s ease;
 }
 
 body:has(dialog[open]) .app,
-body:has(dialog[open]) .leiste {
+body:has(dialog[open]) .unten {
   filter: blur(12px);
 }
 

@@ -18,16 +18,8 @@
   </head>
   <body>
     <main class="app">
-      <!-- Kopfzeile: Datum + großer Titel links · ⚙️ Einstellungen rechts -->
-      <header class="kopf">
-        <div class="titel">
-          <span id="heute" class="titel-datum"></span>
-          <h1>Stromi</h1>
-        </div>
-        <button id="zahnrad" class="rund-knopf" type="button" data-i18n-label="einstellungen.label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
-        </button>
-      </header>
+      <!-- Titel nur für Screenreader – sichtbar ist kein Kopf, damit alles nach oben rutscht -->
+      <h1 class="nur-vorlesen">Stromi</h1>
 
       <!-- ============ Ansicht 1: Echtzeit ============ -->
       <div id="ansicht-echtzeit" class="echtzeit">
@@ -145,9 +137,18 @@
           <p id="details-leer" class="leise" data-i18n="verlauf.keineDaten"></p>
         </section>
       </div>
+
+      <!-- ============ Ansicht 3: eco Hilfe ============ -->
+      <div id="ansicht-eco" hidden>
+        <section class="karte eco-karte">
+          <h2 class="eco-titel" data-i18n="eco.titel"></h2>
+          <div id="eco-inhalt" class="eco-inhalt"></div>
+        </section>
+      </div>
     </main>
 
-    <!-- Schwebende Leiste unten: Jetzt · Verlauf · eco -->
+    <!-- Unten schwebend: Leiste (Jetzt · Verlauf · eco) und daneben ⚙️ Einstellungen -->
+    <div class="unten">
     <nav class="leiste">
       <button id="nav-jetzt" class="aktiv" type="button" aria-current="page">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
@@ -162,6 +163,10 @@
         <span data-i18n="nav.eco"></span>
       </button>
     </nav>
+      <button id="zahnrad" class="rund-knopf unten-zahnrad" type="button" data-i18n-label="einstellungen.label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        </button>
+    </div>
 
     <!-- ============ Fenster (Dialoge) ============ -->
 
@@ -244,13 +249,6 @@
       </form>
     </dialog>
 
-    <dialog id="dlg-eco" class="fenster">
-      <div class="fenster-kopf">
-        <h2 data-i18n="eco.titel"></h2>
-        <button class="fenster-zu" type="button" data-i18n="knopf.schliessen"></button>
-      </div>
-      <div id="eco-inhalt" class="eco-inhalt"></div>
-    </dialog>
 
     <!-- Strom-Quiz -->
     <dialog id="dlg-quiz" class="fenster">

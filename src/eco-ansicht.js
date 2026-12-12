@@ -57,6 +57,7 @@ function zeigeDeineAuswertung(inhalt, a) {
 
   const umschalter = neu('div', 'umschalter');
   umschalter.setAttribute('role', 'tablist');
+  umschalter.dataset.tropfen = 'eco-zeitraum'; // damit der Tropfen nach dem Neuzeichnen weitergleitet
   for (const art of ZEITRAEUME) {
     const b = neu('button', art === gewaehlterZeitraum ? 'aktiv' : '', t('eco.zeitraum.' + art));
     b.type = 'button';
@@ -147,9 +148,9 @@ function zeigeTrend(inhalt) {
   else if (tr.mehr >= 2) inhalt.append(neu('p', 'woche-urteil', t('eco.trend.mehr', { n: tr.mehr })));
 }
 
-export function oeffneEco() {
+/** eco Hilfe als eigene Ansicht (über die Leiste unten) neu zeichnen. */
+export function zeigeEco() {
   zeichneEco();
-  $('dlg-eco').showModal();
 }
 
 function zeichneEco() {

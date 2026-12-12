@@ -59,7 +59,7 @@ Verbrauch pro Tag oder pro Woche. Die Farben bedeuten (pro Tag, bei Wochen × 7)
 
 ## eco Hilfe
 
-Der türkise Knopf **eco Hilfe** wertet deinen gespeicherten Verlauf aus – komplett auf dem Gerät, nichts wird
+**eco** in der Leiste unten öffnet die eco Hilfe. Sie wertet deinen gespeicherten Verlauf aus – komplett auf dem Gerät, nichts wird
 verschickt:
 
 - **Deine Auswertung** (diese Woche / 4 Wochen / alles): größte Stromfresser mit Balken, wie oft und wie lange
@@ -87,7 +87,8 @@ Annahmen und Rechenwege: [`docs/eco-tipps.md`](docs/eco-tipps.md)
 | `src/verlauf.js` | Verlauf speichern, Verbrauch pro Tag/Woche ausrechnen, Beispieldaten |
 | `src/verlauf-ansicht.js` | Säulendiagramm, Legende und Einträge im Verlauf |
 | `src/eco.js` | eco Hilfe: Auswertung des Verlaufs, Spartipps, Einsparungen, Wochenvergleich, Trend, Quiz-Fragen |
-| `src/eco-ansicht.js` | eco-Fenster und Quiz anzeigen |
+| `src/eco-ansicht.js` | eco Hilfe und Quiz anzeigen |
+| `src/tropfen.js` | Flüssige „Tropfen“-Animation der Umschalter und der Leiste unten |
 | `src/update.js` | Neue Versionen sofort laden (Service Worker) |
 | `src/main.js` | Bedienung: Geräte hinzufügen, berechnen, Rechenweg, Einstellungen |
 | `src/style.css` | Aussehen (iOS-Stil, heller und dunkler Modus) |

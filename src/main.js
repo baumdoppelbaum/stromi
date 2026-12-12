@@ -1,7 +1,7 @@
 import './style.css';
 import './update.js';
 import { SPRACHEN } from './sprachen/index.js';
-import { t, uebersetzeSeite, setzeSprache, erkenneSprache, aktuelleSprache, locale } from './i18n.js';
+import { t, uebersetzeSeite, setzeSprache, erkenneSprache, aktuelleSprache } from './i18n.js';
 import { erstelleTacho } from './tacho.js';
 import {
   daten,
@@ -32,7 +32,8 @@ import {
 } from './rechner.js';
 import { trageEin, ladeBeispieldaten, entferneBeispieldaten, hatBeispieldaten, loescheVerlauf } from './verlauf.js';
 import { zeigeVerlauf, richteVerlaufEin, verlaufAufAnfang } from './verlauf-ansicht.js';
-import { oeffneEco } from './eco-ansicht.js';
+import { zeigeEco } from './eco-ansicht.js';
+import { richteTropfenEin } from './tropfen.js';
 
 let ergebnis = null; // Ergebnis der letzten Berechnung (oder null)
 
@@ -490,25 +491,24 @@ function nachGeraeteAenderung() {
 
 // ---------- Leiste unten: Ansicht wechseln ----------
 
-function zeigeAnsicht(verlaufZeigen) {
+/** Ansicht wechseln: 'jetzt', 'verlauf' oder 'eco'. */
+function zeigeAnsicht(name) {
   const warVerlauf = !$('ansicht-verlauf').hidden;
-  $('ansicht-echtzeit').hidden = verlaufZeigen;
-  $('ansicht-verlauf').hidden = !verlaufZeigen;
-  for (const [id, aktiv] of [['nav-jetzt', !verlaufZeigen], ['nav-verlauf', verlaufZeigen]]) {
+  $('ansicht-echtzeit').hidden = name !== 'jetzt';
+  $('ansicht-verlauf').hidden = name !== 'verlauf';
+  $('ansicht-eco').hidden = name !== 'eco';
+  for (const [id, ansicht] of [['nav-jetzt', 'jetzt'], ['nav-verlauf', 'verlauf'], ['eco', 'eco']]) {
+    const aktiv = ansicht === name;
     $(id).classList.toggle('aktiv', aktiv);
     if (aktiv) $(id).setAttribute('aria-current', 'page');
     else $(id).removeAttribute('aria-current');
   }
-  if (verlaufZeigen && !warVerlauf) {
+  if (name === 'verlauf' && !warVerlauf) {
     verlaufAufAnfang();
     zeigeVerlauf();
   }
+  if (name === 'eco') zeigeEco();
   window.scrollTo(0, 0);
-}
-
-/** Datum über dem Titel, z. B. "Samstag, 12. Dezember" – in der eingestellten Sprache. */
-function zeigeHeute() {
-  $('heute').textContent = new Date().toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
 // ---------- Einstellungen: Verlauf ----------
@@ -535,7 +535,6 @@ function loescheGanzenVerlauf() {
 
 function zeigeAlles() {
   uebersetzeSeite();
-  zeigeHeute();
   $('uebersetzung-hinweis').hidden = aktuelleSprache() === 'de';
   $('sprache').value = aktuelleSprache();
   $('preis').value = formatZahl(daten.preis, 4);
@@ -547,6 +546,7 @@ function zeigeAlles() {
   zeigeGeraeteListe();
   zeigeBeispielKnopf();
   zeigeVerlauf();
+  if (!$('ansicht-eco').hidden) zeigeEco();
 }
 
 // ---------- Start ----------
@@ -579,9 +579,10 @@ zeigeZeitModus();
 $('berechnen').addEventListener('click', berechne);
 $('rechenweg').addEventListener('click', oeffneRechenweg);
 $('zahnrad').addEventListener('click', () => $('dlg-einstellungen').showModal());
-$('eco').addEventListener('click', oeffneEco);
-$('nav-jetzt').addEventListener('click', () => zeigeAnsicht(false));
-$('nav-verlauf').addEventListener('click', () => zeigeAnsicht(true));
+$('eco').addEventListener('click', () => zeigeAnsicht('eco'));
+$('nav-jetzt').addEventListener('click', () => zeigeAnsicht('jetzt'));
+$('nav-verlauf').addEventListener('click', () => zeigeAnsicht('verlauf'));
+richteTropfenEin();
 $('sprache').addEventListener('change', aendereSprache);
 $('preis').addEventListener('input', aenderePreis);
 $('preis').addEventListener('blur', () => {
