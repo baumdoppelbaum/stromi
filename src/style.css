@@ -819,9 +819,8 @@ input.ungueltig {
   max-width: calc(100vw - 24px);
   padding: 6px;
   border-radius: 99px;
-  background: color-mix(in srgb, var(--karte) 78%, transparent);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  /* deckend, damit Text dahinter die Beschriftung nicht stört */
+  background: var(--karte);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 7%, transparent), 0 18px 40px -14px rgb(15 18 34 / 0.35);
 }
 

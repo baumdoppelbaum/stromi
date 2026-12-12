@@ -41,6 +41,7 @@ Hinweise zum Wortlaut:
 | 21 | Geräte-Knopf zum Aufklappen, alles ohne Scrollen | [21](wortlaut/21-geraete-knopf-ohne-scrollen.md) | [21](zusammenfassung/21-geraete-knopf-ohne-scrollen.md) |
 | 22 | iPad und Monitor: alles untereinander | [22](wortlaut/22-alles-untereinander.md) | [22](zusammenfassung/22-alles-untereinander.md) |
 | 23 | Monitor breiter, Verlauf untereinander, eco unscharf | [23](wortlaut/23-breiter-verlauf-unscharf.md) | [23](zusammenfassung/23-breiter-verlauf-unscharf.md) |
+| 24 | Leiste unten deckend | [24](wortlaut/24-leiste-deckend.md) | [24](zusammenfassung/24-leiste-deckend.md) |
 
 **Alles in einem Dokument:** [`../projektverlauf-gesamt.md`](../projektverlauf-gesamt.md) (alle Schritte im Wortlaut mit Screenshots) ·
 **Kurzfassung fürs Journal:** [`../journal-zusammenfassung.md`](../journal-zusammenfassung.md)
