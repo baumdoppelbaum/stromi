@@ -1,6 +1,7 @@
 // Der Tacho ("jetziger Verbrauch") als SVG-Grafik – im Stil der Ringe aus Fitness-Apps:
 // Ein 240°-Bogen mit fließendem Farbverlauf (blau = sparsam … rot = zu hoch).
-// Der Bogen füllt sich bis zum aktuellen Wert, ein leuchtender Punkt markiert das Ende.
+// Die Farben sind immer zu sehen: schwach, wo der Wert noch nicht hinreicht, kräftig bis zum
+// aktuellen Wert. Ein leuchtender Punkt markiert das Ende.
 // Jede der 5 Stufen bekommt gleich viel Platz; innerhalb einer Stufe geht es anteilig weiter.
 
 import { STUFEN } from './rechner.js';
@@ -62,40 +63,38 @@ export function erstelleTacho(container) {
   defs.append(leuchten);
   svg.append(defs);
 
-  // graue Spur für den ganzen Bogen
   const [sx, sy] = punkt(START);
   const [ex, ey] = punkt(START - BOGEN);
-  svg.append(
-    element('path', {
-      class: 'tacho-spur',
-      d: `M ${sx} ${sy} A ${R} ${R} 0 1 1 ${ex} ${ey}`,
-      'stroke-width': 18,
-      'stroke-linecap': 'round',
-      fill: 'none',
-    }),
-  );
 
-  // runder Anfang des Farbbogens
-  const anfang = element('circle', { cx: sx, cy: sy, r: 9, fill: STUFEN[0].farbe, opacity: 0 });
-  svg.append(anfang);
-
-  // viele kleine Stücke ergeben den Farbverlauf
-  const stuecke = [];
-  for (let i = 0; i < TEILE; i++) {
-    const von = START - (i / TEILE) * BOGEN + (i ? 0.4 : 0); // leicht überlappend, damit keine Fugen sichtbar sind
-    const bis = START - ((i + 1) / TEILE) * BOGEN;
-    const [x1, y1] = punkt(von);
-    const [x2, y2] = punkt(bis);
-    const stueck = element('path', {
-      d: `M ${x1} ${y1} A ${R} ${R} 0 0 1 ${x2} ${y2}`,
-      stroke: farbeBei((i + 0.5) / TEILE),
-      'stroke-width': 18,
-      fill: 'none',
-      opacity: 0,
-    });
-    stuecke.push(stueck);
-    svg.append(stueck);
+  /** Der ganze Farbbogen aus vielen kleinen Stücken (+ runde Enden) in eine Gruppe */
+  function farbbogen(gruppe) {
+    const anfang = element('circle', { cx: sx, cy: sy, r: 9, fill: STUFEN[0].farbe });
+    const ende = element('circle', { cx: ex, cy: ey, r: 9, fill: STUFEN[STUFEN.length - 1].farbe });
+    gruppe.append(anfang, ende);
+    const stuecke = [];
+    for (let i = 0; i < TEILE; i++) {
+      const von = START - (i / TEILE) * BOGEN + (i ? 0.4 : 0); // leicht überlappend, damit keine Fugen sichtbar sind
+      const bis = START - ((i + 1) / TEILE) * BOGEN;
+      const [x1, y1] = punkt(von);
+      const [x2, y2] = punkt(bis);
+      const stueck = element('path', {
+        d: `M ${x1} ${y1} A ${R} ${R} 0 0 1 ${x2} ${y2}`,
+        stroke: farbeBei((i + 0.5) / TEILE),
+        'stroke-width': 18,
+        fill: 'none',
+      });
+      stuecke.push(stueck);
+      gruppe.append(stueck);
+    }
+    svg.append(gruppe);
+    return { anfang, ende, stuecke };
   }
+
+  // schwacher Bogen: immer ganz zu sehen. Die Gruppe wird als Ganzes durchsichtig gemacht,
+  // so bleiben die Überlappungen der Stücke unsichtbar.
+  farbbogen(element('g', { class: 'tacho-schwach' }));
+  // kräftiger Bogen: nur bis zum aktuellen Wert
+  const { anfang, ende, stuecke } = farbbogen(element('g'));
 
   // kleine Striche an den Grenzen der Stufen
   for (let i = 1; i < STUFEN.length; i++) {
@@ -116,6 +115,7 @@ export function erstelleTacho(container) {
     const sichtbar = anteil > 0;
     stuecke.forEach((s, i) => s.setAttribute('opacity', (i + 0.5) / TEILE <= anteil ? 1 : 0));
     anfang.setAttribute('opacity', sichtbar ? 1 : 0);
+    ende.setAttribute('opacity', anteil >= 1 ? 1 : 0);
     const [x, y] = punkt(START - anteil * BOGEN);
     const farbe = farbeBei(anteil);
     for (const k of [schein, knopf]) {

@@ -614,9 +614,23 @@ input.ungueltig {
   color: var(--text);
 }
 
-.tacho-spur {
-  stroke: var(--text);
-  opacity: 0.08;
+/* Farbbogen, wo der Wert noch nicht hinreicht: schwach */
+.tacho-schwach {
+  opacity: 0.22;
+}
+
+@media (prefers-color-scheme: dark) {
+  .tacho-schwach {
+    opacity: 0.28;
+  }
+}
+
+:root[data-thema='hell'] .tacho-schwach {
+  opacity: 0.22;
+}
+
+:root[data-thema='dunkel'] .tacho-schwach {
+  opacity: 0.28;
 }
 
 .tacho-strich {
@@ -653,6 +667,11 @@ input.ungueltig {
   letter-spacing: -0.05em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+}
+
+/* vor der ersten Berechnung keine Zahl (kein Strich), nur der Hinweis */
+.tacho-wert:empty {
+  display: none;
 }
 
 .tacho-einheit {

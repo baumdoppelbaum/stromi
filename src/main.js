@@ -321,7 +321,7 @@ function zeigeErgebnis() {
     cancelAnimationFrame(zahlAnimation);
     angezeigteWatt = 0;
     setzeTacho(0);
-    $('tacho-wert').textContent = '–';
+    $('tacho-wert').replaceChildren(); // vor der ersten Angabe keine Zahl
     $('tacho-stufe').textContent = t('tacho.hinweis');
     $('tacho-stufe').style.removeProperty('--stufe');
     $('tacho-stufe').classList.remove('hat-stufe');

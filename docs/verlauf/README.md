@@ -49,6 +49,7 @@ Hinweise zum Wortlaut:
 | 29 | Einstellungen schneller, Geräte-Kopf bleibt oben | [29](wortlaut/29-einstellungen-demo-fester-kopf.md) | [29](zusammenfassung/29-einstellungen-demo-fester-kopf.md) |
 | 30 | Hell/Dunkel-Schalter in den Einstellungen | [30](wortlaut/30-hell-dunkel-schalter.md) | [30](zusammenfassung/30-hell-dunkel-schalter.md) |
 | 31 | Gerätekategorien verwalten, Geräte löschen, runde Auswahlliste | [31](wortlaut/31-geraetekategorien.md) | [31](zusammenfassung/31-geraetekategorien.md) |
+| 32 | Tacho: Farben immer sichtbar, kein Strich mehr | [32](wortlaut/32-tacho-farben-immer.md) | [32](zusammenfassung/32-tacho-farben-immer.md) |
 
 **Alles in einem Dokument:** [`../projektverlauf-gesamt.md`](../projektverlauf-gesamt.md) (alle Schritte im Wortlaut mit Screenshots) ·
 **Kurzfassung fürs Journal:** [`../journal-zusammenfassung.md`](../journal-zusammenfassung.md)
