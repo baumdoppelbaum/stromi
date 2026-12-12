@@ -228,20 +228,22 @@
 
       <!-- Seite 2: Geräte -->
       <div id="einst-geraete" class="einst-seite" hidden>
-        <div class="fenster-kopf">
-          <button id="einst-zurueck" class="fenster-zu einst-zurueck" type="button">‹ <span data-i18n="einstellungen.titel"></span></button>
-          <button class="fenster-zu" type="button" data-i18n="knopf.schliessen"></button>
-        </div>
-        <h2 id="einst-geraete-titel" class="einst-klapp-knopf einst-titel-knopf">
-          <span data-i18n="einstellungen.geraete"></span>
-          <span class="einst-anzahl"></span>
-          <span class="einst-pfeil" aria-hidden="true">›</span>
-        </h2>
-        <div class="einst-geraete-inhalt">
+        <!-- fester Kopf: bleibt beim Scrollen der Liste oben stehen -->
+        <div id="einst-geraete-oben" class="einst-oben">
+          <div class="fenster-kopf">
+            <button id="einst-zurueck" class="fenster-zu einst-zurueck" type="button">‹ <span data-i18n="einstellungen.titel"></span></button>
+            <button class="fenster-zu" type="button" data-i18n="knopf.schliessen"></button>
+          </div>
+          <!-- nochmal antippen führt zurück zu den Einstellungen -->
+          <button id="einst-geraete-titel" class="einst-klapp-knopf einst-titel-knopf" type="button">
+            <span data-i18n="einstellungen.geraete"></span>
+            <span class="einst-anzahl"></span>
+            <span class="einst-pfeil" aria-hidden="true">›</span>
+          </button>
           <button id="neues-geraet" class="knopf knopf-zweit" type="button">＋ <span data-i18n="einstellungen.neuesGeraet"></span></button>
-          <p class="leise klein" data-i18n="einstellungen.geraeteHinweis"></p>
-          <ul id="geraete-liste" class="liste"></ul>
         </div>
+        <p class="leise klein" data-i18n="einstellungen.geraeteHinweis"></p>
+        <ul id="geraete-liste" class="liste"></ul>
       </div>
       </div>
       <!-- Kopie des Zahnrads genau über dem echten: bleibt scharf und schließt die Einstellungen -->

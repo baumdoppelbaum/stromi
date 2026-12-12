@@ -46,6 +46,7 @@ Hinweise zum Wortlaut:
 | 26 | Wassertropfen-Animation für alle Umschalter | [26](wortlaut/26-wassertropfen-animation.md) | [26](zusammenfassung/26-wassertropfen-animation.md) |
 | 27 | Einstellungen aus dem Zahnrad, Schatten, Geräte-Knopf | [27](wortlaut/27-einstellungen-aus-zahnrad.md) | [27](zusammenfassung/27-einstellungen-aus-zahnrad.md) |
 | 28 | Einstellungen federn auf, Geräte gleiten nach oben | [28](wortlaut/28-feder-und-geraeteseite.md) | [28](zusammenfassung/28-feder-und-geraeteseite.md) |
+| 29 | Einstellungen schneller, Geräte-Kopf bleibt oben | [29](wortlaut/29-einstellungen-demo-fester-kopf.md) | [29](zusammenfassung/29-einstellungen-demo-fester-kopf.md) |
 
 **Alles in einem Dokument:** [`../projektverlauf-gesamt.md`](../projektverlauf-gesamt.md) (alle Schritte im Wortlaut mit Screenshots) ·
 **Kurzfassung fürs Journal:** [`../journal-zusammenfassung.md`](../journal-zusammenfassung.md)

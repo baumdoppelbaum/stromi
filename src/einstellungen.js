@@ -12,11 +12,10 @@ const $ = (id) => document.getElementById(id);
 const ABSTAND = 12; // Abstand zwischen Fenster und Zahnrad bzw. Bildschirmrand (px)
 const RADIUS = 28; // Eckenradius des Fensters (px)
 
-// Aufgehen: gedämpfte Feder – schießt etwa 4 % über die Endgröße hinaus, schwingt zurück, ruht
-const AUF = { dauer: 760, daempfung: 0.7 };
-// Seitenwechsel (Geräte): etwas straffer, kaum Überschwingen
-const WECHSEL = { dauer: 560, daempfung: 0.82 };
-const ZU = 340; // Schließen (ms)
+// Aufgehen und Seitenwechsel: Feder ohne Nachschwingen – schnell los, weich zur Ruhe, kein Wackeln
+const AUF = { dauer: 400, daempfung: 1 };
+const WECHSEL = { dauer: 380, daempfung: 1 };
+const ZU = 240; // Schließen (ms)
 
 let dialog, blatt, kopie, zahnrad, haupt, geraete, knopf, titel;
 let schliesst = false;
@@ -36,9 +35,14 @@ function weniger() {
 function feder(ms, { dauer, daempfung: z }) {
   if (ms <= 0) return 0;
   if (ms >= dauer) return 1;
+  const t = ms / 1000;
+  if (z >= 1) {
+    // ohne Überschwingen (aperiodischer Grenzfall)
+    const w = 8.5 / (dauer / 1000); // so ist sie am Ende wirklich in Ruhe (Rest unter 0,2 %)
+    return 1 - Math.exp(-w * t) * (1 + w * t);
+  }
   const w = 4.6 / (z * (dauer / 1000)); // Eigenfrequenz (1/s)
   const wd = w * Math.sqrt(1 - z * z);
-  const t = ms / 1000;
   return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + ((z * w) / wd) * Math.sin(wd * t));
 }
 
@@ -63,6 +67,16 @@ function richteAus() {
   });
   Object.assign(kopie.style, { left: z.left + 'px', top: z.top + 'px', width: z.width + 'px', height: z.height + 'px' });
   return z;
+}
+
+/**
+ * Eckenradius für ein Fenster, das um sx/sy verkleinert ist: Die Ecken sollen auf dem Bildschirm
+ * immer gleich rund aussehen (28 px) – nur solange das Fenster noch ein kleiner Punkt ist, wird es
+ * ein Kreis. Weil die Verkleinerung auch die Ecken verzerrt, wird vorher zurückgerechnet.
+ */
+function ecken(w, h, sx, sy) {
+  const r = Math.min(RADIUS, (w * sx) / 2, (h * sy) / 2); // so rund sieht es aus
+  return `${r / sx}px / ${r / sy}px`;
 }
 
 /** Wie stark das Fenster verkleinert sein muss, damit es genau ein Kreis über dem Zahnrad ist */
@@ -90,11 +104,12 @@ export function oeffneEinstellungen() {
   blatt.animate(
     bilder(AUF.dauer, (ms) => {
       const py = feder(ms, AUF);
-      const px = feder(ms - 60, AUF);
-      const rund = klemm(ms / (AUF.dauer * 0.45));
+      const px = feder(ms - 40, AUF);
+      const kx = mix(sx, 1, px);
+      const ky = mix(sy, 1, py);
       return {
-        transform: `scale(${mix(sx, 1, px)}, ${mix(sy, 1, py)})`,
-        borderRadius: `${mix(w / 2, RADIUS, rund)}px / ${mix(h / 2, RADIUS, rund)}px`,
+        transform: `scale(${kx}, ${ky})`,
+        borderRadius: ecken(w, h, kx, ky),
         opacity: klemm(ms / 90),
       };
     }),
@@ -106,7 +121,7 @@ export function oeffneEinstellungen() {
       { opacity: 0, transform: 'translateY(14px)' },
       { opacity: 1, transform: 'none' },
     ],
-    { duration: 380, delay: 170, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' },
+    { duration: 220, delay: 70, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' },
   );
 }
 
@@ -124,16 +139,18 @@ export function schliesseEinstellungen() {
     bilder(ZU, (ms) => {
       const u = ms / ZU;
       const e = u * u * (3 - 2 * u) * u; // erst langsam, dann schnell ins Zahnrad
+      const kx = mix(1, sx, e);
+      const ky = mix(1, sy, e);
       return {
-        transform: `scale(${mix(1, sx, e)}, ${mix(1, sy, e)})`,
-        borderRadius: `${mix(RADIUS, w / 2, e)}px / ${mix(RADIUS, h / 2, e)}px`,
+        transform: `scale(${kx}, ${ky})`,
+        borderRadius: ecken(w, h, kx, ky),
         opacity: 1 - klemm((u - 0.6) / 0.4),
       };
     }, 24),
     { duration: ZU, easing: 'linear', fill: 'forwards' },
   );
   for (const seite of [haupt, geraete]) {
-    seite.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' }).onfinish = function () {
+    seite.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 100, fill: 'forwards' }).onfinish = function () {
       this.cancel();
     };
   }
@@ -201,16 +218,18 @@ function wechsleZu(zuGeraeten) {
       { opacity: 1, transform: 'none' },
       { opacity: 0, transform: `translateY(${zuGeraeten ? -18 : 18}px)` },
     ],
-    { duration: 220, easing: 'ease-in', fill: 'forwards' },
+    { duration: 150, easing: 'ease-in', fill: 'forwards' },
   );
-  for (const teil of nach.children) {
-    if (teil.contains(ziel)) continue;
+  // alle Teile der neuen Seite außer dem gleitenden Knopf (auch die im festen Kopf der Geräteseite)
+  const teile = [...nach.children].flatMap((t) => (t !== ziel && t.contains(ziel) ? [...t.children] : [t]));
+  for (const teil of teile) {
+    if (teil === ziel) continue;
     teil.animate(
       [
         { opacity: 0, transform: `translateY(${zuGeraeten ? 22 : -12}px)` },
         { opacity: 1, transform: 'none' },
       ],
-      { duration: 340, delay: 160, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' },
+      { duration: 240, delay: 100, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' },
     );
   }
 
@@ -254,5 +273,9 @@ export function richteEinstellungenEin() {
 
   knopf.addEventListener('click', () => wechsleZu(true));
   $('einst-zurueck').addEventListener('click', () => wechsleZu(false));
+  // Nochmal auf „Geräte“ tippen (jetzt die Überschrift) führt auch zurück
+  titel.addEventListener('click', () => wechsleZu(false));
+  // Fester Kopf der Geräteseite: bekommt einen Schatten, sobald die Liste darunter scrollt
+  blatt.addEventListener('scroll', () => $('einst-geraete-oben').classList.toggle('gescrollt', blatt.scrollTop > 2), { passive: true });
   zeigeSeite(haupt);
 }

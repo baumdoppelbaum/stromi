@@ -1627,7 +1627,29 @@ input.ungueltig {
   padding-inline: 0;
 }
 
-.einst-geraete-inhalt > .knopf {
+button.einst-titel-knopf {
+  width: 100%;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Geräteseite: Kopf mit „Geräte“ und „Neues Gerät“ bleibt beim Scrollen oben stehen */
+.einst-oben {
+  position: sticky;
+  top: -18px;
+  z-index: 2;
+  margin: -18px -20px 0;
+  padding: 18px 20px 12px;
+  background: var(--karte);
+  transition: box-shadow 0.2s ease;
+}
+
+/* sobald die Liste darunter scrollt, bekommt der Kopf eine leichte Kante */
+.einst-oben.gescrollt {
+  box-shadow: 0 10px 14px -12px rgb(15 18 34 / 0.35);
+}
+
+.einst-oben > .knopf {
   margin-top: 12px;
 }
 
