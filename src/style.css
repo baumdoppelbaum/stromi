@@ -652,7 +652,7 @@ input.ungueltig {
 
 .tacho-stufe {
   margin: 0;
-  max-width: 70%;
+  white-space: nowrap;
   padding: 4px 12px;
   border-radius: 99px;
   font-size: 13px;
@@ -669,7 +669,7 @@ input.ungueltig {
 }
 
 /* Handy: Im kleinen Bogen ist für die Stufe kein Platz – sie steht darunter */
-@media (max-width: 739px) {
+@media (max-width: 739px), (max-height: 900px) {
   .tacho {
     padding-bottom: 24px;
   }
@@ -1390,14 +1390,6 @@ input.ungueltig {
     display: none;
   }
 
-  .tacho-stufe {
-    font-size: 15px;
-    padding: 6px 14px;
-  }
-
-  .tacho-skala {
-    font-size: 14px;
-  }
 
   /* Verlauf: Diagramm links (breiter), Details rechts */
   .verlauf {
@@ -1425,10 +1417,10 @@ input.ungueltig {
   }
 }
 
-/* iPad hochkant: eine breite Spalte in der Mitte, großer Tacho, senkrecht zentriert */
-@media (min-width: 740px) and (orientation: portrait) {
+/* iPad und Monitor: eine Spalte, alles untereinander, mittig und genau bildschirmhoch */
+@media (min-width: 740px) {
   .app {
-    max-width: 680px;
+    max-width: 760px;
   }
 
   .echtzeit {
@@ -1437,66 +1429,38 @@ input.ungueltig {
     justify-content: center;
   }
 
+  /* Tacho so groß, wie die Höhe es hergibt (der Rest der Seite braucht ca. 645 px) */
   .tacho {
-    --tacho-breite: clamp(240px, calc(100svh - 640px), 560px);
-  }
-}
-
-/* iPad quer und Monitor: zwei Spalten, beide senkrecht in der Mitte */
-@media (min-width: 740px) and (orientation: landscape) {
-  .app {
-    max-width: min(1440px, 100%);
-  }
-
-  .echtzeit {
-    display: grid;
-    grid-template-columns: minmax(320px, 1fr) minmax(0, 1.35fr);
-    /* leere Zeilen oben und unten schieben die linke Spalte in die Mitte */
-    grid-template-areas:
-      '.       tacho'
-      'suche   tacho'
-      'geraete tacho'
-      'steuer  tacho'
-      '.       tacho';
-    grid-template-rows: 1fr auto auto auto 1fr;
-    column-gap: 28px;
-  }
-
-  .suche {
-    grid-area: suche;
-  }
-
-  .geraete {
-    grid-area: geraete;
-  }
-
-  /* die gemeinsame Karte löst sich auf – Tacho und Steuerung werden zwei eigene Karten */
-  .haupt-karte {
-    display: contents;
-  }
-
-  .tacho-karte,
-  .steuer-karte {
-    background: var(--karte);
-    border-radius: var(--radius);
-    box-shadow: var(--schatten);
-    animation: einblenden 0.4s ease both;
-  }
-
-  .steuer-karte {
-    grid-area: steuer;
-    padding-top: 20px;
+    --tacho-breite: clamp(170px, calc((100svh - 665px) * 1.2), 560px);
   }
 
   .tacho-karte {
-    grid-area: tacho;
-    align-self: center;
-    padding: 20px 20px 28px;
+    padding-bottom: 4px;
   }
 
-  .tacho {
-    /* so groß, wie Höhe und Breite es erlauben */
-    --tacho-breite: clamp(260px, calc((100svh - 330px) * 1.2), 720px);
+  .tacho-stufe {
+    font-size: 15px;
+    padding: 5px 14px;
+  }
+
+  .tacho-skala {
+    font-size: 14px;
+  }
+
+  /* Platz sparen: Umschalter und Zeit-Eingabe nebeneinander */
+  .zeit-feld {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+  }
+
+  .zeit-feld > span {
+    grid-column: 1 / -1;
+  }
+
+  .zeit-feld .umschalter {
+    margin: 0;
   }
 }
 
