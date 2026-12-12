@@ -1391,19 +1391,6 @@ input.ungueltig {
   }
 
 
-  /* Verlauf: Diagramm links (breiter), Details rechts */
-  .verlauf {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    column-gap: 24px;
-    align-items: start;
-  }
-
-  .details-karte {
-    position: sticky;
-    top: 16px;
-  }
-
   .saeulen-flaeche {
     height: 300px;
   }
@@ -1422,6 +1409,20 @@ input.ungueltig {
   .app {
     max-width: 760px;
   }
+}
+
+/* Monitor: Spalte darf breiter sein */
+@media (min-width: 1200px) {
+  .app {
+    max-width: 1040px;
+  }
+
+  .kopf h1 {
+    font-size: 44px;
+  }
+}
+
+@media (min-width: 740px) {
 
   .echtzeit {
     display: flex;
@@ -1465,9 +1466,18 @@ input.ungueltig {
 }
 
 .fenster::backdrop {
-  background: rgb(10 12 20 / 0.4);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgb(10 12 20 / 0.3);
+}
+
+/* Solange ein Fenster (z. B. eco Hilfe) offen ist, wird die Seite dahinter unscharf */
+.app,
+.leiste {
+  transition: filter 0.25s ease;
+}
+
+body:has(dialog[open]) .app,
+body:has(dialog[open]) .leiste {
+  filter: blur(12px);
 }
 
 .fenster-kopf {
