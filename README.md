@@ -121,4 +121,6 @@ Bei jedem Push auf `main` wird die App automatisch neu gebaut und auf GitHub Pag
 |---|---|
 | Tag `v1.0` | Die abgegebene Version (Stand 10.12.2026) – bleibt für immer unverändert |
 | Branch `main` | Die veröffentlichte App. Nur Änderungen hier landen auf https://baumdoppelbaum.github.io/stromi/ |
-| Branch `weiterentwicklung` | Hier wird weitergearbeitet. Ändert die veröffentlichte App **nicht**, bis er in `main` übernommen wird |
+| Branch `weiterentwicklung` | Hier wird weitergearbeitet. Ändert die veröffentlichte App **nicht**, bis er in `main` übernommen wird. Zum Ausprobieren erscheint er als **Test-Version** unter https://baumdoppelbaum.github.io/stromi/v2/ |
+
+Die Test-Version speichert ihre Daten getrennt von der echten App. Beim ersten Öffnen übernimmt sie eine Kopie der Daten aus der echten App, danach ändert sie nur ihre eigene Kopie.
