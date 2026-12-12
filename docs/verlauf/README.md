@@ -43,6 +43,7 @@ Hinweise zum Wortlaut:
 | 23 | Monitor breiter, Verlauf untereinander, eco unscharf | [23](wortlaut/23-breiter-verlauf-unscharf.md) | [23](zusammenfassung/23-breiter-verlauf-unscharf.md) |
 | 24 | Leiste unten deckend | [24](wortlaut/24-leiste-deckend.md) | [24](zusammenfassung/24-leiste-deckend.md) |
 | 25 | eco als Ansicht, Tropfen-Animation, kein Kopf mehr | [25](wortlaut/25-eco-ansicht-tropfen-ohne-kopf.md) | [25](zusammenfassung/25-eco-ansicht-tropfen-ohne-kopf.md) |
+| 26 | Wassertropfen-Animation für alle Umschalter | [26](wortlaut/26-wassertropfen-animation.md) | [26](zusammenfassung/26-wassertropfen-animation.md) |
 
 **Alles in einem Dokument:** [`../projektverlauf-gesamt.md`](../projektverlauf-gesamt.md) (alle Schritte im Wortlaut mit Screenshots) ·
 **Kurzfassung fürs Journal:** [`../journal-zusammenfassung.md`](../journal-zusammenfassung.md)

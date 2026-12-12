@@ -850,7 +850,7 @@ input.ungueltig {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 7%, transparent), 0 18px 40px -14px rgb(15 18 34 / 0.35);
 }
 
-/* ---------- Tropfen: gleitet flüssig hinter den aktiven Knopf (tropfen.js) ---------- */
+/* ---------- Tropfen: löst sich und fällt hinter den nächsten Knopf (tropfen.js) ---------- */
 
 .umschalter,
 .leiste {
@@ -858,22 +858,27 @@ input.ungueltig {
   isolation: isolate;
 }
 
+/* Die Fläche hinter dem aktiven Knopf ist ein SVG-Umriss, den tropfen.js jedes Bild neu zeichnet */
 .tropfen {
   position: absolute;
+  inset: 0;
   z-index: -1;
-  top: 0;
-  left: 0;
-  border-radius: 12px;
-  background: var(--karte);
-  box-shadow: 0 2px 10px rgb(15 18 34 / 0.1);
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   pointer-events: none;
-  transform-origin: center;
 }
 
-.leiste .tropfen {
-  border-radius: 99px;
-  background: var(--text);
-  box-shadow: none;
+.tropfen path {
+  fill: var(--karte);
+}
+
+.umschalter .tropfen {
+  filter: drop-shadow(0 2px 5px rgb(15 18 34 / 0.1));
+}
+
+.leiste .tropfen path {
+  fill: var(--text);
 }
 
 /* Hat ein Umschalter seinen Tropfen, malt der Knopf selbst keinen Hintergrund mehr */
@@ -882,8 +887,9 @@ input.ungueltig {
   box-shadow: none;
 }
 
+/* Die Schrift des neuen Knopfs färbt sich erst, wenn der Tropfen ankommt (--verz setzt tropfen.js) */
 .hat-tropfen > button {
-  transition: color 0.3s ease, transform 0.15s ease;
+  transition: color 0.3s ease var(--verz, 0ms), transform 0.15s ease;
 }
 
 .leiste .leiste-eco {

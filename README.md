@@ -88,7 +88,7 @@ Annahmen und Rechenwege: [`docs/eco-tipps.md`](docs/eco-tipps.md)
 | `src/verlauf-ansicht.js` | Säulendiagramm, Legende und Einträge im Verlauf |
 | `src/eco.js` | eco Hilfe: Auswertung des Verlaufs, Spartipps, Einsparungen, Wochenvergleich, Trend, Quiz-Fragen |
 | `src/eco-ansicht.js` | eco Hilfe und Quiz anzeigen |
-| `src/tropfen.js` | Flüssige „Tropfen“-Animation der Umschalter und der Leiste unten |
+| `src/tropfen.js` | Wassertropfen-Animation der Umschalter und der Leiste unten (löst sich, fällt mit Schwerkraft, federt nach) |
 | `src/update.js` | Neue Versionen sofort laden (Service Worker) |
 | `src/main.js` | Bedienung: Geräte hinzufügen, berechnen, Rechenweg, Einstellungen |
 | `src/style.css` | Aussehen (iOS-Stil, heller und dunkler Modus) |
