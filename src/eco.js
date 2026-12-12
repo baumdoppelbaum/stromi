@@ -1,7 +1,7 @@
 // eco Hilfe: Spartipps mit ausgerechneter Einsparung, Wochenvergleich, Vergleiche und Quiz.
 // Alle Annahmen sind in docs/eco-tipps.md erklärt.
 
-import { daten, alleGeraete, findeGeraet } from './daten.js';
+import { daten, findeGeraet } from './daten.js';
 import { berechneKwh } from './rechner.js';
 import { anteil } from './verlauf.js';
 
@@ -96,7 +96,7 @@ export function tippsFuerMich(a = auswertung('vierWochen')) {
   const eigene = proKategorie.size > 0;
   const kategorien = KATEGORIEN_REIHENFOLGE.filter((k) => !eigene || proKategorie.has(k));
   const liste = kategorien.map((k) => {
-    const geraet = proKategorie.get(k) ?? alleGeraete().find((g) => g.id === `${k}-andere`);
+    const geraet = proKategorie.get(k) ?? findeGeraet(`${k}-andere`);
     const n = a.nutzung[k];
     const echt = n && TIPPS_ECHT[k] ? TIPPS_ECHT[k](geraet.watt, n) : null;
     const kwh = echt ? echt.kwh : TIPPS[k](geraet.watt);
@@ -301,7 +301,7 @@ export const HANDY_LADUNG_KWH = 0.015; // ein Smartphone-Akku voll laden, inkl. 
 export const E_AUTO_KWH_PRO_KM = 0.18;
 
 export function vergleiche(kwh) {
-  const tv = alleGeraete().find((g) => g.id === 'fernseher-andere');
+  const tv = findeGeraet('fernseher-andere');
   return {
     handy: kwh / HANDY_LADUNG_KWH,
     tvStunden: kwh / (tv.watt / 1000),

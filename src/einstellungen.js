@@ -5,8 +5,9 @@
 // auch das echte Zahnrad. Deshalb liegt im Dialog eine Kopie des Zahnrads genau über dem echten.
 // Die bleibt scharf, dreht sich und wird farbig, solange die Einstellungen offen sind.
 //
-// Zwei Seiten: Tippt man auf „Geräte“, gleitet der Knopf nach oben zur Überschrift, das Fenster
-// wächst auf volle Höhe und zeigt die Geräteliste. „‹ Einstellungen“ spielt das rückwärts ab.
+// Unterseiten: Tippt man auf „Geräte“ oder „Gerätekategorien“, gleitet der Knopf nach oben zur
+// Überschrift, das Fenster wächst auf volle Höhe und zeigt die Liste. „‹ Einstellungen“ spielt das
+// rückwärts ab. Eine Unterseite ist ein .einst-seite mit data-knopf = ID ihres Knopfs.
 
 const $ = (id) => document.getElementById(id);
 const ABSTAND = 12; // Abstand zwischen Fenster und Zahnrad bzw. Bildschirmrand (px)
@@ -17,7 +18,10 @@ const AUF = { dauer: 400, daempfung: 1 };
 const WECHSEL = { dauer: 380, daempfung: 1 };
 const ZU = 240; // Schließen (ms)
 
-let dialog, blatt, kopie, zahnrad, haupt, geraete, knopf, titel;
+let dialog, blatt, kopie, zahnrad, haupt;
+// Unterseiten (Geräte, Gerätekategorien): je eine Seite mit Knopf auf der Hauptseite und Überschrift-Knopf
+let unterseiten = [];
+let offen = null; // gerade offene Unterseite (null = Hauptseite)
 let schliesst = false;
 let wechselt = false;
 
@@ -149,7 +153,7 @@ export function schliesseEinstellungen() {
     }, 24),
     { duration: ZU, easing: 'linear', fill: 'forwards' },
   );
-  for (const seite of [haupt, geraete]) {
+  for (const seite of [haupt, ...unterseiten.map((u) => u.seite)]) {
     seite.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 100, fill: 'forwards' }).onfinish = function () {
       this.cancel();
     };
@@ -163,24 +167,30 @@ export function schliesseEinstellungen() {
 /** Seite ohne Animation zeigen (beim Öffnen und ohne Bewegung) */
 function zeigeSeite(seite) {
   haupt.hidden = seite !== haupt;
-  geraete.hidden = seite !== geraete;
+  for (const u of unterseiten) u.seite.hidden = seite !== u.seite;
+  if (seite === haupt) offen = null;
 }
 
 /**
- * Zwischen Einstellungen und Geräteliste wechseln.
- * Der Knopf „Geräte“ gleitet dabei an die Stelle der Überschrift (bzw. zurück), das Fenster
+ * Zwischen Einstellungen und einer Unterseite wechseln (unterseite = null: zurück).
+ * Ihr Knopf gleitet dabei an die Stelle der Überschrift (bzw. zurück), das Fenster
  * wächst oder schrumpft mit, die übrigen Inhalte blenden aus und ein.
  */
-function wechsleZu(zuGeraeten) {
+function wechsleZu(unterseite) {
   if (wechselt) return;
-  const von = zuGeraeten ? haupt : geraete;
-  const nach = zuGeraeten ? geraete : haupt;
-  const quelle = zuGeraeten ? knopf : titel;
-  const ziel = zuGeraeten ? titel : knopf;
+  const zuGeraeten = Boolean(unterseite); // hin zur Unterseite (sonst zurück)
+  const u = unterseite ?? offen;
+  if (!u) return;
+  offen = unterseite;
+  const von = zuGeraeten ? haupt : u.seite;
+  const nach = zuGeraeten ? u.seite : haupt;
+  const quelle = zuGeraeten ? u.knopf : u.titel;
+  const ziel = zuGeraeten ? u.titel : u.knopf;
+  const fokus = zuGeraeten ? u.zurueck : u.knopf;
   if (weniger()) {
     zeigeSeite(nach);
     blatt.scrollTop = 0;
-    (zuGeraeten ? $('einst-zurueck') : knopf).focus({ preventScroll: true });
+    fokus.focus({ preventScroll: true });
     return;
   }
   wechselt = true;
@@ -241,7 +251,7 @@ function wechsleZu(zuGeraeten) {
     quelle.style.visibility = '';
     blatt.style.overflowY = '';
     wechselt = false;
-    (zuGeraeten ? $('einst-zurueck') : knopf).focus({ preventScroll: true });
+    fokus.focus({ preventScroll: true });
   };
   hoehe.onfinish = aufraeumen;
   hoehe.oncancel = aufraeumen;
@@ -253,9 +263,13 @@ export function richteEinstellungenEin() {
   kopie = $('einst-zahnrad');
   zahnrad = $('zahnrad');
   haupt = $('einst-haupt');
-  geraete = $('einst-geraete');
-  knopf = $('einst-geraete-knopf');
-  titel = $('einst-geraete-titel');
+  unterseiten = [...dialog.querySelectorAll('.einst-seite[data-knopf]')].map((seite) => ({
+    seite,
+    knopf: $(seite.dataset.knopf),
+    titel: seite.querySelector('.einst-titel-knopf'),
+    zurueck: seite.querySelector('.einst-zurueck'),
+    oben: seite.querySelector('.einst-oben'),
+  }));
   kopie.innerHTML = zahnrad.innerHTML;
 
   zahnrad.addEventListener('click', oeffneEinstellungen);
@@ -263,19 +277,21 @@ export function richteEinstellungenEin() {
   dialog.querySelectorAll('.fenster-zu:not(.einst-zurueck)').forEach((b) => b.addEventListener('click', schliesseEinstellungen));
   // Tippen neben das Fenster schließt
   dialog.addEventListener('click', (e) => e.target === dialog && schliesseEinstellungen());
-  // Escape-Taste: auf der Geräteseite erst zurück, sonst schließen – immer mit Animation
+  // Escape-Taste: auf einer Unterseite erst zurück, sonst schließen – immer mit Animation
   dialog.addEventListener('cancel', (e) => {
     e.preventDefault();
-    if (!geraete.hidden) wechsleZu(false);
+    if (offen) wechsleZu(null);
     else schliesseEinstellungen();
   });
   window.addEventListener('resize', () => dialog.open && richteAus());
 
-  knopf.addEventListener('click', () => wechsleZu(true));
-  $('einst-zurueck').addEventListener('click', () => wechsleZu(false));
-  // Nochmal auf „Geräte“ tippen (jetzt die Überschrift) führt auch zurück
-  titel.addEventListener('click', () => wechsleZu(false));
-  // Fester Kopf der Geräteseite: bekommt einen Schatten, sobald die Liste darunter scrollt
-  blatt.addEventListener('scroll', () => $('einst-geraete-oben').classList.toggle('gescrollt', blatt.scrollTop > 2), { passive: true });
+  for (const u of unterseiten) {
+    u.knopf.addEventListener('click', () => wechsleZu(u));
+    u.zurueck.addEventListener('click', () => wechsleZu(null));
+    // Nochmal auf den Knopf tippen (jetzt die Überschrift) führt auch zurück
+    u.titel.addEventListener('click', () => wechsleZu(null));
+  }
+  // Fester Kopf der Unterseiten: bekommt einen Schatten, sobald die Liste darunter scrollt
+  blatt.addEventListener('scroll', () => unterseiten.forEach((u) => u.oben.classList.toggle('gescrollt', blatt.scrollTop > 2)), { passive: true });
   zeigeSeite(haupt);
 }

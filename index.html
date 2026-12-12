@@ -226,7 +226,13 @@
       <!-- Geräte: gleitet beim Antippen nach oben und füllt das Fenster (Seite 2) -->
       <button id="einst-geraete-knopf" class="einst-klapp-knopf" type="button" aria-controls="einst-geraete">
         <span data-i18n="einstellungen.geraete"></span>
-        <span class="einst-anzahl"></span>
+        <span class="einst-anzahl anzahl-geraete"></span>
+        <span class="einst-pfeil" aria-hidden="true">›</span>
+      </button>
+      <!-- Gerätekategorien: verhält sich genauso (Seite 3) -->
+      <button id="einst-kategorien-knopf" class="einst-klapp-knopf einst-klapp-knopf-folgt" type="button" aria-controls="einst-kategorien">
+        <span data-i18n="einstellungen.kategorien"></span>
+        <span class="einst-anzahl anzahl-kategorien"></span>
         <span class="einst-pfeil" aria-hidden="true">›</span>
       </button>
 
@@ -238,7 +244,7 @@
       </div>
 
       <!-- Seite 2: Geräte -->
-      <div id="einst-geraete" class="einst-seite" hidden>
+      <div id="einst-geraete" class="einst-seite" data-knopf="einst-geraete-knopf" hidden>
         <!-- fester Kopf: bleibt beim Scrollen der Liste oben stehen -->
         <div id="einst-geraete-oben" class="einst-oben">
           <div class="fenster-kopf">
@@ -248,13 +254,34 @@
           <!-- nochmal antippen führt zurück zu den Einstellungen -->
           <button id="einst-geraete-titel" class="einst-klapp-knopf einst-titel-knopf" type="button">
             <span data-i18n="einstellungen.geraete"></span>
-            <span class="einst-anzahl"></span>
+            <span class="einst-anzahl anzahl-geraete"></span>
             <span class="einst-pfeil" aria-hidden="true">›</span>
           </button>
           <button id="neues-geraet" class="knopf knopf-zweit" type="button">＋ <span data-i18n="einstellungen.neuesGeraet"></span></button>
         </div>
-        <p class="leise klein" data-i18n="einstellungen.geraeteHinweis"></p>
-        <ul id="geraete-liste" class="liste"></ul>
+        <p class="leise klein"><span data-i18n="einstellungen.geraeteHinweis"></span> <span data-i18n="einstellungen.klappHinweis"></span></p>
+        <!-- jede Kategorie lässt sich mit ihrer Überschrift zu- und aufklappen -->
+        <ul id="geraete-liste" class="liste gruppen-liste"></ul>
+      </div>
+
+      <!-- Seite 3: Gerätekategorien -->
+      <div id="einst-kategorien" class="einst-seite" data-knopf="einst-kategorien-knopf" hidden>
+        <div id="einst-kategorien-oben" class="einst-oben">
+          <div class="fenster-kopf">
+            <button class="fenster-zu einst-zurueck" type="button">‹ <span data-i18n="einstellungen.titel"></span></button>
+            <button class="fenster-zu" type="button" data-i18n="knopf.schliessen"></button>
+          </div>
+          <button id="einst-kategorien-titel" class="einst-klapp-knopf einst-titel-knopf" type="button">
+            <span data-i18n="einstellungen.kategorien"></span>
+            <span class="einst-anzahl anzahl-kategorien"></span>
+            <span class="einst-pfeil" aria-hidden="true">›</span>
+          </button>
+          <button id="neue-kategorie" class="knopf knopf-zweit" type="button">＋ <span data-i18n="einstellungen.neueKategorie"></span></button>
+        </div>
+        <p class="leise klein" data-i18n="einstellungen.kategorienHinweis"></p>
+        <ul id="kategorien-liste" class="liste"></ul>
+        <!-- erscheint nur, wenn mitgelieferte Geräte gelöscht wurden -->
+        <button id="geraete-zurueckholen" class="knopf knopf-zweit kat-zurueckholen" type="button" hidden></button>
       </div>
       </div>
       <!-- Kopie des Zahnrads genau über dem echten: bleibt scharf und schließt die Einstellungen -->
@@ -282,6 +309,24 @@
             <input id="geraet-watt" type="number" inputmode="numeric" min="1" max="20000" step="1" />
           </label>
         </div>
+        <!-- Kategorie: Auswahl aller Kategorien, ganz unten „＋ Neue Kategorie …“ -->
+        <label class="feld">
+          <span data-i18n="geraet.kategorie"></span>
+          <select id="geraet-kategorie"></select>
+        </label>
+        <div id="geraet-neue-kat" class="neue-kat" hidden>
+          <p class="neue-kat-titel" data-i18n="einstellungen.neueKategorie"></p>
+          <div class="zeile">
+            <label class="feld feld-schmal">
+              <span data-i18n="geraet.symbol"></span>
+              <input id="geraet-neue-kat-icon" type="text" maxlength="8" autocomplete="off" placeholder="📦" />
+            </label>
+            <label class="feld">
+              <span data-i18n="kategorie.nameNeu"></span>
+              <input id="geraet-neue-kat-name" type="text" maxlength="30" autocomplete="off" />
+            </label>
+          </div>
+        </div>
         <p id="geraet-fehler" class="fehler" role="alert"></p>
         <button class="knopf" type="submit" data-i18n="geraet.speichern"></button>
         <button id="geraet-zurueck" class="knopf knopf-zweit" type="button" data-i18n="geraet.zuruecksetzen"></button>
@@ -289,6 +334,28 @@
       </form>
     </dialog>
 
+
+    <!-- Neue Kategorie -->
+    <dialog id="dlg-kategorie" class="fenster">
+      <div class="fenster-kopf">
+        <h2 data-i18n="einstellungen.neueKategorie"></h2>
+        <button class="fenster-zu" type="button" data-i18n="geraet.abbrechen"></button>
+      </div>
+      <form id="kategorie-form" novalidate>
+        <div class="zeile">
+          <label class="feld feld-schmal">
+            <span data-i18n="geraet.symbol"></span>
+            <input id="kat-icon" type="text" maxlength="8" autocomplete="off" placeholder="📦" />
+          </label>
+          <label class="feld">
+            <span data-i18n="geraet.name"></span>
+            <input id="kat-name" type="text" maxlength="30" autocomplete="off" />
+          </label>
+        </div>
+        <p id="kat-fehler" class="fehler" role="alert"></p>
+        <button class="knopf" type="submit" data-i18n="kategorie.anlegen"></button>
+      </form>
+    </dialog>
 
     <!-- Strom-Quiz -->
     <dialog id="dlg-quiz" class="fenster">

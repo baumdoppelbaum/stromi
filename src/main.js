@@ -9,6 +9,12 @@ import {
   neueId,
   alleGeraete,
   geraeteNachKategorie,
+  findeKategorie,
+  legeKategorieAn,
+  kategorieMitNamen,
+  loescheKategorie,
+  anzahlGeloeschte,
+  holeStandardZurueck,
   findeGeraet,
   speichereGeraet,
   loescheGeraet,
@@ -36,6 +42,7 @@ import { zeigeEco } from './eco-ansicht.js';
 import { richteTropfenEin } from './tropfen.js';
 import { richteEinstellungenEin } from './einstellungen.js';
 import { richteThemaEin } from './thema.js';
+import { verschoenereAuswahl } from './auswahl.js';
 
 let ergebnis = null; // Ergebnis der letzten Berechnung (oder null)
 
@@ -413,22 +420,183 @@ function aenderePreis() {
 
 // ---------- Einstellungen: Geräteliste ----------
 
+const ohneBewegung = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const zugeklappt = new Set(); // Kategorien, die in der Geräteliste zugeklappt sind (bis zum Neuladen)
+
+/** Geräteliste in den Einstellungen: jede Kategorie mit Überschrift zum Zu- und Aufklappen */
 function zeigeGeraeteListe() {
-  fuelleGruppiert($('geraete-liste'), (geraet) => {
-    let unterzeile = formatWatt(geraet.watt);
-    if (!geraet.eigen && geraet.watt !== geraet.original) unterzeile += ' · ' + t('geraet.angepasst');
-    const li = geraeteZeile(geraet, unterzeile, geraet.kurz);
-    li.classList.add('waehlbar');
-    li.append(neu('span', 'pfeil', '›'));
-    li.addEventListener('click', () => oeffneGeraetDialog(geraet.id));
-    return li;
-  });
-  // Anzahl der Geräte auf dem Knopf „Geräte“
-  const anzahl = formatZahl($('geraete-liste').querySelectorAll('li:not(.gruppe)').length, 0);
-  document.querySelectorAll('.einst-anzahl').forEach((el) => (el.textContent = anzahl));
+  const liste = $('geraete-liste');
+  liste.replaceChildren();
+  for (const gruppe of geraeteNachKategorie({ auchLeere: true })) {
+    const zu = zugeklappt.has(gruppe.kategorie);
+    const block = neu('li', 'gruppe-block' + (zu ? ' zu' : ''));
+    const kopf = neu('button', 'gruppe-kopf');
+    kopf.type = 'button';
+    kopf.setAttribute('aria-expanded', String(!zu));
+    kopf.append(
+      neu('span', 'gruppe-name', gruppe.titel),
+      neu('span', 'gruppe-zahl', formatZahl(gruppe.geraete.length, 0)),
+      neu('span', 'gruppe-pfeil', '›'),
+    );
+    kopf.addEventListener('click', () => klappe(block, gruppe.kategorie));
+    const inhalt = neu('ul', 'gruppe-inhalt');
+    for (const geraet of gruppe.geraete) {
+      let unterzeile = formatWatt(geraet.watt);
+      if (!geraet.eigen && geraet.watt !== geraet.original) unterzeile += ' · ' + t('geraet.angepasst');
+      const li = geraeteZeile(geraet, unterzeile, geraet.kurz);
+      li.classList.add('waehlbar');
+      li.append(neu('span', 'pfeil', '›'));
+      li.addEventListener('click', () => oeffneGeraetDialog(geraet.id));
+      inhalt.append(li);
+    }
+    if (!gruppe.geraete.length) inhalt.append(neu('li', 'gruppe-leer leise klein', t('kategorie.leer')));
+    block.append(kopf, inhalt);
+    liste.append(block);
+  }
+  zeigeKategorienListe();
 }
 
+/** Kategorie zu- oder aufklappen – der Inhalt schrumpft bzw. wächst weich */
+function klappe(block, kategorie) {
+  const kopf = block.querySelector('.gruppe-kopf');
+  const inhalt = block.querySelector('.gruppe-inhalt');
+  const schliessen = kopf.getAttribute('aria-expanded') === 'true';
+  const jetzt = inhalt.getBoundingClientRect().height; // auch mitten in einer laufenden Bewegung
+  inhalt.getAnimations().forEach((a) => a.cancel());
+  kopf.setAttribute('aria-expanded', String(!schliessen));
+  if (schliessen) zugeklappt.add(kategorie);
+  else zugeklappt.delete(kategorie);
+
+  block.classList.remove('zu');
+  const voll = inhalt.scrollHeight;
+  if (ohneBewegung()) return block.classList.toggle('zu', schliessen);
+  inhalt.style.overflow = 'hidden';
+  inhalt.animate(
+    [
+      { height: jetzt + 'px', opacity: schliessen ? 1 : 0.2 },
+      { height: (schliessen ? 0 : voll) + 'px', opacity: schliessen ? 0 : 1 },
+    ],
+    { duration: 300, easing: 'cubic-bezier(0.25, 0.9, 0.3, 1)' },
+  ).onfinish = () => {
+    inhalt.style.overflow = '';
+    block.classList.toggle('zu', schliessen);
+  };
+}
+
+// ---------- Einstellungen: Gerätekategorien ----------
+
+const anzahlGeraeteText = (n) => (n === 1 ? t('kategorie.anzahlEins') : t('kategorie.anzahl', { anzahl: formatZahl(n, 0) }));
+
+function zeigeKategorienListe() {
+  const gruppen = geraeteNachKategorie({ auchLeere: true });
+  const liste = $('kategorien-liste');
+  liste.replaceChildren();
+  for (const gruppe of gruppen) {
+    const li = neu('li', 'eintrag');
+    const text = neu('div', 'eintrag-text');
+    text.append(neu('strong', '', gruppe.name), neu('small', '', anzahlGeraeteText(gruppe.geraete.length)));
+    const weg = neu('button', 'kat-loeschen');
+    weg.type = 'button';
+    weg.setAttribute('aria-label', t('kategorie.loeschen', { name: gruppe.name }));
+    weg.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+    weg.addEventListener('click', () => loescheKategorieFrage(gruppe, li));
+    li.append(neu('span', 'eintrag-icon', gruppe.icon), text, weg);
+    liste.append(li);
+  }
+  if (!gruppen.length) liste.append(neu('li', 'gruppe-leer leise klein', t('kategorie.keine')));
+  const geloescht = anzahlGeloeschte();
+  const zurueck = $('geraete-zurueckholen');
+  zurueck.hidden = !geloescht && !daten.geloeschteKategorien.length;
+  zurueck.textContent = t('kategorie.zurueckholen', { anzahl: formatZahl(geloescht, 0) });
+  // Anzahlen auf den Knöpfen „Geräte“ und „Gerätekategorien“
+  const geraete = gruppen.reduce((summe, g) => summe + g.geraete.length, 0);
+  document.querySelectorAll('.anzahl-geraete').forEach((el) => (el.textContent = formatZahl(geraete, 0)));
+  document.querySelectorAll('.anzahl-kategorien').forEach((el) => (el.textContent = formatZahl(gruppen.length, 0)));
+}
+
+function loescheKategorieFrage(gruppe, zeile) {
+  const n = gruppe.geraete.length;
+  let frage = t('kategorie.loeschenFrage', { name: gruppe.name });
+  if (n) frage += '\n\n' + (n === 1 ? t('kategorie.loeschenEins') : t('kategorie.loeschenMehrere', { anzahl: formatZahl(n, 0) }));
+  if (!confirm(frage)) return;
+  const weg = () => {
+    loescheKategorie(gruppe.kategorie);
+    nachGeraeteAenderung();
+  };
+  if (ohneBewegung()) return weg();
+  // die Zeile fällt zusammen, dann ist sie weg
+  zeile.style.overflow = 'hidden';
+  zeile.animate(
+    [
+      { height: zeile.offsetHeight + 'px', opacity: 1 },
+      { height: '0px', opacity: 0, minHeight: '0px', paddingTop: '0px', paddingBottom: '0px' },
+    ],
+    { duration: 260, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
+  ).onfinish = weg;
+}
+
+/** Fehlertext für einen neuen Kategorienamen ('' = in Ordnung) */
+function pruefeKategorieName(name) {
+  if (!name) return t('kategorie.fehlerName');
+  const da = kategorieMitNamen(name);
+  return da ? t('kategorie.fehlerDoppelt', { name: da.name }) : '';
+}
+
+function oeffneNeueKategorie() {
+  $('kat-name').value = '';
+  $('kat-icon').value = '';
+  $('kat-fehler').textContent = '';
+  $('dlg-kategorie').showModal();
+}
+
+function speichereNeueKategorie(event) {
+  event.preventDefault();
+  const name = $('kat-name').value.trim();
+  const fehler = pruefeKategorieName(name);
+  if (fehler) {
+    $('kat-fehler').textContent = fehler;
+    return;
+  }
+  legeKategorieAn(name, erstesZeichen($('kat-icon').value, '📦'));
+  $('dlg-kategorie').close();
+  nachGeraeteAenderung();
+  // die neue Zeile weich erscheinen lassen
+  const zeile = $('kategorien-liste').lastElementChild;
+  zeile.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease-out' });
+  zeile.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+// ---------- Fenster „Gerät“ (neu / ändern) ----------
+
 let bearbeiteteId = null; // null = neues Gerät
+const NEUE_KATEGORIE = '__neu';
+
+function fuelleKategorieAuswahl(gewaehlt) {
+  const auswahl = $('geraet-kategorie');
+  const leer = new Option(t('geraet.kategorieWaehlen'), '');
+  leer.disabled = true;
+  auswahl.replaceChildren(leer);
+  for (const k of geraeteNachKategorie({ auchLeere: true })) auswahl.append(new Option(k.titel, k.kategorie));
+  auswahl.append(new Option(t('geraet.kategorieNeu'), NEUE_KATEGORIE));
+  auswahl.value = gewaehlt ?? '';
+  zeigeNeueKategorieFelder();
+}
+
+/** Bei „＋ Neue Kategorie …“ klappen darunter Felder für Symbol und Name auf */
+function zeigeNeueKategorieFelder() {
+  const wahl = $('geraet-kategorie').value;
+  $('geraet-icon').placeholder = findeKategorie(wahl)?.icon ?? STANDARD_ICON;
+  const an = wahl === NEUE_KATEGORIE;
+  const felder = $('geraet-neue-kat');
+  if (felder.hidden === !an) return;
+  felder.hidden = !an;
+  if (!an) return;
+  if (!ohneBewegung()) {
+    felder.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+  }
+  $('geraet-neue-kat-name').focus();
+}
 
 function oeffneGeraetDialog(id = null) {
   bearbeiteteId = id;
@@ -439,19 +607,22 @@ function oeffneGeraetDialog(id = null) {
   $('geraet-name').value = geraet?.name ?? '';
   $('geraet-icon').value = geraet?.icon ?? '';
   $('geraet-watt').value = geraet?.watt ?? '';
-  // Bei eingebauten Geräten kann man nur die Watt-Zahl ändern.
+  // Bei mitgelieferten Geräten kann man Name und Symbol nicht ändern.
   $('geraet-name').disabled = eingebaut;
   $('geraet-icon').disabled = eingebaut;
+  $('geraet-neue-kat-name').value = '';
+  $('geraet-neue-kat-icon').value = '';
+  fuelleKategorieAuswahl(geraet?.gruppe);
   $('geraet-zurueck').hidden = !(eingebaut && geraet.watt !== geraet.original);
-  $('geraet-loeschen').hidden = !geraet?.eigen;
+  $('geraet-loeschen').hidden = !geraet; // jedes Gerät lässt sich löschen, auch mitgelieferte
   $('geraet-fehler').textContent = '';
   $('dlg-geraet').showModal();
 }
 
-/** Nimmt nur das erste Zeichen (Emoji) aus dem Symbol-Feld. */
-function erstesZeichen(text) {
+/** Nimmt nur das erste Zeichen (Emoji) aus einem Symbol-Feld. */
+function erstesZeichen(text, ersatz = STANDARD_ICON) {
   const eingabe = text.trim();
-  if (!eingabe) return STANDARD_ICON;
+  if (!eingabe) return ersatz;
   if (window.Intl?.Segmenter) {
     return new Intl.Segmenter().segment(eingabe)[Symbol.iterator]().next().value.segment;
   }
@@ -460,17 +631,23 @@ function erstesZeichen(text) {
 
 function speichereGeraetDialog(event) {
   event.preventDefault();
+  const fehler = (text) => ($('geraet-fehler').textContent = text);
   const name = $('geraet-name').value.trim();
   const watt = Math.round(leseZahl($('geraet-watt').value));
-  if (!name) {
-    $('geraet-fehler').textContent = t('geraet.fehlerName');
-    return;
+  let gruppe = $('geraet-kategorie').value;
+  if (!name) return fehler(t('geraet.fehlerName'));
+  if (!gruppe) return fehler(t('geraet.fehlerKategorie'));
+  const neueKategorie = $('geraet-neue-kat-name').value.trim();
+  if (gruppe === NEUE_KATEGORIE) {
+    const f = pruefeKategorieName(neueKategorie);
+    if (f) return fehler(f);
   }
-  if (!(watt >= 1 && watt <= MAX_WATT)) {
-    $('geraet-fehler').textContent = t('geraet.fehlerWatt');
-    return;
-  }
-  speichereGeraet({ id: bearbeiteteId, name, icon: erstesZeichen($('geraet-icon').value), watt });
+  if (!(watt >= 1 && watt <= MAX_WATT)) return fehler(t('geraet.fehlerWatt'));
+  if (gruppe === NEUE_KATEGORIE) gruppe = legeKategorieAn(neueKategorie, erstesZeichen($('geraet-neue-kat-icon').value, '📦'));
+  // ohne eigenes Symbol bekommt das Gerät das Symbol seiner Kategorie
+  const icon = erstesZeichen($('geraet-icon').value, findeKategorie(gruppe)?.icon);
+  speichereGeraet({ id: bearbeiteteId, name, icon, watt, gruppe });
+  zugeklappt.delete(gruppe); // Kategorie aufklappen, damit man das Gerät sieht
   $('dlg-geraet').close();
   nachGeraeteAenderung();
 }
@@ -486,6 +663,11 @@ function loescheGeraetDialog() {
 function setzeGeraetZurueck() {
   setzeZurueck(bearbeiteteId);
   $('dlg-geraet').close();
+  nachGeraeteAenderung();
+}
+
+function holeGeraeteZurueck() {
+  holeStandardZurueck();
   nachGeraeteAenderung();
 }
 
@@ -599,6 +781,13 @@ $('neues-geraet').addEventListener('click', () => oeffneGeraetDialog(null));
 $('geraet-form').addEventListener('submit', speichereGeraetDialog);
 $('geraet-loeschen').addEventListener('click', loescheGeraetDialog);
 $('geraet-zurueck').addEventListener('click', setzeGeraetZurueck);
+$('geraet-kategorie').addEventListener('change', zeigeNeueKategorieFelder);
+$('neue-kategorie').addEventListener('click', oeffneNeueKategorie);
+$('kategorie-form').addEventListener('submit', speichereNeueKategorie);
+$('geraete-zurueckholen').addEventListener('click', holeGeraeteZurueck);
+// runde Auswahllisten im App-Design statt der eckigen Liste des Systems
+verschoenereAuswahl($('sprache'));
+verschoenereAuswahl($('geraet-kategorie'));
 $('beispieldaten').addEventListener('click', wechsleBeispieldaten);
 $('verlauf-loeschen').addEventListener('click', loescheGanzenVerlauf);
 richteVerlaufEin();

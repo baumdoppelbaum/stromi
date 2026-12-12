@@ -1814,3 +1814,218 @@ body:has(dialog[open]) .unten {
   background: transparent;
   box-shadow: none;
 }
+
+/* ---------- Gerätekategorien ---------- */
+/* zweiter Knopf direkt unter „Geräte“ */
+.einst-klapp-knopf-folgt {
+  margin-top: 10px;
+}
+
+/* Geräteliste: Kategorien zum Zu- und Aufklappen */
+.gruppen-liste .gruppe-block {
+  list-style: none;
+}
+.gruppe-kopf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 2px 6px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-leise);
+  text-align: start;
+}
+.gruppe-block:first-child .gruppe-kopf {
+  margin-top: 0;
+}
+.gruppe-name {
+  flex: 1;
+}
+.gruppe-zahl {
+  min-width: 24px;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--feld);
+  font-size: 12px;
+  text-align: center;
+  letter-spacing: 0;
+}
+.gruppe-pfeil {
+  font-size: 20px;
+  line-height: 1;
+  transform: rotate(90deg);
+  transition: transform 0.3s cubic-bezier(0.25, 0.9, 0.3, 1);
+}
+.gruppe-kopf[aria-expanded="false"] .gruppe-pfeil {
+  transform: rotate(0deg);
+}
+.gruppe-inhalt {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.gruppe-block.zu .gruppe-inhalt {
+  display: none;
+}
+.gruppe-leer {
+  padding: 6px 0 10px;
+}
+
+/* Seite „Gerätekategorien“ */
+.kat-loeschen {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--rot) 12%, transparent);
+  color: var(--rot);
+  cursor: pointer;
+}
+.kat-loeschen svg {
+  width: 20px;
+  height: 20px;
+}
+.kat-zurueckholen {
+  margin-top: 16px;
+}
+
+/* Fenster „Gerät“: Felder für eine neue Kategorie */
+.neue-kat-titel {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--akzent);
+}
+.neue-kat {
+  margin: -4px 0 6px;
+  padding: 12px 12px 2px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--akzent) 8%, transparent);
+}
+
+/* ---------- Eigene Auswahlliste (src/auswahl.js) statt der eckigen Liste des Systems ---------- */
+.auswahl-versteckt {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+}
+.auswahl-knopf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px 12px 12px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--feld);
+  color: var(--text);
+  font: inherit;
+  font-size: 17px;
+  text-align: start;
+  cursor: pointer;
+}
+.auswahl-knopf:focus-visible,
+.auswahl-knopf.offen {
+  outline: none;
+  border-color: var(--akzent);
+}
+.auswahl-knopf:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.auswahl-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.auswahl-knopf.leer .auswahl-text {
+  color: var(--text-leise);
+}
+.auswahl-knopf::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: -4px 4px 0 0;
+  border-right: 2px solid var(--text-leise);
+  border-bottom: 2px solid var(--text-leise);
+  border-radius: 1px;
+  transform: rotate(45deg);
+  transition:
+    transform 0.25s cubic-bezier(0.25, 0.9, 0.3, 1),
+    margin 0.25s ease;
+}
+.auswahl-knopf.offen::after {
+  transform: rotate(225deg);
+  margin-top: 4px;
+}
+.auswahl-liste {
+  position: fixed;
+  z-index: 10;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  border-radius: 20px;
+  background: var(--karte);
+  color: var(--text);
+  box-shadow:
+    0 0 0 1px var(--linie),
+    0 18px 40px -12px rgb(15 18 34 / 0.35);
+}
+.auswahl-eintrag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 16px;
+  cursor: pointer;
+  user-select: none;
+}
+.auswahl-eintrag.markiert {
+  background: var(--feld);
+}
+.auswahl-eintrag[aria-selected="true"] {
+  font-weight: 700;
+}
+.auswahl-eintrag[aria-selected="true"]::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  margin: -3px 4px 0 auto;
+  border-right: 2.4px solid var(--akzent);
+  border-bottom: 2.4px solid var(--akzent);
+  transform: rotate(45deg);
+}
+.auswahl-aktion {
+  margin-top: 4px;
+  color: var(--akzent);
+  font-weight: 650;
+  box-shadow: 0 -1px 0 var(--linie);
+  border-radius: 0 0 14px 14px;
+}
+.auswahl-aktion.markiert {
+  border-radius: 14px;
+  box-shadow: none;
+}

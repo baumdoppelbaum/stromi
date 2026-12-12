@@ -83,14 +83,15 @@ Annahmen und Rechenwege: [`docs/eco-tipps.md`](docs/eco-tipps.md)
 | `src/tacho.js` | Die bunte Tacho-Anzeige |
 | `src/i18n.js` | Sprache wechseln, Texte holen, iPhone-Sprache erkennen |
 | `src/sprachen/` | Alle Texte, eine Datei pro Sprache |
-| `src/daten.js` | Speichern auf dem Gerät, Geräteliste (eigene Geräte, angepasste Watt) |
+| `src/daten.js` | Speichern auf dem Gerät, Geräteliste und Kategorien (eigene Geräte und Kategorien, angepasste Watt, gelöschte Standardgeräte) |
 | `src/verlauf.js` | Verlauf speichern, Verbrauch pro Tag/Woche ausrechnen, Beispieldaten |
 | `src/verlauf-ansicht.js` | Säulendiagramm, Legende und Einträge im Verlauf |
 | `src/eco.js` | eco Hilfe: Auswertung des Verlaufs, Spartipps, Einsparungen, Wochenvergleich, Trend, Quiz-Fragen |
 | `src/eco-ansicht.js` | eco Hilfe und Quiz anzeigen |
-| `src/einstellungen.js` | Einstellungen: wachsen aus dem Zahnrad auf, Zahnrad schließt sie wieder; „Geräte“ gleitet nach oben zur eigenen Seite mit festem Kopf |
+| `src/einstellungen.js` | Einstellungen: wachsen aus dem Zahnrad auf, Zahnrad schließt sie wieder; „Geräte“ und „Gerätekategorien“ gleiten nach oben zu eigenen Seiten mit festem Kopf |
 | `src/tropfen.js` | Wassertropfen-Animation der Umschalter und der Leiste unten (löst sich, fällt mit Schwerkraft, federt nach) |
 | `src/thema.js` | Hell/Dunkel-Schalter in den Einstellungen (Tropfen-Umschalter mit Sonne und Mond), merkt sich die Wahl |
+| `src/auswahl.js` | Runde Auswahlliste im App-Design statt der eckigen Liste des Browsers (Sprache, Kategorie) |
 | `src/update.js` | Neue Versionen sofort laden (Service Worker) |
 | `src/main.js` | Bedienung: Geräte hinzufügen, berechnen, Rechenweg, Einstellungen |
 | `src/style.css` | Aussehen (iOS-Stil, heller und dunkler Modus) |
