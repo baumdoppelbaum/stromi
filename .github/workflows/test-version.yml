@@ -1,0 +1,21 @@
+# Bei jedem Push auf "weiterentwicklung" die Seite neu veröffentlichen,
+# damit die Test-Version unter https://baumdoppelbaum.github.io/stromi/v2/ aktuell ist.
+# Das eigentliche Bauen macht deploy.yml (immer mit dem Stand von "main"),
+# so bleibt die Veröffentlichung an einer Stelle.
+name: Test-Version aktualisieren
+
+on:
+  push:
+    branches: [weiterentwicklung]
+
+permissions:
+  actions: write
+
+jobs:
+  starten:
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy.yml starten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "${{ github.repository }}" --ref main

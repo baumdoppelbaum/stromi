@@ -1,4 +1,8 @@
-# Baut Stromi bei jedem Push auf "main" und veröffentlicht es auf GitHub Pages.
+# Baut Stromi und veröffentlicht es auf GitHub Pages:
+#   https://baumdoppelbaum.github.io/stromi/     ← Branch "main" (die abgegebene App)
+#   https://baumdoppelbaum.github.io/stromi/v2/  ← Branch "weiterentwicklung" (Test-Version)
+# Läuft bei jedem Push auf "main". Bei einem Push auf "weiterentwicklung" startet
+# test-version.yml dieses Skript (es läuft immer mit dem Stand von "main").
 name: Auf GitHub Pages veröffentlichen
 
 on:
@@ -19,16 +23,44 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - name: Branch main holen
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          path: haupt
+      - name: Branch weiterentwicklung holen
+        uses: actions/checkout@v5
+        with:
+          ref: weiterentwicklung
+          path: v2
       - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npm run build
+          cache-dependency-path: |
+            haupt/package-lock.json
+            v2/package-lock.json
+      - name: Hauptversion bauen (/stromi/)
+        working-directory: haupt
+        run: |
+          npm ci
+          npm run build
+      - name: Test-Version bauen (/stromi/v2/)
+        working-directory: v2
+        env:
+          STROMI_BASE: /stromi/v2/
+        run: |
+          npm ci
+          npm run build
+      - name: Beide zusammenlegen
+        run: |
+          mkdir seite
+          cp -r haupt/dist/. seite/
+          mkdir seite/v2
+          cp -r v2/dist/. seite/v2/
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: seite
 
   deploy:
     needs: build
