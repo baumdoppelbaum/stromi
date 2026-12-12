@@ -423,7 +423,8 @@ function zeigeGeraeteListe() {
     return li;
   });
   // Anzahl der Geräte auf dem Knopf „Geräte“
-  $('einst-geraete-anzahl').textContent = formatZahl($('geraete-liste').querySelectorAll('li:not(.gruppe)').length, 0);
+  const anzahl = formatZahl($('geraete-liste').querySelectorAll('li:not(.gruppe)').length, 0);
+  document.querySelectorAll('.einst-anzahl').forEach((el) => (el.textContent = anzahl));
 }
 
 let bearbeiteteId = null; // null = neues Gerät

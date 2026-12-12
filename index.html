@@ -189,6 +189,8 @@
     <!-- Einstellungen: wachsen aus dem Zahnrad nach oben; das Zahnrad bleibt sichtbar und schließt sie wieder -->
     <dialog id="dlg-einstellungen" class="einst-dialog">
       <div id="einst-blatt" class="einst-blatt">
+      <!-- Seite 1: alle Einstellungen -->
+      <div id="einst-haupt" class="einst-seite">
       <div class="fenster-kopf">
         <h2 data-i18n="einstellungen.titel"></h2>
         <button class="fenster-zu" type="button" data-i18n="knopf.schliessen"></button>
@@ -210,25 +212,37 @@
       </label>
       <p class="leise klein" data-i18n="einstellungen.preisHinweis"></p>
 
-      <!-- Geräte: ein Knopf, darunter klappt die Liste auf -->
-      <button id="einst-geraete-knopf" class="einst-klapp-knopf" type="button" aria-expanded="false" aria-controls="einst-geraete">
+      <!-- Geräte: gleitet beim Antippen nach oben und füllt das Fenster (Seite 2) -->
+      <button id="einst-geraete-knopf" class="einst-klapp-knopf" type="button" aria-controls="einst-geraete">
         <span data-i18n="einstellungen.geraete"></span>
-        <span id="einst-geraete-anzahl" class="einst-anzahl"></span>
+        <span class="einst-anzahl"></span>
         <span class="einst-pfeil" aria-hidden="true">›</span>
       </button>
-      <div id="einst-geraete" class="einst-klappe">
-        <div class="einst-klappe-innen">
-          <button id="neues-geraet" class="knopf knopf-zweit" type="button">＋ <span data-i18n="einstellungen.neuesGeraet"></span></button>
-          <p class="leise klein" data-i18n="einstellungen.geraeteHinweis"></p>
-          <ul id="geraete-liste" class="liste"></ul>
-        </div>
-      </div>
 
       <!-- Verlauf -->
       <h3 class="abschnitt" data-i18n="einstellungen.verlauf"></h3>
       <p class="leise klein" data-i18n="einstellungen.beispielHinweis"></p>
       <button id="beispieldaten" class="knopf knopf-zweit" type="button"></button>
       <button id="verlauf-loeschen" class="knopf knopf-gefahr" type="button" data-i18n="einstellungen.verlaufLoeschen"></button>
+      </div>
+
+      <!-- Seite 2: Geräte -->
+      <div id="einst-geraete" class="einst-seite" hidden>
+        <div class="fenster-kopf">
+          <button id="einst-zurueck" class="fenster-zu einst-zurueck" type="button">‹ <span data-i18n="einstellungen.titel"></span></button>
+          <button class="fenster-zu" type="button" data-i18n="knopf.schliessen"></button>
+        </div>
+        <h2 id="einst-geraete-titel" class="einst-klapp-knopf einst-titel-knopf">
+          <span data-i18n="einstellungen.geraete"></span>
+          <span class="einst-anzahl"></span>
+          <span class="einst-pfeil" aria-hidden="true">›</span>
+        </h2>
+        <div class="einst-geraete-inhalt">
+          <button id="neues-geraet" class="knopf knopf-zweit" type="button">＋ <span data-i18n="einstellungen.neuesGeraet"></span></button>
+          <p class="leise klein" data-i18n="einstellungen.geraeteHinweis"></p>
+          <ul id="geraete-liste" class="liste"></ul>
+        </div>
+      </div>
       </div>
       <!-- Kopie des Zahnrads genau über dem echten: bleibt scharf und schließt die Einstellungen -->
       <button id="einst-zahnrad" class="rund-knopf einst-zahnrad" type="button" data-i18n-label="knopf.schliessen"></button>

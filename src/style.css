@@ -1580,6 +1580,12 @@ input.ungueltig {
   text-align: start;
 }
 
+/* liegt beim Gleiten über den anderen Inhalten */
+.einst-klapp-knopf {
+  position: relative;
+  z-index: 1;
+}
+
 .einst-klapp-knopf > span:first-child {
   flex: 1;
 }
@@ -1601,34 +1607,31 @@ input.ungueltig {
   transition: transform 0.3s ease;
 }
 
-.einst-klapp-knopf[aria-expanded='true'] .einst-pfeil {
+/* Geräteseite: der Knopf „Geräte“ ist hier die Überschrift */
+.einst-titel-knopf {
+  margin: 4px 0 0;
+  font-size: 20px;
+  text-transform: none;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.einst-titel-knopf .einst-pfeil {
   transform: rotate(90deg);
 }
 
-/* Aufklappen: HÃ¶he weich von 0 auf InhaltshÃ¶he */
-.einst-klappe {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition: grid-template-rows 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+.einst-zurueck {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline: 0;
 }
 
-.einst-klappe.auf {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-
-.einst-klappe-innen {
-  min-height: 0;
-  overflow: hidden;
-}
-
-.einst-klappe-innen > .knopf {
-  margin-top: 10px;
+.einst-geraete-inhalt > .knopf {
+  margin-top: 12px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .einst-klappe,
   .einst-pfeil,
   .einst-zahnrad,
   .einst-zahnrad svg {

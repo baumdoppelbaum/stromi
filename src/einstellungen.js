@@ -1,20 +1,50 @@
-// Einstellungen: wachsen aus dem Zahnrad unten nach oben heraus und schrumpfen beim Schließen
-// wieder hinein. Das Zahnrad bleibt dabei sichtbar und schließt sie wieder.
+// Einstellungen: wachsen aus dem Zahnrad unten wie eine Feder nach oben heraus und ziehen sich
+// beim Schließen wieder hinein. Das Zahnrad bleibt dabei sichtbar und schließt sie wieder.
 //
 // Trick: Das Fenster ist ein <dialog>, und alles außerhalb davon ist gesperrt und unscharf –
 // auch das echte Zahnrad. Deshalb liegt im Dialog eine Kopie des Zahnrads genau über dem echten.
 // Die bleibt scharf, dreht sich und wird farbig, solange die Einstellungen offen sind.
 //
-// Außerdem: Der Knopf „Geräte“ klappt die Geräteliste auf und zu.
+// Zwei Seiten: Tippt man auf „Geräte“, gleitet der Knopf nach oben zur Überschrift, das Fenster
+// wächst auf volle Höhe und zeigt die Geräteliste. „‹ Einstellungen“ spielt das rückwärts ab.
 
 const $ = (id) => document.getElementById(id);
 const ABSTAND = 12; // Abstand zwischen Fenster und Zahnrad bzw. Bildschirmrand (px)
+const RADIUS = 28; // Eckenradius des Fensters (px)
 
-let dialog, blatt, kopie, zahnrad;
+// Aufgehen: gedämpfte Feder – schießt etwa 4 % über die Endgröße hinaus, schwingt zurück, ruht
+const AUF = { dauer: 760, daempfung: 0.7 };
+// Seitenwechsel (Geräte): etwas straffer, kaum Überschwingen
+const WECHSEL = { dauer: 560, daempfung: 0.82 };
+const ZU = 340; // Schließen (ms)
+
+let dialog, blatt, kopie, zahnrad, haupt, geraete, knopf, titel;
 let schliesst = false;
+let wechselt = false;
+
+const klemm = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const mix = (a, b, u) => a + (b - a) * u;
 
 function weniger() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+/**
+ * Weg einer gedämpften Feder von 0 nach 1 zur Zeit ms (genaue Formel, kein Ruckeln).
+ * Die Federstärke ist so gewählt, dass sie nach "dauer" Millisekunden zur Ruhe gekommen ist.
+ */
+function feder(ms, { dauer, daempfung: z }) {
+  if (ms <= 0) return 0;
+  if (ms >= dauer) return 1;
+  const w = 4.6 / (z * (dauer / 1000)); // Eigenfrequenz (1/s)
+  const wd = w * Math.sqrt(1 - z * z);
+  const t = ms / 1000;
+  return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + ((z * w) / wd) * Math.sin(wd * t));
+}
+
+/** Bildfolge für animate(): f(fortschritt 0..1 in ms) -> Keyframe */
+function bilder(dauer, f, n = 48) {
+  return Array.from({ length: n + 1 }, (_, i) => ({ ...f((i / n) * dauer), offset: i / n }));
 }
 
 /** Fenster über dem Zahnrad ausrichten und die Kopie genau auf das echte Zahnrad legen */
@@ -25,34 +55,58 @@ function richteAus() {
   // Handy: fast bildschirmbreit; iPad und Monitor: schmaler, rechts über dem Zahnrad
   const breite = vw >= 600 ? Math.min(440, vw - 2 * ABSTAND) : vw - 2 * ABSTAND;
   const links = Math.max(ABSTAND, Math.min(z.right - breite, vw - ABSTAND - breite));
-  const unten = vh - z.top + ABSTAND;
   Object.assign(blatt.style, {
     left: links + 'px',
     width: breite + 'px',
-    bottom: unten + 'px',
+    bottom: vh - z.top + ABSTAND + 'px',
     maxHeight: `calc(${z.top - 2 * ABSTAND}px - env(safe-area-inset-top))`,
-    // aus der Mitte des Zahnrads heraus wachsen
-    transformOrigin: `${z.left + z.width / 2 - links}px calc(100% + ${ABSTAND + z.height / 2}px)`,
   });
   Object.assign(kopie.style, { left: z.left + 'px', top: z.top + 'px', width: z.width + 'px', height: z.height + 'px' });
+  return z;
+}
+
+/** Wie stark das Fenster verkleinert sein muss, damit es genau ein Kreis über dem Zahnrad ist */
+function punkt(z) {
+  const w = blatt.offsetWidth;
+  const h = blatt.offsetHeight;
+  const links = blatt.getBoundingClientRect().left;
+  blatt.style.transformOrigin = `${z.left + z.width / 2 - links}px calc(100% + ${ABSTAND + z.height / 2}px)`;
+  return { w, h, sx: z.width / w, sy: z.height / h };
 }
 
 export function oeffneEinstellungen() {
   if (dialog.open) return;
   schliesst = false;
-  klappeGeraete(false);
+  zeigeSeite(haupt);
   dialog.showModal();
-  richteAus();
+  const z = richteAus();
   blatt.scrollTop = 0;
   requestAnimationFrame(() => dialog.classList.add('offen'));
   if (weniger()) return;
+
+  // Fenster: startet als runder Punkt unter dem Zahnrad und wächst wie eine Feder.
+  // Die Höhe läuft der Breite ein kleines Stück voraus – es geht zuerst nach oben auf.
+  const { w, h, sx, sy } = punkt(z);
   blatt.animate(
+    bilder(AUF.dauer, (ms) => {
+      const py = feder(ms, AUF);
+      const px = feder(ms - 60, AUF);
+      const rund = klemm(ms / (AUF.dauer * 0.45));
+      return {
+        transform: `scale(${mix(sx, 1, px)}, ${mix(sy, 1, py)})`,
+        borderRadius: `${mix(w / 2, RADIUS, rund)}px / ${mix(h / 2, RADIUS, rund)}px`,
+        opacity: klemm(ms / 90),
+      };
+    }),
+    { duration: AUF.dauer, easing: 'linear' },
+  );
+  // Inhalt blendet etwas später ein, damit nicht alles auf einmal aufploppt
+  haupt.animate(
     [
-      { transform: 'scale(0.08)', opacity: 0, borderRadius: '40px' },
-      { transform: 'scale(1.015)', opacity: 1, offset: 0.7 },
-      { transform: 'scale(1)', opacity: 1 },
+      { opacity: 0, transform: 'translateY(14px)' },
+      { opacity: 1, transform: 'none' },
     ],
-    { duration: 420, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+    { duration: 380, delay: 170, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' },
   );
 }
 
@@ -65,27 +119,113 @@ export function schliesseEinstellungen() {
     dialog.close();
   };
   if (weniger()) return fertig();
+  const { w, h, sx, sy } = punkt(zahnrad.getBoundingClientRect());
   const a = blatt.animate(
-    [
-      { transform: 'scale(1)', opacity: 1 },
-      { transform: 'scale(0.08)', opacity: 0, borderRadius: '40px' },
-    ],
-    { duration: 260, easing: 'cubic-bezier(0.5, 0, 0.75, 0)', fill: 'forwards' },
+    bilder(ZU, (ms) => {
+      const u = ms / ZU;
+      const e = u * u * (3 - 2 * u) * u; // erst langsam, dann schnell ins Zahnrad
+      return {
+        transform: `scale(${mix(1, sx, e)}, ${mix(1, sy, e)})`,
+        borderRadius: `${mix(RADIUS, w / 2, e)}px / ${mix(RADIUS, h / 2, e)}px`,
+        opacity: 1 - klemm((u - 0.6) / 0.4),
+      };
+    }, 24),
+    { duration: ZU, easing: 'linear', fill: 'forwards' },
   );
+  for (const seite of [haupt, geraete]) {
+    seite.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' }).onfinish = function () {
+      this.cancel();
+    };
+  }
   a.onfinish = () => {
     fertig();
     a.cancel(); // beim nächsten Öffnen wieder normal groß
   };
 }
 
-/** Geräteliste auf- oder zuklappen (ohne Angabe: umschalten) */
-function klappeGeraete(auf) {
-  const knopf = $('einst-geraete-knopf');
-  const klappe = $('einst-geraete');
-  if (auf === undefined) auf = knopf.getAttribute('aria-expanded') !== 'true';
-  knopf.setAttribute('aria-expanded', auf);
-  klappe.classList.toggle('auf', auf);
-  klappe.inert = !auf; // zugeklappt: Inhalt nicht erreichbar (Tastatur, Screenreader)
+/** Seite ohne Animation zeigen (beim Öffnen und ohne Bewegung) */
+function zeigeSeite(seite) {
+  haupt.hidden = seite !== haupt;
+  geraete.hidden = seite !== geraete;
+}
+
+/**
+ * Zwischen Einstellungen und Geräteliste wechseln.
+ * Der Knopf „Geräte“ gleitet dabei an die Stelle der Überschrift (bzw. zurück), das Fenster
+ * wächst oder schrumpft mit, die übrigen Inhalte blenden aus und ein.
+ */
+function wechsleZu(zuGeraeten) {
+  if (wechselt) return;
+  const von = zuGeraeten ? haupt : geraete;
+  const nach = zuGeraeten ? geraete : haupt;
+  const quelle = zuGeraeten ? knopf : titel;
+  const ziel = zuGeraeten ? titel : knopf;
+  if (weniger()) {
+    zeigeSeite(nach);
+    blatt.scrollTop = 0;
+    (zuGeraeten ? $('einst-zurueck') : knopf).focus({ preventScroll: true });
+    return;
+  }
+  wechselt = true;
+
+  const A = quelle.getBoundingClientRect();
+  const h0 = blatt.offsetHeight;
+  const oben = von.offsetTop - blatt.scrollTop;
+
+  // alte Seite bleibt als Überlagerung stehen und blendet aus (zählt nicht mehr zur Höhe)
+  Object.assign(von.style, { position: 'absolute', top: oben + 'px', left: '20px', right: '20px', pointerEvents: 'none' });
+  quelle.style.visibility = 'hidden';
+  nach.hidden = false;
+  blatt.scrollTop = 0;
+  const h1 = blatt.offsetHeight; // neue Höhe (Geräteliste: so hoch, wie das Fenster werden darf)
+  const B = ziel.getBoundingClientRect();
+  // Das Fenster ist unten festgemacht: wächst es, rutscht sein Inhalt mit nach oben.
+  // Deshalb den Höhenunterschied beim Startversatz einrechnen.
+  const dy = A.top - B.top - (h1 - h0);
+  const dx = A.left - B.left;
+  blatt.style.overflowY = 'hidden';
+
+  const hoehe = blatt.animate(
+    bilder(WECHSEL.dauer, (ms) => ({ height: mix(h0, h1, feder(ms, WECHSEL)) + 'px' })),
+    { duration: WECHSEL.dauer, easing: 'linear' },
+  );
+  ziel.animate(
+    bilder(WECHSEL.dauer, (ms) => {
+      const p = feder(ms, WECHSEL);
+      return { transform: `translate(${dx * (1 - p)}px, ${dy * (1 - p)}px)` };
+    }),
+    { duration: WECHSEL.dauer, easing: 'linear' },
+  );
+  von.animate(
+    [
+      { opacity: 1, transform: 'none' },
+      { opacity: 0, transform: `translateY(${zuGeraeten ? -18 : 18}px)` },
+    ],
+    { duration: 220, easing: 'ease-in', fill: 'forwards' },
+  );
+  for (const teil of nach.children) {
+    if (teil.contains(ziel)) continue;
+    teil.animate(
+      [
+        { opacity: 0, transform: `translateY(${zuGeraeten ? 22 : -12}px)` },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: 340, delay: 160, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' },
+    );
+  }
+
+  const aufraeumen = () => {
+    if (!wechselt) return;
+    von.hidden = true;
+    von.removeAttribute('style');
+    von.getAnimations().forEach((a) => a.cancel());
+    quelle.style.visibility = '';
+    blatt.style.overflowY = '';
+    wechselt = false;
+    (zuGeraeten ? $('einst-zurueck') : knopf).focus({ preventScroll: true });
+  };
+  hoehe.onfinish = aufraeumen;
+  hoehe.oncancel = aufraeumen;
 }
 
 export function richteEinstellungenEin() {
@@ -93,20 +233,26 @@ export function richteEinstellungenEin() {
   blatt = $('einst-blatt');
   kopie = $('einst-zahnrad');
   zahnrad = $('zahnrad');
+  haupt = $('einst-haupt');
+  geraete = $('einst-geraete');
+  knopf = $('einst-geraete-knopf');
+  titel = $('einst-geraete-titel');
   kopie.innerHTML = zahnrad.innerHTML;
 
   zahnrad.addEventListener('click', oeffneEinstellungen);
   kopie.addEventListener('click', schliesseEinstellungen);
-  dialog.querySelector('.fenster-zu').addEventListener('click', schliesseEinstellungen);
+  dialog.querySelectorAll('.fenster-zu:not(.einst-zurueck)').forEach((b) => b.addEventListener('click', schliesseEinstellungen));
   // Tippen neben das Fenster schließt
   dialog.addEventListener('click', (e) => e.target === dialog && schliesseEinstellungen());
-  // Escape-Taste: auch mit Animation schließen
+  // Escape-Taste: auf der Geräteseite erst zurück, sonst schließen – immer mit Animation
   dialog.addEventListener('cancel', (e) => {
     e.preventDefault();
-    schliesseEinstellungen();
+    if (!geraete.hidden) wechsleZu(false);
+    else schliesseEinstellungen();
   });
   window.addEventListener('resize', () => dialog.open && richteAus());
 
-  $('einst-geraete-knopf').addEventListener('click', () => klappeGeraete());
-  klappeGeraete(false);
+  knopf.addEventListener('click', () => wechsleZu(true));
+  $('einst-zurueck').addEventListener('click', () => wechsleZu(false));
+  zeigeSeite(haupt);
 }
