@@ -1,6 +1,6 @@
 // Français (Französisch)
 export default {
-  'menu.label': 'Changer de vue',
+  'nav.jetzt': 'Maintenant',
   'einstellungen.label': 'Réglages',
   'suche.platzhalter': 'Rechercher un appareil …',
   'suche.keine': 'Aucun appareil trouvé',
@@ -21,7 +21,7 @@ export default {
   'bis.modusDauer': "Durée",
   'knopf.berechnen': 'calculer',
   'knopf.rechenweg': 'Détail du calcul',
-  'knopf.eco': 'eco\nAide',
+  'nav.eco': 'eco',
   'knopf.schliessen': 'OK',
   'ergebnis.bis': 'Jusqu’à {zeit}',
   'ergebnis.veraltet': 'Quelque chose a changé – touche à nouveau « calculer ».',

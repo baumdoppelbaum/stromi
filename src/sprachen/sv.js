@@ -1,6 +1,6 @@
 // Svenska (Schwedisch)
 export default {
-  'menu.label': 'Byt vy',
+  'nav.jetzt': 'Nu',
   'einstellungen.label': 'Inställningar',
   'suche.platzhalter': 'Sök apparat …',
   'suche.keine': 'Ingen apparat hittades',
@@ -21,7 +21,7 @@ export default {
   'bis.modusDauer': "Längd",
   'knopf.berechnen': 'beräkna',
   'knopf.rechenweg': 'Uträkning',
-  'knopf.eco': 'eco\nHjälp',
+  'nav.eco': 'eco',
   'knopf.schliessen': 'Klar',
   'ergebnis.bis': 'Till {zeit}',
   'ergebnis.veraltet': 'Något har ändrats – tryck på ”beräkna” igen.',

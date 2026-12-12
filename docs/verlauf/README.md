@@ -35,6 +35,8 @@ Hinweise zum Wortlaut:
 | 15 | Neue Version sofort anzeigen | [15](wortlaut/15-sofort-aktualisieren.md) | [15](zusammenfassung/15-sofort-aktualisieren.md) |
 | 16 | Version 1.0 – Abgabe | [16](wortlaut/16-version-1-0.md) | [16](zusammenfassung/16-version-1-0.md) |
 | 17 | Journal: ganz kurze Fassung | [17](wortlaut/17-journal-kurz.md) | [17](zusammenfassung/17-journal-kurz.md) |
+| 18 | Am Projekt von allen Geräten aus arbeiten | [18](wortlaut/18-sitzung-alle-geraete.md) | [18](zusammenfassung/18-sitzung-alle-geraete.md) |
+| 19 | Neues Design (Branch weiterentwicklung) | [19](wortlaut/19-neues-design.md) | [19](zusammenfassung/19-neues-design.md) |
 
 **Alles in einem Dokument:** [`../projektverlauf-gesamt.md`](../projektverlauf-gesamt.md) (alle Schritte im Wortlaut mit Screenshots) ·
 **Kurzfassung fürs Journal:** [`../journal-zusammenfassung.md`](../journal-zusammenfassung.md)

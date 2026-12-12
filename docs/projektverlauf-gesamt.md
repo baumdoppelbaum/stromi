@@ -32,6 +32,9 @@ Hinweise:
 | 14 | [Dauer: Standardwerte auf 0](#schritt-14) |
 | 15 | [Neue Version sofort anzeigen](#schritt-15) |
 | 16 | [Version 1.0: Abgabe](#schritt-16) |
+| 17 | [Journal: ganz kurze Fassung](#schritt-17) |
+| 18 | [Am Projekt von allen Geräten aus arbeiten](#schritt-18) |
+| 19 | [Neues Design](#schritt-19) |
 
 
 ---
@@ -1088,3 +1091,149 @@ Claude hat den Abschluss gemacht:
 5. **Branch `weiterentwicklung`** zum Weiterarbeiten angelegt
 
 **Wichtig für die Abgabe:** Die App unter https://baumdoppelbaum.github.io/stromi/ wird nur aus dem Branch `main` veröffentlicht. Was im Branch `weiterentwicklung` passiert, ändert die abgegebene App also nicht. Erst wenn man `weiterentwicklung` später in `main` übernimmt, wird die neue Version veröffentlicht.
+
+---
+
+<a id="schritt-17"></a>
+
+## 17 – Journal: ganz kurze Fassung
+
+Datum: 10.12.2026
+
+---
+
+### Prompt 43
+
+> ok passt so, die kannst du so liegen lassen aber mach zusätzlich noch eine noch kürzere version.
+> für das journal brauch ich wirklich nur ganz kurz eine grobe zusammenfassung was wir heute gemacht haben und ein paar screenshots der app
+
+#### Antwort
+
+Claude hat zusätzlich [docs/journal-kurz.md](journal-kurz.md) angelegt: ein kurzer Absatz darüber, was wir heute gemacht haben, und 4 Screenshots (Berechnen, Verlauf, eco Hilfe, Strom-Quiz). Die längere Zusammenfassung und das Gesamtdokument bleiben unverändert.
+
+---
+
+<a id="schritt-18"></a>
+
+## 18 – Am Projekt von allen Geräten aus arbeiten
+
+Datum: 12.12.2026
+
+---
+
+### Prompt 44
+
+> wie mach ich das projekt für alle meine geräte in meinem claude account bearbeitbar?
+
+#### Antwort
+
+Claude hat erklärt: Der Code liegt schon auf GitHub. Mit **Claude Code im Web** (claude.ai/code oder in der Claude-App) kann man das Repository auf jedem Gerät öffnen und im Branch `weiterentwicklung` weiterarbeiten. Wichtig ist, jeden Stand zu pushen.
+
+Zwei Dinge gab es bisher nur auf diesem PC: die gemeinsamen Arbeitsregeln (erst besprechen, dann bauen, Screenshots, Verlauf) und die Hilfsskripte. Claude hat vorgeschlagen, sie als `CLAUDE.md` und Ordner `werkzeuge/` ins Repo zu legen.
+
+### Prompt 45
+
+> ja aber wieso sind die sitzungen nicht generell accountübergreifend?
+> ich will das ich genau diese sitzung hier auf allen geräten finde
+
+#### Antwort
+
+Claude hat für diese Sitzung **Remote Control** eingeschaltet. Damit ist sie auf allen Geräten mit demselben Claude-Account zu finden. Sie läuft aber weiter auf dem PC, deshalb muss der PC an und die Claude-App offen sein. Eine Cloud-Sitzung läuft dagegen ohne PC.
+
+### Prompt 46
+
+> wie mach ich das selber in zukunft mit neuen projekten?
+
+#### Antwort
+
+Claude hat drei Wege erklärt:
+
+1. Remote Control für eine einzelne Sitzung einschalten.
+2. Remote Control in den Einstellungen für alle neuen Sitzungen standardmäßig einschalten.
+3. Das Projekt gleich auf GitHub anlegen und in der Cloud über claude.ai/code starten. Dazu am besten eine `CLAUDE.md` mit den eigenen Regeln anlegen.
+
+---
+
+<a id="schritt-19"></a>
+
+## 19 – Neues Design
+
+Datum: 12.12.2026 · Branch `weiterentwicklung`
+
+---
+
+### Prompt 47
+
+> gib mir mal vorschläge anhand mehrerer verschiedenener screenshots wie man die app schöner gestalten kann.
+>
+> also bissl modernen und optisch ansprechender.
+> will auch nachträglich noch verschiedene designvorlagen einbauen
+
+#### Antwort
+
+Claude hat vier Design-Entwürfe gemacht und als Screenshots der echten App neben das bisherige Aussehen gelegt. Am Code wurde dafür nichts geändert:
+
+1. **Glas**: Farbverlauf, Milchglas-Karten
+2. **Neon**: dunkel, leuchtendes Strom-Gelb
+3. **Natur**: Papier-Töne und Grün
+4. **Bunt**: kräftige Farben, dicke Ränder
+
+![Vier Entwürfe](screenshots/2026-12-12-design-1-vier-entwuerfe.png)
+
+### Prompt 48
+
+> ok ich mein anders, nicht jetzt verschiedene designs vorschlagen. sondern wirklich komplett den stil der app überarbeiten. die tachoanzeige schöner darstellen, und den rest auch.
+> orientier dich an aktuell schönen trendigen apps
+
+#### Antwort
+
+Claude hat einen Entwurf für einen komplett neuen Stil gemacht, angelehnt an aktuelle Apps wie Apple Fitness:
+
+- Tacho als durchgehender Farbbogen mit leuchtendem Punkt und großer Zahl in der Mitte
+- großer Titel mit Datum
+- schwebende Leiste unten mit „Jetzt · Verlauf · eco“
+- Ergebnis als zwei Kacheln
+- neue Akzentfarbe Lila-Blau, größere Rundungen, weiche Schatten
+
+![Entwurf neuer Stil](screenshots/2026-12-12-design-2-neuer-stil-entwurf.png)
+
+### Prompt 49
+
+> Ja, einbauen
+
+### Prompt 50 (Zwischenfrage)
+
+> das passiert jetzt aber auaf dem branch oder?
+
+#### Antwort
+
+Ja: Alles passiert im Branch `weiterentwicklung`. Die abgegebene App auf `main` bleibt unverändert.
+
+Claude hat den neuen Stil eingebaut:
+
+- **Tacho** (`src/tacho.js`) neu gebaut:
+  - 240°-Bogen mit fließendem Farbverlauf aus 120 kleinen Stücken
+  - der Bogen läuft beim Berechnen weich zum Wert
+  - die Wattzahl zählt hoch
+  - Skala 0 W bis 5.000 W
+  - die Stufe erscheint als farbiges Etikett
+- **Stufenfarben** angeglichen: blau, grün, gelb, **orange** (hoch), **rot** (zu hoch). Sie gelten gleich im Tacho, im Verlauf und in der Legende.
+- **Kopf**: Datum in der eingestellten Sprache plus großer Titel. Das ☰-Menü fällt weg.
+- **Leiste unten**: Jetzt · Verlauf · eco. Sie ersetzt das ☰-Menü und den runden eco-Knopf. In allen 16 Sprachen übersetzt, auf kleinen iPhones etwas enger.
+- **Ergebnis** als zwei Kacheln (€ und kWh).
+- **Gesamtes Stylesheet**: neue Farben hell und dunkel, eigene Symbole statt Emojis für Suche und Einstellungen, Karten blenden weich ein, Knöpfe geben beim Tippen nach, abgerundete Säulen.
+
+**Geprüft**:
+- hell und dunkel
+- Tacho ohne Ergebnis
+- Arabisch (Tacho gespiegelt)
+- kleines iPhone mit Französisch: die Leiste passt mit 351 px auf 375 px
+- iPad quer: zwei Spalten
+- keine JavaScript-Fehler
+- alle 16 Sprachen vollständig (160 Texte)
+
+<img src="screenshots/2026-12-12-v0.8-1-iphone-start-hell.png" width="200"> <img src="screenshots/2026-12-12-v0.8-2-iphone-tacho-hell.png" width="200"> <img src="screenshots/2026-12-12-v0.8-2-iphone-tacho-dunkel.png" width="200"> <img src="screenshots/2026-12-12-v0.8-3-iphone-verlauf-hell.png" width="200">
+
+<img src="screenshots/2026-12-12-v0.8-6-iphone-arabisch.png" width="200"> <img src="screenshots/2026-12-12-v0.8-5-iphone-tacho-leer.png" width="200"> <img src="screenshots/2026-12-12-v0.8-4-iphone-eco-dunkel.png" width="200">
+
+<img src="screenshots/2026-12-12-v0.8-8-ipad-quer.png" width="600">

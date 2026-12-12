@@ -1,6 +1,6 @@
 // العربية (Arabisch) – wird von rechts nach links angezeigt
 export default {
-  'menu.label': 'تبديل العرض',
+  'nav.jetzt': 'الآن',
   'einstellungen.label': 'الإعدادات',
   'suche.platzhalter': 'ابحث عن جهاز …',
   'suche.keine': 'لم يتم العثور على جهاز',
@@ -21,7 +21,7 @@ export default {
   'bis.modusDauer': "المدة",
   'knopf.berechnen': 'احسب',
   'knopf.rechenweg': 'طريقة الحساب',
-  'knopf.eco': 'eco\nمساعدة',
+  'nav.eco': 'eco',
   'knopf.schliessen': 'تم',
   'ergebnis.bis': 'حتى {zeit}',
   'ergebnis.veraltet': 'تغيّر شيء ما – اضغط على «احسب» مرة أخرى.',

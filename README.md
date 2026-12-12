@@ -46,7 +46,7 @@ Wie lange die Geräte laufen, gibst du entweder als **Uhrzeit** („bis 22:00“
 
 ## Verlauf
 
-Jedes „berechnen“ wird automatisch im Verlauf gespeichert (☰ oben links). Dort zeigt ein Säulendiagramm den
+Jedes „berechnen“ wird automatisch im Verlauf gespeichert („Verlauf“ in der Leiste unten). Dort zeigt ein Säulendiagramm den
 Verbrauch pro Tag oder pro Woche. Die Farben bedeuten (pro Tag, bei Wochen × 7):
 
 | Farbe | Stufe | kWh pro Tag |
@@ -54,8 +54,8 @@ Verbrauch pro Tag oder pro Woche. Die Farben bedeuten (pro Tag, bei Wochen × 7)
 | 🟦 | sparsam | unter 1 |
 | 🟩 | normal | 1–3 |
 | 🟨 | mittelmäßig | 3–5 |
-| 🟥 | hoch | 5–8 |
-| 🟫 dunkelrot | zu hoch | ab 8 |
+| 🟧 | hoch | 5–8 |
+| 🟥 | zu hoch | ab 8 |
 
 ## eco Hilfe
 

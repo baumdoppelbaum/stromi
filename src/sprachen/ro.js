@@ -1,6 +1,6 @@
 // Română (Rumänisch)
 export default {
-  'menu.label': 'Schimbă vizualizarea',
+  'nav.jetzt': 'Acum',
   'einstellungen.label': 'Setări',
   'suche.platzhalter': 'Caută un aparat …',
   'suche.keine': 'Niciun aparat găsit',
@@ -21,7 +21,7 @@ export default {
   'bis.modusDauer': "Durată",
   'knopf.berechnen': 'calculează',
   'knopf.rechenweg': 'Modul de calcul',
-  'knopf.eco': 'eco\nAjutor',
+  'nav.eco': 'eco',
   'knopf.schliessen': 'Gata',
   'ergebnis.bis': 'Până la {zeit}',
   'ergebnis.veraltet': 'S-a schimbat ceva – apasă din nou „calculează”.',

@@ -1,6 +1,6 @@
 // English
 export default {
-  'menu.label': 'Switch view',
+  'nav.jetzt': 'Now',
   'einstellungen.label': 'Settings',
   'suche.platzhalter': 'Search device …',
   'suche.keine': 'No device found',
@@ -21,7 +21,7 @@ export default {
   'bis.modusDauer': "Duration",
   'knopf.berechnen': 'calculate',
   'knopf.rechenweg': 'Calculation',
-  'knopf.eco': 'eco\nHelp',
+  'nav.eco': 'eco',
   'knopf.schliessen': 'Done',
   'ergebnis.bis': 'Until {zeit}',
   'ergebnis.veraltet': 'Something changed – tap “calculate” again.',

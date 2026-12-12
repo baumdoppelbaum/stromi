@@ -1,6 +1,6 @@
 // Монгол (Mongolisch, kyrillische Schrift)
 export default {
-  'menu.label': 'Харагдац солих',
+  'nav.jetzt': 'Одоо',
   'einstellungen.label': 'Тохиргоо',
   'suche.platzhalter': 'Төхөөрөмж хайх …',
   'suche.keine': 'Төхөөрөмж олдсонгүй',
@@ -21,7 +21,7 @@ export default {
   'bis.modusDauer': "Үргэлжлэх хугацаа",
   'knopf.berechnen': 'тооцоолох',
   'knopf.rechenweg': 'Тооцооны явц',
-  'knopf.eco': 'eco\nТусламж',
+  'nav.eco': 'eco',
   'knopf.schliessen': 'Болсон',
   'ergebnis.bis': '{zeit} хүртэл',
   'ergebnis.veraltet': 'Ямар нэг зүйл өөрчлөгдлөө – «тооцоолох» дээр дахин дарна уу.',

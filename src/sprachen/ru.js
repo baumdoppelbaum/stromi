@@ -1,6 +1,6 @@
 // Русский (Russisch)
 export default {
-  'menu.label': 'Сменить вид',
+  'nav.jetzt': 'Сейчас',
   'einstellungen.label': 'Настройки',
   'suche.platzhalter': 'Найти прибор …',
   'suche.keine': 'Прибор не найден',
@@ -21,7 +21,7 @@ export default {
   'bis.modusDauer': "Длительность",
   'knopf.berechnen': 'рассчитать',
   'knopf.rechenweg': 'Ход расчёта',
-  'knopf.eco': 'eco\nПомощь',
+  'nav.eco': 'eco',
   'knopf.schliessen': 'Готово',
   'ergebnis.bis': 'До {zeit}',
   'ergebnis.veraltet': 'Что-то изменилось – нажми «рассчитать» ещё раз.',

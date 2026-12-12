@@ -1,6 +1,6 @@
 // Hrvatski (Kroatisch)
 export default {
-  'menu.label': 'Promijeni prikaz',
+  'nav.jetzt': 'Sada',
   'einstellungen.label': 'Postavke',
   'suche.platzhalter': 'Traži uređaj …',
   'suche.keine': 'Nije pronađen nijedan uređaj',
@@ -21,7 +21,7 @@ export default {
   'bis.modusDauer': "Trajanje",
   'knopf.berechnen': 'izračunaj',
   'knopf.rechenweg': 'Postupak izračuna',
-  'knopf.eco': 'eco\nPomoć',
+  'nav.eco': 'eco',
   'knopf.schliessen': 'Gotovo',
   'ergebnis.bis': 'Do {zeit}',
   'ergebnis.veraltet': 'Nešto se promijenilo – ponovno dodirni „izračunaj”.',

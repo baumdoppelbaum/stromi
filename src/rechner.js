@@ -32,11 +32,11 @@ export function minutenBis(uhrzeit, jetzt = new Date()) {
 // ---- Verbrauchsstufen (Farben wie in der Skizze) ----
 // Grenzen in Watt für die gerade laufende Leistung.
 export const STUFEN = [
-  { key: 'sparsam', bis: 100, farbe: '#0a84ff' },
-  { key: 'normal', bis: 500, farbe: '#30d158' },
-  { key: 'mittel', bis: 1500, farbe: '#ffd60a' },
-  { key: 'hoch', bis: 3000, farbe: '#ff453a' },
-  { key: 'zuHoch', bis: 5000, farbe: '#a4161a' },
+  { key: 'sparsam', bis: 100, farbe: '#3b82f6' },
+  { key: 'normal', bis: 500, farbe: '#22c55e' },
+  { key: 'mittel', bis: 1500, farbe: '#facc15' },
+  { key: 'hoch', bis: 3000, farbe: '#f97316' },
+  { key: 'zuHoch', bis: 5000, farbe: '#dc2626' },
 ];
 
 export function stufeFuer(watt) {

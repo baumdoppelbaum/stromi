@@ -1,6 +1,6 @@
 // Українська (Ukrainisch)
 export default {
-  'menu.label': 'Змінити вигляд',
+  'nav.jetzt': 'Зараз',
   'einstellungen.label': 'Налаштування',
   'suche.platzhalter': 'Шукати пристрій …',
   'suche.keine': 'Пристрій не знайдено',
@@ -21,7 +21,7 @@ export default {
   'bis.modusDauer': "Тривалість",
   'knopf.berechnen': 'розрахувати',
   'knopf.rechenweg': 'Хід розрахунку',
-  'knopf.eco': 'eco\nДопомога',
+  'nav.eco': 'eco',
   'knopf.schliessen': 'Готово',
   'ergebnis.bis': 'До {zeit}',
   'ergebnis.veraltet': 'Щось змінилося – натисни «розрахувати» ще раз.',

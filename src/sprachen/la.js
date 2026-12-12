@@ -1,6 +1,6 @@
 // Latina (Latein) – für moderne Wörter gibt es keine festen Begriffe, daher teils Umschreibungen.
 export default {
-  'menu.label': 'Conspectum mutare',
+  'nav.jetzt': 'Nunc',
   'einstellungen.label': 'Optiones',
   'suche.platzhalter': 'Instrumentum quaerere …',
   'suche.keine': 'Nullum instrumentum inventum',
@@ -21,7 +21,7 @@ export default {
   'bis.modusDauer': "Duratio",
   'knopf.berechnen': 'computa',
   'knopf.rechenweg': 'Ratio computandi',
-  'knopf.eco': 'eco\nAuxilium',
+  'nav.eco': 'eco',
   'knopf.schliessen': 'Factum',
   'ergebnis.bis': 'Usque ad {zeit}',
   'ergebnis.veraltet': 'Aliquid mutatum est – iterum tange „computa“.',

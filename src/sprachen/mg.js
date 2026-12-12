@@ -1,6 +1,6 @@
 // Malagasy (Madagassisch)
 export default {
-  'menu.label': 'Hanova ny fijery',
+  'nav.jetzt': 'Izao',
   'einstellungen.label': 'Fikirana',
   'suche.platzhalter': 'Hitady fitaovana …',
   'suche.keine': 'Tsy nahitana fitaovana',
@@ -21,7 +21,7 @@ export default {
   'bis.modusDauer': "Faharetany",
   'knopf.berechnen': 'kajio',
   'knopf.rechenweg': 'Fomba fikajiana',
-  'knopf.eco': 'eco\nFanampiana',
+  'nav.eco': 'eco',
   'knopf.schliessen': 'Vita',
   'ergebnis.bis': 'Hatramin’ny {zeit}',
   'ergebnis.veraltet': 'Nisy zavatra niova – tsindrio indray ny « kajio ».',

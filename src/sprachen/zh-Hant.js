@@ -1,6 +1,6 @@
 // 繁體中文 (Chinesisch, traditionell)
 export default {
-  'menu.label': '切換檢視',
+  'nav.jetzt': '現在',
   'einstellungen.label': '設定',
   'suche.platzhalter': '搜尋電器…',
   'suche.keine': '找不到電器',
@@ -21,7 +21,7 @@ export default {
   'bis.modusDauer': "時長",
   'knopf.berechnen': '計算',
   'knopf.rechenweg': '計算過程',
-  'knopf.eco': 'eco\n幫手',
+  'nav.eco': 'eco',
   'knopf.schliessen': '完成',
   'ergebnis.bis': '到 {zeit}',
   'ergebnis.veraltet': '有東西改變了，請再點一次「計算」。',

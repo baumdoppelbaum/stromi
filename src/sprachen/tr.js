@@ -1,6 +1,6 @@
 // Türkçe (Türkisch)
 export default {
-  'menu.label': 'Görünümü değiştir',
+  'nav.jetzt': 'Şimdi',
   'einstellungen.label': 'Ayarlar',
   'suche.platzhalter': 'Cihaz ara …',
   'suche.keine': 'Cihaz bulunamadı',
@@ -21,7 +21,7 @@ export default {
   'bis.modusDauer': "Süre",
   'knopf.berechnen': 'hesapla',
   'knopf.rechenweg': 'Hesaplama adımları',
-  'knopf.eco': 'eco\nYardım',
+  'nav.eco': 'eco',
   'knopf.schliessen': 'Tamam',
   'ergebnis.bis': 'Bitiş: {zeit}',
   'ergebnis.veraltet': 'Bir şey değişti – tekrar “hesapla”ya dokun.',

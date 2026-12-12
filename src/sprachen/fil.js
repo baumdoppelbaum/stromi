@@ -1,6 +1,6 @@
 // Filipino
 export default {
-  'menu.label': 'Palitan ang view',
+  'nav.jetzt': 'Ngayon',
   'einstellungen.label': 'Mga Setting',
   'suche.platzhalter': 'Maghanap ng appliance …',
   'suche.keine': 'Walang nahanap na appliance',
@@ -21,7 +21,7 @@ export default {
   'bis.modusDauer': "Tagal",
   'knopf.berechnen': 'kalkulahin',
   'knopf.rechenweg': 'Paraan ng pagkalkula',
-  'knopf.eco': 'eco\nTulong',
+  'nav.eco': 'eco',
   'knopf.schliessen': 'Tapos',
   'ergebnis.bis': 'Hanggang {zeit}',
   'ergebnis.veraltet': 'May nagbago – pindutin ulit ang “kalkulahin”.',

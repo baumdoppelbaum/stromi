@@ -1,28 +1,36 @@
-/* Farben im Stil von iOS – hell und dunkel */
+/* Farben – hell und dunkel. Akzent: Lila-Blau mit Farbverlauf */
 :root {
   color-scheme: light dark;
-  --hintergrund: #f2f2f7;
+  --hintergrund: #f4f5f9;
   --karte: #ffffff;
-  --text: #1c1c1e;
-  --text-leise: #6e6e73;
-  --linie: #e5e5ea;
-  --feld: #f2f2f7;
-  --akzent: #ff9f0a;
-  --akzent-text: #1c1c1e;
-  --eco: #00c7be;
-  --rot: #ff3b30;
-  --radius: 14px;
+  --text: #0f1222;
+  --text-leise: #6f7590;
+  --linie: #e8eaf1;
+  --feld: #eef0f6;
+  --akzent: #5b5bf6;
+  --akzent-2: #8b5cf6;
+  --akzent-verlauf: linear-gradient(135deg, var(--akzent), var(--akzent-2));
+  --akzent-text: #ffffff;
+  --eco: #10b981;
+  --gruen: #22c55e;
+  --gelb: #facc15;
+  --rot: #ef4444;
+  --radius: 28px;
+  --radius-klein: 16px;
+  --schatten: 0 1px 2px rgb(15 18 34 / 0.04), 0 12px 32px -12px rgb(15 18 34 / 0.14);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --hintergrund: #000000;
-    --karte: #1c1c1e;
-    --text: #f2f2f7;
-    --text-leise: #98989f;
-    --linie: #38383a;
-    --feld: #2c2c2e;
-    --rot: #ff453a;
+    --hintergrund: #0b0c11;
+    --karte: #16171f;
+    --text: #f3f4f8;
+    --text-leise: #8b90a6;
+    --linie: #262833;
+    --feld: #20222c;
+    --akzent: #6d6dff;
+    --rot: #f87171;
+    --schatten: 0 0 0 1px rgb(255 255 255 / 0.05), 0 20px 40px -20px rgb(0 0 0 / 0.6);
   }
 }
 
@@ -32,9 +40,14 @@
 
 body {
   margin: 0;
-  background: var(--hintergrund);
+  min-height: 100vh;
+  /* leichter farbiger Schimmer oben */
+  background: radial-gradient(120% 50% at 50% -10%, color-mix(in srgb, var(--akzent) 16%, transparent), transparent 70%)
+    no-repeat, var(--hintergrund);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', system-ui,
+    sans-serif;
+  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
@@ -47,8 +60,9 @@ body {
   max-width: 560px;
   margin: 0 auto;
   /* Abstand zur "Notch" und zum Home-Balken auf dem iPhone */
-  padding: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 16px)
-    calc(env(safe-area-inset-bottom) + 24px) calc(env(safe-area-inset-left) + 16px);
+  /* unten Platz für die schwebende Leiste */
+  padding: calc(env(safe-area-inset-top) + 16px) calc(env(safe-area-inset-right) + 16px)
+    calc(env(safe-area-inset-bottom) + 110px) calc(env(safe-area-inset-left) + 16px);
 }
 
 button {
@@ -57,38 +71,65 @@ button {
   cursor: pointer;
 }
 
-/* ---------- Kopfzeile ---------- */
+/* ---------- Kopfzeile: Datum + großer Titel links ---------- */
 
 .kopf {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin: 4px 0 18px;
+}
+
+.titel-datum {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-leise);
 }
 
 .kopf h1 {
   margin: 0;
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
 }
 
 .rund-knopf {
+  display: grid;
+  place-items: center;
   width: 44px;
   height: 44px;
   border: none;
   border-radius: 50%;
   background: var(--karte);
-  font-size: 20px;
+  color: var(--text);
+  box-shadow: var(--schatten);
+}
+
+.rund-knopf svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Beim Antippen kurz eindrücken */
+.rund-knopf,
+.plus-knopf,
+.knopf,
+.leiste button,
+.quiz-antwort {
+  transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
 .rund-knopf:active,
 .plus-knopf:active,
 .knopf:active,
-.eco-knopf:active {
-  opacity: 0.7;
+.leiste button:active {
+  transform: scale(0.96);
 }
 
-/* ---------- ⊕ + Suche ---------- */
+/* ---------- ＋ und Suche ---------- */
 
 .suchzeile {
   display: flex;
@@ -98,14 +139,15 @@ button {
 
 .plus-knopf {
   flex: none;
-  width: 48px;
-  height: 48px;
-  border: 2px solid #ff2d92;
+  width: 52px;
+  height: 52px;
+  border: none;
   border-radius: 50%;
-  background: var(--karte);
-  color: #ff2d92;
-  font-size: 24px;
+  background: var(--akzent-verlauf);
+  color: #fff;
+  font-size: 26px;
   line-height: 1;
+  box-shadow: 0 10px 22px -8px var(--akzent);
 }
 
 .suche {
@@ -115,18 +157,22 @@ button {
 
 .suche-lupe {
   position: absolute;
-  inset-inline-start: 12px;
+  z-index: 1;
+  inset-inline-start: 18px;
   top: 50%;
+  width: 20px;
+  height: 20px;
   transform: translateY(-50%);
-  font-size: 15px;
-  opacity: 0.6;
+  color: var(--text-leise);
   pointer-events: none;
 }
 
 .suche input {
-  padding-inline-start: 38px;
+  height: 52px;
+  padding-inline-start: 48px;
+  border-radius: 26px;
   background: var(--karte);
-  height: 48px;
+  box-shadow: var(--schatten);
 }
 
 .treffer {
@@ -134,13 +180,13 @@ button {
   z-index: 5;
   left: 0;
   right: 0;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   margin: 0;
-  padding: 4px 12px;
+  padding: 6px 14px;
   list-style: none;
   background: var(--karte);
-  border-radius: var(--radius);
-  box-shadow: 0 8px 30px rgb(0 0 0 / 0.18);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px -10px rgb(15 18 34 / 0.3);
 }
 
 .treffer-leer {
@@ -153,14 +199,36 @@ button {
 .karte {
   background: var(--karte);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 20px;
   margin-bottom: 16px;
+  box-shadow: var(--schatten);
+  animation: einblenden 0.4s ease both;
+}
+
+.tacho-karte {
+  animation-delay: 0.05s;
+}
+
+@keyframes einblenden {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .karte {
+    animation: none;
+  }
 }
 
 h2 {
-  margin: 0 0 12px;
-  font-size: 20px;
-  font-weight: 600;
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-leise);
 }
 
 .leise {
@@ -193,7 +261,7 @@ input {
   color: var(--text);
   background: var(--feld);
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: 14px;
   padding: 12px;
   min-height: 46px;
   width: 100%;
@@ -322,20 +390,20 @@ input.ungueltig {
 .eintrag {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 52px;
+  gap: 14px;
+  min-height: 56px;
   padding: 6px 0;
-  border-bottom: 1px solid var(--linie);
-}
-
-.eintrag:last-child {
-  border-bottom: none;
 }
 
 .eintrag-icon {
-  font-size: 26px;
-  width: 36px;
-  text-align: center;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--feld);
+  font-size: 23px;
 }
 
 .eintrag-text {
@@ -343,10 +411,12 @@ input.ungueltig {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  font-weight: 650;
 }
 
 .eintrag-text small {
   color: var(--text-leise);
+  font-weight: 500;
 }
 
 .waehlbar {
@@ -379,56 +449,122 @@ input.ungueltig {
   color: var(--rot);
 }
 
+
 /* ---------- Tacho ---------- */
 
 .tacho {
+  --tacho-breite: 320px;
+  position: relative;
   text-align: center;
 }
 
 .tacho-svg {
   width: 100%;
-  max-width: 300px;
+  max-width: var(--tacho-breite);
   display: block;
   margin: 0 auto;
+  color: var(--text);
 }
 
-.tacho-zeiger {
-  transform-origin: 100px 100px;
-  transition: transform 0.8s cubic-bezier(0.34, 1.4, 0.64, 1);
+.tacho-spur {
   stroke: var(--text);
-  fill: var(--text);
+  opacity: 0.08;
 }
 
+.tacho-strich {
+  stroke: var(--text);
+  opacity: 0.25;
+}
+
+.tacho-knopf {
+  fill: #fff;
+}
+
+/* große Zahl mitten im Bogen */
 .tacho-wert {
-  margin: 4px 0 0;
-  font-size: 34px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  margin: 0;
+  /* Zahl so weit nach unten, dass sie in der Mitte des Kreises steht (Bogen ist 240 × 200 groß) */
+  padding-top: calc(min(100%, var(--tacho-breite)) * 0.39);
+  font-size: 52px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
 }
 
-.tacho-stufe {
-  margin: 0 0 8px;
+.tacho-einheit {
+  margin-inline-start: 4px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--text-leise);
+}
+
+.tacho-skala {
+  display: flex;
+  justify-content: space-between;
+  max-width: 300px;
+  margin: -8px auto 4px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-leise);
 }
 
-.ergebnis {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding: 12px 0;
-  border-top: 1px solid var(--linie);
-  font-size: 17px;
-}
-
-.ergebnis strong {
-  font-size: 22px;
-}
-
-.ergebnis small {
-  display: block;
-  text-align: end;
+.tacho-stufe {
+  display: inline-block;
+  margin: 4px 0 8px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--text-leise);
+}
+
+/* Stufe als farbiges Etikett (Farbe kommt aus main.js) */
+.tacho-stufe.hat-stufe {
+  font-weight: 700;
+  color: color-mix(in srgb, var(--stufe) 70%, var(--text));
+  background: color-mix(in srgb, var(--stufe) 16%, transparent);
+}
+
+.feld > span {
+  font-weight: 600;
+}
+
+/* Ergebnis als zwei Kacheln */
+.ergebnis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px 0 4px;
+}
+
+.ergebnis-titel {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-leise);
+}
+
+.ergebnis-kachel {
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--feld);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.ergebnis-haupt {
+  background: var(--akzent-verlauf);
+  color: #fff;
 }
 
 .meldung {
@@ -445,38 +581,92 @@ input.ungueltig {
 
 .knopf {
   width: 100%;
-  min-height: 50px;
+  min-height: 56px;
+  margin-top: 6px;
   border: none;
-  border-radius: 25px;
-  background: var(--akzent);
+  border-radius: 18px;
+  background: var(--akzent-verlauf);
   color: var(--akzent-text);
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 700;
+  box-shadow: 0 14px 28px -12px var(--akzent);
 }
 
 .knopf-zweit {
   margin-top: 10px;
   background: var(--feld);
   color: var(--text);
+  box-shadow: none;
 }
 
-.eco-zeile {
+/* ---------- Schwebende Leiste unten ---------- */
+
+.leiste {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 16px);
+  transform: translateX(-50%);
   display: flex;
-  justify-content: center;
-  padding: 8px 0 16px;
+  gap: 4px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--karte) 78%, transparent);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 7%, transparent), 0 18px 40px -14px rgb(15 18 34 / 0.35);
 }
 
-.eco-knopf {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  border: 3px solid var(--eco);
-  background: var(--karte);
-  color: var(--eco);
-  font-size: 18px;
+.leiste button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 99px;
+  background: none;
+  color: var(--text-leise);
+  font-size: 15px;
   font-weight: 700;
-  line-height: 1.15;
-  white-space: pre-line;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* lange Wörter (z. B. Französisch) werden notfalls mit … gekürzt */
+.leiste span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.leiste svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.leiste button.aktiv {
+  background: var(--text);
+  color: var(--karte);
+}
+
+.leiste .leiste-eco {
+  color: var(--eco);
+}
+
+/* kleinere Handys: Knöpfe etwas enger */
+@media (max-width: 420px) {
+  .leiste button {
+    gap: 6px;
+    padding: 12px 14px;
+  }
+}
+
+/* sehr schmale Handys: nur die Symbole */
+@media (max-width: 359px) {
+  .leiste span {
+    display: none;
+  }
 }
 
 /* ---------- Fenster (Dialoge) ---------- */
@@ -486,8 +676,8 @@ input.ungueltig {
   max-height: 85vh;
   margin: auto auto 0;
   border: none;
-  border-radius: 20px 20px 0 0;
-  padding: 16px 16px calc(env(safe-area-inset-bottom) + 24px);
+  border-radius: 32px 32px 0 0;
+  padding: 20px 20px calc(env(safe-area-inset-bottom) + 24px);
   background: var(--karte);
   color: var(--text);
 }
@@ -495,7 +685,7 @@ input.ungueltig {
 @media (min-width: 600px) {
   .fenster {
     margin: auto;
-    border-radius: 20px;
+    border-radius: 32px;
   }
 }
 
@@ -519,17 +709,17 @@ input.ungueltig {
 
 .umschalter {
   display: flex;
-  padding: 3px;
-  border-radius: 10px;
+  padding: 4px;
+  border-radius: 16px;
   background: var(--feld);
   margin-bottom: 16px;
 }
 
 .umschalter button {
   flex: 1;
-  min-height: 36px;
+  min-height: 40px;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   background: transparent;
   font-size: 15px;
   font-weight: 600;
@@ -539,7 +729,7 @@ input.ungueltig {
 .umschalter button.aktiv {
   background: var(--karte);
   color: var(--text);
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.15);
+  box-shadow: 0 2px 10px rgb(15 18 34 / 0.1);
 }
 
 .diagramm {
@@ -555,7 +745,7 @@ input.ungueltig {
   align-items: stretch;
   padding: 0;
   border: none;
-  border-radius: 8px 8px 0 0;
+  border-radius: 16px;
   background: transparent;
 }
 
@@ -569,15 +759,14 @@ input.ungueltig {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 0 5px;
-  border-bottom: 2px solid var(--linie);
+  padding: 0 4px;
 }
 
 .saeule {
   display: block;
-  min-height: 2px;
-  border-radius: 6px 6px 0 0;
-  transition: height 0.3s ease;
+  min-height: 4px;
+  border-radius: 12px;
+  transition: height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .saeulen-wert {
@@ -590,6 +779,7 @@ input.ungueltig {
 
 .saeulen-wert strong {
   font-size: 13px;
+  font-weight: 800;
 }
 
 .saeulen-wert small {
@@ -622,7 +812,8 @@ input.ungueltig {
 .zeitraum {
   flex: 1;
   text-align: center;
-  color: #0a84ff;
+  color: var(--text);
+  font-weight: 700;
   font-size: 15px;
   font-weight: 600;
 }
@@ -737,7 +928,7 @@ input.ungueltig {
 
 .tipp-spart {
   padding: 6px 10px;
-  border-radius: 10px;
+  border-radius: 14px;
   background: color-mix(in srgb, var(--eco) 15%, transparent);
   font-weight: 600;
 }
@@ -837,19 +1028,19 @@ input.ungueltig {
 
 .auffaellig {
   padding: 8px 12px;
-  border-radius: 10px;
-  background: color-mix(in srgb, #ffd60a 22%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--gelb) 24%, transparent);
 }
 
 .woche-urteil {
   padding: 8px 12px;
-  border-radius: 10px;
+  border-radius: 14px;
   background: var(--feld);
   font-weight: 600;
 }
 
 .woche-urteil.gut {
-  background: color-mix(in srgb, #30d158 18%, transparent);
+  background: color-mix(in srgb, var(--gruen) 18%, transparent);
 }
 
 .vergleich-kacheln {
@@ -930,8 +1121,8 @@ input.ungueltig {
 }
 
 .quiz-antwort.richtig {
-  border-color: #30d158;
-  background: color-mix(in srgb, #30d158 18%, var(--feld));
+  border-color: var(--gruen);
+  background: color-mix(in srgb, var(--gruen) 18%, var(--feld));
   opacity: 1;
 }
 
@@ -953,7 +1144,7 @@ input.ungueltig {
 }
 
 .quiz-ergebnis.gut {
-  color: #30d158;
+  color: var(--gruen);
 }
 
 .quiz-rechnung {
@@ -977,15 +1168,18 @@ input.ungueltig {
     padding-right: calc(env(safe-area-inset-right) + 32px);
   }
 
-  /* Zwei Spalten: links Suche + Geräte + eco, rechts der Tacho */
+  .kopf h1 {
+    font-size: 40px;
+  }
+
+  /* Zwei Spalten: links Suche + Geräte, rechts der Tacho */
   .echtzeit {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
       'suche tacho'
-      'aktiv tacho'
-      'eco   tacho';
-    grid-template-rows: auto auto 1fr;
+      'aktiv tacho';
+    grid-template-rows: auto 1fr;
     column-gap: 24px;
     align-items: start;
   }
@@ -1004,12 +1198,8 @@ input.ungueltig {
     top: 16px;
   }
 
-  .eco-zeile {
-    grid-area: eco;
-  }
-
-  .tacho-svg {
-    max-width: 380px;
+  .tacho {
+    --tacho-breite: 380px;
   }
 
   /* Verlauf: Diagramm links (breiter), Details rechts */
@@ -1034,7 +1224,7 @@ input.ungueltig {
   }
 
   .tacho-wert {
-    font-size: 44px;
+    font-size: 60px;
   }
 
   .fenster {
@@ -1043,7 +1233,9 @@ input.ungueltig {
 }
 
 .fenster::backdrop {
-  background: rgb(0 0 0 / 0.4);
+  background: rgb(10 12 20 / 0.4);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .fenster-kopf {
@@ -1055,6 +1247,11 @@ input.ungueltig {
 
 .fenster-kopf h2 {
   margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  color: var(--text);
 }
 
 .fenster-zu {
@@ -1073,7 +1270,7 @@ input.ungueltig {
 
 .rechenweg .formel {
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: 14px;
   background: var(--feld);
   font-weight: 600;
   white-space: pre-line;

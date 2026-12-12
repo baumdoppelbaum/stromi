@@ -1,7 +1,7 @@
 import './style.css';
 import './update.js';
 import { SPRACHEN } from './sprachen/index.js';
-import { t, uebersetzeSeite, setzeSprache, erkenneSprache, aktuelleSprache } from './i18n.js';
+import { t, uebersetzeSeite, setzeSprache, erkenneSprache, aktuelleSprache, locale } from './i18n.js';
 import { erstelleTacho } from './tacho.js';
 import {
   daten,
@@ -28,6 +28,7 @@ import {
   formatWatt,
   formatZahl,
   formatDauer,
+  STUFEN,
 } from './rechner.js';
 import { trageEin, ladeBeispieldaten, entferneBeispieldaten, hatBeispieldaten, loescheVerlauf } from './verlauf.js';
 import { zeigeVerlauf, richteVerlaufEin, verlaufAufAnfang } from './verlauf-ansicht.js';
@@ -245,19 +246,53 @@ function berechne() {
   $('meldung').textContent = t('verlauf.gespeichert');
 }
 
+// ---------- Tacho-Zahl: große Zahl, kleine Einheit, zählt hoch ----------
+
+let zahlAnimation = 0;
+let angezeigteWatt = 0;
+
+function schreibeWatt(watt) {
+  const zahl = neu('span', '', formatZahl(Math.round(watt), 0));
+  const einheit = neu('span', 'tacho-einheit', 'W');
+  $('tacho-wert').replaceChildren(zahl, einheit);
+}
+
+function zeigeWattZahl(ziel) {
+  cancelAnimationFrame(zahlAnimation);
+  const von = angezeigteWatt;
+  angezeigteWatt = ziel;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || von === ziel) {
+    schreibeWatt(ziel);
+    return;
+  }
+  const start = performance.now();
+  const schritt = (jetzt) => {
+    const t = Math.min((jetzt - start) / 900, 1);
+    schreibeWatt(von + (ziel - von) * (1 - Math.pow(1 - t, 3)));
+    if (t < 1) zahlAnimation = requestAnimationFrame(schritt);
+  };
+  zahlAnimation = requestAnimationFrame(schritt);
+}
+
 function zeigeErgebnis() {
+  $('skala-min').textContent = formatWatt(0);
+  $('skala-max').textContent = formatWatt(STUFEN[STUFEN.length - 1].bis);
   if (!ergebnis) {
+    cancelAnimationFrame(zahlAnimation);
+    angezeigteWatt = 0;
     setzeTacho(0);
     $('tacho-wert').textContent = '–';
     $('tacho-stufe').textContent = t('tacho.hinweis');
-    $('tacho-stufe').style.color = '';
+    $('tacho-stufe').style.removeProperty('--stufe');
+    $('tacho-stufe').classList.remove('hat-stufe');
     $('ergebnis').hidden = true;
     return;
   }
   setzeTacho(ergebnis.watt);
-  $('tacho-wert').textContent = formatWatt(ergebnis.watt);
+  zeigeWattZahl(ergebnis.watt);
   $('tacho-stufe').textContent = stufeText(ergebnis.watt);
-  $('tacho-stufe').style.color = stufeFuer(ergebnis.watt).farbe;
+  $('tacho-stufe').style.setProperty('--stufe', stufeFuer(ergebnis.watt).farbe);
+  $('tacho-stufe').classList.add('hat-stufe');
   $('ergebnis-titel').textContent = t('ergebnis.bis', { zeit: ergebnis.uhrzeit });
   $('ergebnis-kosten').textContent = formatEuro(ergebnis.kosten);
   $('ergebnis-kwh').textContent = formatKwh(ergebnis.kwh);
@@ -423,18 +458,27 @@ function nachGeraeteAenderung() {
   wurdeGeaendert();
 }
 
-// ---------- ☰ Ansicht wechseln ----------
+// ---------- Leiste unten: Ansicht wechseln ----------
 
-function wechsleAnsicht() {
-  const echtzeit = $('ansicht-echtzeit');
-  const verlaufZeigen = !echtzeit.hidden;
-  echtzeit.hidden = verlaufZeigen;
+function zeigeAnsicht(verlaufZeigen) {
+  const warVerlauf = !$('ansicht-verlauf').hidden;
+  $('ansicht-echtzeit').hidden = verlaufZeigen;
   $('ansicht-verlauf').hidden = !verlaufZeigen;
-  if (verlaufZeigen) {
+  for (const [id, aktiv] of [['nav-jetzt', !verlaufZeigen], ['nav-verlauf', verlaufZeigen]]) {
+    $(id).classList.toggle('aktiv', aktiv);
+    if (aktiv) $(id).setAttribute('aria-current', 'page');
+    else $(id).removeAttribute('aria-current');
+  }
+  if (verlaufZeigen && !warVerlauf) {
     verlaufAufAnfang();
     zeigeVerlauf();
   }
   window.scrollTo(0, 0);
+}
+
+/** Datum über dem Titel, z. B. "Samstag, 12. Dezember" – in der eingestellten Sprache. */
+function zeigeHeute() {
+  $('heute').textContent = new Date().toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
 // ---------- Einstellungen: Verlauf ----------
@@ -461,6 +505,7 @@ function loescheGanzenVerlauf() {
 
 function zeigeAlles() {
   uebersetzeSeite();
+  zeigeHeute();
   $('uebersetzung-hinweis').hidden = aktuelleSprache() === 'de';
   $('sprache').value = aktuelleSprache();
   $('preis').value = formatZahl(daten.preis, 4);
@@ -495,7 +540,8 @@ $('berechnen').addEventListener('click', berechne);
 $('rechenweg').addEventListener('click', oeffneRechenweg);
 $('zahnrad').addEventListener('click', () => $('dlg-einstellungen').showModal());
 $('eco').addEventListener('click', oeffneEco);
-$('menu').addEventListener('click', wechsleAnsicht);
+$('nav-jetzt').addEventListener('click', () => zeigeAnsicht(false));
+$('nav-verlauf').addEventListener('click', () => zeigeAnsicht(true));
 $('sprache').addEventListener('change', aendereSprache);
 $('preis').addEventListener('input', aenderePreis);
 $('preis').addEventListener('blur', () => {

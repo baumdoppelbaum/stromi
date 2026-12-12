@@ -1,7 +1,7 @@
 // Deutsch – die Grundsprache. Alle anderen Sprachen haben dieselben Schlüssel.
 // Fehlt in einer Sprache ein Text, wird automatisch der deutsche genommen.
 export default {
-  'menu.label': 'Ansicht wechseln',
+  'nav.jetzt': 'Jetzt',
   'einstellungen.label': 'Einstellungen',
 
   'suche.platzhalter': 'Gerät suchen …',
@@ -28,7 +28,7 @@ export default {
 
   'knopf.berechnen': 'berechnen',
   'knopf.rechenweg': 'Rechenweg',
-  'knopf.eco': 'eco\nHilfe',
+  'nav.eco': 'eco',
   'knopf.schliessen': 'Fertig',
 
   'ergebnis.bis': 'Bis {zeit} Uhr',
