@@ -1,9 +1,14 @@
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
+// GitHub Pages liefert die App unter https://baumdoppelbaum.github.io/stromi/ aus.
+// Die Test-Version aus dem Branch "weiterentwicklung" liegt unter /stromi/v2/ –
+// dafür setzt das Deploy-Skript STROMI_BASE=/stromi/v2/.
+const BASE = process.env.STROMI_BASE || '/stromi/';
+const IST_HAUPTVERSION = BASE === '/stromi/';
+
 export default defineConfig({
-  // GitHub Pages liefert die App unter https://baumdoppelbaum.github.io/stromi/ aus
-  base: '/stromi/',
+  base: BASE,
   plugins: [
     VitePWA({
       registerType: 'autoUpdate', // neue Version wird automatisch geladen
@@ -12,16 +17,19 @@ export default defineConfig({
         // Neue Version sofort aktivieren, statt zu warten, bis die App ganz geschlossen wurde
         skipWaiting: true,
         clientsClaim: true,
+        // Die Hauptversion darf Seitenaufrufe der Test-Version (/stromi/v2/) nicht abfangen
+        navigateFallbackDenylist: IST_HAUPTVERSION ? [/^\/stromi\/v2\//] : [],
       },
       includeAssets: ['icons/apple-touch-icon.png'],
       manifest: {
-        name: 'Stromi – Stromverbrauch berechnen',
-        short_name: 'Stromi',
+        name: IST_HAUPTVERSION ? 'Stromi – Stromverbrauch berechnen' : 'Stromi v2 (Test)',
+        short_name: IST_HAUPTVERSION ? 'Stromi' : 'Stromi v2',
         description: 'Berechne, wie viel Strom deine Geräte verbrauchen und was das kostet.',
         lang: 'de',
         display: 'standalone',
-        start_url: '/stromi/',
-        scope: '/stromi/',
+        id: BASE,
+        start_url: BASE,
+        scope: BASE,
         background_color: '#f2f2f7',
         theme_color: '#ff9f0a',
         icons: [
