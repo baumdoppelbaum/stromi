@@ -9,7 +9,8 @@ export default {
   'plus.label': 'Gerät hinzufügen',
 
   'aktiv.titel': 'Laufende Geräte',
-  'aktiv.leer': 'Noch keine Geräte. Tippe auf ＋ oder suche ein Gerät.',
+  'geraete.eins': '1 Gerät ausgewählt',
+  'geraete.mehrere': '{anzahl} Geräte ausgewählt',
   'aktiv.entfernen': '{name} entfernen',
 
   'tacho.titel': 'Jetziger Verbrauch',

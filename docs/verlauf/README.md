@@ -38,6 +38,7 @@ Hinweise zum Wortlaut:
 | 18 | Am Projekt von allen Geräten aus arbeiten | [18](wortlaut/18-sitzung-alle-geraete.md) | [18](zusammenfassung/18-sitzung-alle-geraete.md) |
 | 19 | Neues Design (Branch weiterentwicklung) | [19](wortlaut/19-neues-design.md) | [19](zusammenfassung/19-neues-design.md) |
 | 20 | Test-Version im Internet unter /stromi/v2/ | [20](wortlaut/20-test-version-v2.md) | [20](zusammenfassung/20-test-version-v2.md) |
+| 21 | Geräte-Knopf zum Aufklappen, alles ohne Scrollen | [21](wortlaut/21-geraete-knopf-ohne-scrollen.md) | [21](zusammenfassung/21-geraete-knopf-ohne-scrollen.md) |
 
 **Alles in einem Dokument:** [`../projektverlauf-gesamt.md`](../projektverlauf-gesamt.md) (alle Schritte im Wortlaut mit Screenshots) ·
 **Kurzfassung fürs Journal:** [`../journal-zusammenfassung.md`](../journal-zusammenfassung.md)

@@ -31,34 +31,52 @@
 
       <!-- ============ Ansicht 1: Echtzeit ============ -->
       <div id="ansicht-echtzeit" class="echtzeit">
-        <!-- ⊕ + Suche -->
-        <div class="suchzeile">
-          <button id="plus" class="plus-knopf" type="button" data-i18n-label="plus.label">＋</button>
-          <div class="suche">
-            <svg class="suche-lupe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="suche" type="search" autocomplete="off" data-i18n-placeholder="suche.platzhalter" />
-            <ul id="treffer" class="treffer" role="listbox" hidden></ul>
+        <!-- Suche -->
+        <div class="suche">
+          <svg class="suche-lupe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="suche" type="search" autocomplete="off" data-i18n-placeholder="suche.platzhalter" />
+          <ul id="treffer" class="treffer" role="listbox" hidden></ul>
+        </div>
+
+        <!-- Laufende Geräte: ein breiter Knopf.
+             Ohne Geräte: "＋ Gerät hinzufügen". Mit Geräten: "⌄ 3 Geräte ausgewählt" – klappt die Liste auf. -->
+        <div class="geraete">
+          <button id="geraete-knopf" class="geraete-knopf" type="button" aria-expanded="false" aria-controls="geraete-klappe">
+            <span class="geraete-knopf-zeichen" aria-hidden="true">
+              <svg class="zeichen-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <svg class="zeichen-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+            <span id="geraete-knopf-text" class="geraete-knopf-text"></span>
+            <span id="geraete-knopf-icons" class="geraete-knopf-icons" aria-hidden="true"></span>
+          </button>
+          <div id="geraete-klappe" class="geraete-klappe" hidden>
+            <h2 data-i18n="aktiv.titel"></h2>
+            <ul id="aktiv" class="liste"></ul>
+            <button id="plus" class="klappe-plus" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span data-i18n="plus.label"></span>
+            </button>
           </div>
         </div>
 
-        <!-- Laufende Geräte -->
-        <section class="karte aktiv-karte">
-          <h2 data-i18n="aktiv.titel"></h2>
-          <ul id="aktiv" class="liste"></ul>
-          <p id="aktiv-leer" class="leise" data-i18n="aktiv.leer"></p>
-        </section>
-
-        <!-- Tacho -->
-        <section class="karte tacho-karte">
+        <!-- Tacho + Steuerung: am Handy eine Karte, im Querformat zwei nebeneinander -->
+        <div class="karte haupt-karte">
+        <section class="tacho-karte">
           <h2 data-i18n="tacho.titel"></h2>
           <div id="tacho" class="tacho">
             <!-- der Bogen (SVG) wird von tacho.js davor eingefügt -->
+            <div class="tacho-mitte">
+              <p id="tacho-wert" class="tacho-wert">–</p>
+              <p id="tacho-stufe" class="tacho-stufe" data-i18n="tacho.hinweis"></p>
+            </div>
             <div class="tacho-skala"><span id="skala-min"></span><span id="skala-max"></span></div>
-            <p id="tacho-wert" class="tacho-wert">–</p>
-            <p id="tacho-stufe" class="tacho-stufe" data-i18n="tacho.hinweis"></p>
           </div>
+        </section>
 
-          <div class="feld">
+        <!-- Zeit, Ergebnis, berechnen -->
+        <section class="steuer-karte">
+
+          <div class="feld zeit-feld">
             <span data-i18n="bis.label"></span>
             <div class="umschalter zeit-umschalter" role="tablist">
               <button id="zeit-bis" type="button" role="tab" data-i18n="bis.modusBis"></button>
@@ -78,16 +96,21 @@
           </div>
 
           <!-- Ergebnis als zwei Kacheln: Kosten und kWh -->
+          <!-- "Bis 15:03 Uhr" steht schon neben der Zeit-Eingabe, hier nur für Screenreader -->
           <div id="ergebnis" class="ergebnis" hidden>
-            <span id="ergebnis-titel" class="ergebnis-titel"></span>
+            <span id="ergebnis-titel" class="nur-vorlesen"></span>
             <strong id="ergebnis-kosten" class="ergebnis-kachel ergebnis-haupt"></strong>
             <strong id="ergebnis-kwh" class="ergebnis-kachel"></strong>
           </div>
-          <p id="meldung" class="meldung" role="status"></p>
 
           <button id="berechnen" class="knopf" type="button" data-i18n="knopf.berechnen"></button>
-          <button id="rechenweg" class="knopf knopf-zweit" type="button" data-i18n="knopf.rechenweg"></button>
+          <!-- Meldung ("✓ Im Verlauf gespeichert") und Rechenweg in einer Zeile -->
+          <div class="unter-knopf">
+            <p id="meldung" class="meldung" role="status"></p>
+            <button id="rechenweg" class="text-knopf" type="button" data-i18n="knopf.rechenweg"></button>
+          </div>
         </section>
+        </div>
       </div>
 
       <!-- ============ Ansicht 2: Verlauf mit Säulendiagramm ============ -->

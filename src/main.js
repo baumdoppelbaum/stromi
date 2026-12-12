@@ -102,7 +102,37 @@ function zeigeAktiveGeraete() {
     li.append(x);
     liste.append(li);
   }
-  $('aktiv-leer').hidden = laufend.length > 0;
+  zeigeGeraeteKnopf(laufend);
+}
+
+// ---------- Geräte-Knopf: "＋ Gerät hinzufügen" oder "⌄ 3 Geräte ausgewählt" ----------
+
+function zeigeGeraeteKnopf(laufend = laufendeGeraete()) {
+  const anzahl = laufend.length;
+  const knopf = $('geraete-knopf');
+  knopf.classList.toggle('hat-geraete', anzahl > 0);
+  $('geraete-knopf-text').textContent =
+    anzahl === 0 ? t('plus.label') : t(anzahl === 1 ? 'geraete.eins' : 'geraete.mehrere', { anzahl });
+  // kleine Vorschau der Geräte-Icons (höchstens 4)
+  $('geraete-knopf-icons').textContent = laufend
+    .slice(0, 4)
+    .map(({ geraet }) => geraet.icon)
+    .join('');
+  if (anzahl === 0) klappeGeraete(false);
+}
+
+function klappeGeraete(auf) {
+  $('geraete-klappe').hidden = !auf;
+  $('geraete-knopf').setAttribute('aria-expanded', String(auf));
+  $('geraete-knopf').classList.toggle('offen', auf);
+}
+
+function drueckeGeraeteKnopf() {
+  if (laufendeGeraete().length === 0) {
+    oeffneAuswahl();
+    return;
+  }
+  klappeGeraete($('geraete-klappe').hidden);
 }
 
 // ---------- Suche ----------
@@ -527,6 +557,16 @@ $('bis').value = standardUhrzeit();
 
 $('suche').addEventListener('input', zeigeTreffer);
 $('plus').addEventListener('click', oeffneAuswahl);
+$('geraete-knopf').addEventListener('click', drueckeGeraeteKnopf);
+// Aufgeklappte Liste schließt bei Tippen daneben oder mit Escape.
+// pointerdown statt click: beim Entfernen eines Geräts ist dessen ✕ danach schon nicht mehr im Dokument.
+document.addEventListener('pointerdown', (e) => {
+  if ($('geraete-klappe').hidden || e.target.closest('.geraete') || e.target.closest('dialog')) return;
+  klappeGeraete(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !$('geraete-klappe').hidden) klappeGeraete(false);
+});
 for (const id of ['bis', 'dauer-h', 'dauer-min']) {
   $(id).addEventListener('input', () => {
     zeigeDauerBis();
