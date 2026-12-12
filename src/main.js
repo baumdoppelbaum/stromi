@@ -34,6 +34,7 @@ import { trageEin, ladeBeispieldaten, entferneBeispieldaten, hatBeispieldaten, l
 import { zeigeVerlauf, richteVerlaufEin, verlaufAufAnfang } from './verlauf-ansicht.js';
 import { zeigeEco } from './eco-ansicht.js';
 import { richteTropfenEin } from './tropfen.js';
+import { richteEinstellungenEin } from './einstellungen.js';
 
 let ergebnis = null; // Ergebnis der letzten Berechnung (oder null)
 
@@ -421,6 +422,8 @@ function zeigeGeraeteListe() {
     li.addEventListener('click', () => oeffneGeraetDialog(geraet.id));
     return li;
   });
+  // Anzahl der Geräte auf dem Knopf „Geräte“
+  $('einst-geraete-anzahl').textContent = formatZahl($('geraete-liste').querySelectorAll('li:not(.gruppe)').length, 0);
 }
 
 let bearbeiteteId = null; // null = neues Gerät
@@ -578,7 +581,7 @@ $('zeit-dauer').addEventListener('click', () => setzeZeitModus('dauer'));
 zeigeZeitModus();
 $('berechnen').addEventListener('click', berechne);
 $('rechenweg').addEventListener('click', oeffneRechenweg);
-$('zahnrad').addEventListener('click', () => $('dlg-einstellungen').showModal());
+richteEinstellungenEin();
 $('eco').addEventListener('click', () => zeigeAnsicht('eco'));
 $('nav-jetzt').addEventListener('click', () => zeigeAnsicht('jetzt'));
 $('nav-verlauf').addEventListener('click', () => zeigeAnsicht('verlauf'));
@@ -598,7 +601,8 @@ $('verlauf-loeschen').addEventListener('click', loescheGanzenVerlauf);
 richteVerlaufEin();
 
 // Alle Fenster: oberer Knopf schließt, Tippen auf den dunklen Hintergrund auch
-document.querySelectorAll('dialog').forEach((dlg) => {
+// (die Einstellungen machen das selbst, mit Animation – siehe einstellungen.js)
+document.querySelectorAll('dialog:not(#dlg-einstellungen)').forEach((dlg) => {
   dlg.querySelector('.fenster-zu').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => e.target === dlg && dlg.close());
 });

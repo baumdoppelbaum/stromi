@@ -186,7 +186,9 @@
       <div id="rechenweg-inhalt" class="rechenweg"></div>
     </dialog>
 
-    <dialog id="dlg-einstellungen" class="fenster">
+    <!-- Einstellungen: wachsen aus dem Zahnrad nach oben; das Zahnrad bleibt sichtbar und schließt sie wieder -->
+    <dialog id="dlg-einstellungen" class="einst-dialog">
+      <div id="einst-blatt" class="einst-blatt">
       <div class="fenster-kopf">
         <h2 data-i18n="einstellungen.titel"></h2>
         <button class="fenster-zu" type="button" data-i18n="knopf.schliessen"></button>
@@ -208,17 +210,28 @@
       </label>
       <p class="leise klein" data-i18n="einstellungen.preisHinweis"></p>
 
-      <!-- Geräteliste -->
-      <h3 class="abschnitt" data-i18n="einstellungen.geraete"></h3>
-      <p class="leise klein" data-i18n="einstellungen.geraeteHinweis"></p>
-      <ul id="geraete-liste" class="liste"></ul>
-      <button id="neues-geraet" class="knopf knopf-zweit" type="button">＋ <span data-i18n="einstellungen.neuesGeraet"></span></button>
+      <!-- Geräte: ein Knopf, darunter klappt die Liste auf -->
+      <button id="einst-geraete-knopf" class="einst-klapp-knopf" type="button" aria-expanded="false" aria-controls="einst-geraete">
+        <span data-i18n="einstellungen.geraete"></span>
+        <span id="einst-geraete-anzahl" class="einst-anzahl"></span>
+        <span class="einst-pfeil" aria-hidden="true">›</span>
+      </button>
+      <div id="einst-geraete" class="einst-klappe">
+        <div class="einst-klappe-innen">
+          <button id="neues-geraet" class="knopf knopf-zweit" type="button">＋ <span data-i18n="einstellungen.neuesGeraet"></span></button>
+          <p class="leise klein" data-i18n="einstellungen.geraeteHinweis"></p>
+          <ul id="geraete-liste" class="liste"></ul>
+        </div>
+      </div>
 
       <!-- Verlauf -->
       <h3 class="abschnitt" data-i18n="einstellungen.verlauf"></h3>
       <p class="leise klein" data-i18n="einstellungen.beispielHinweis"></p>
       <button id="beispieldaten" class="knopf knopf-zweit" type="button"></button>
       <button id="verlauf-loeschen" class="knopf knopf-gefahr" type="button" data-i18n="einstellungen.verlaufLoeschen"></button>
+      </div>
+      <!-- Kopie des Zahnrads genau über dem echten: bleibt scharf und schließt die Einstellungen -->
+      <button id="einst-zahnrad" class="rund-knopf einst-zahnrad" type="button" data-i18n-label="knopf.schliessen"></button>
     </dialog>
 
     <!-- Gerät anlegen / bearbeiten -->

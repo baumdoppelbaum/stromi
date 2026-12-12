@@ -1,4 +1,4 @@
-/* Farben – hell und dunkel. Akzent: Lila-Blau mit Farbverlauf */
+/* Farben â€“ hell und dunkel. Akzent: Lila-Blau mit Farbverlauf */
 :root {
   color-scheme: light dark;
   --hintergrund: #f4f5f9;
@@ -60,7 +60,7 @@ body {
   max-width: 560px;
   margin: 0 auto;
   /* Abstand zur "Notch" und zum Home-Balken auf dem iPhone */
-  /* unten Platz für die schwebende Leiste */
+  /* unten Platz fÃ¼r die schwebende Leiste */
   padding: calc(env(safe-area-inset-top) + 16px) calc(env(safe-area-inset-right) + 16px)
     calc(env(safe-area-inset-bottom) + 96px) calc(env(safe-area-inset-left) + 16px);
 }
@@ -71,7 +71,7 @@ button {
   cursor: pointer;
 }
 
-/* ---------- Kopfzeile: Datum + großer Titel links ---------- */
+/* ---------- Kopfzeile: Datum + groÃŸer Titel links ---------- */
 
 .rund-knopf {
   display: grid;
@@ -90,7 +90,7 @@ button {
   height: 22px;
 }
 
-/* Beim Antippen kurz eindrücken */
+/* Beim Antippen kurz eindrÃ¼cken */
 .rund-knopf,
 .geraete-knopf,
 .knopf,
@@ -153,7 +153,7 @@ button {
   color: var(--text-leise);
 }
 
-/* ---------- Geräte-Knopf: "＋ Gerät hinzufügen" / "⌄ 3 Geräte ausgewählt" ---------- */
+/* ---------- GerÃ¤te-Knopf: "ï¼‹ GerÃ¤t hinzufÃ¼gen" / "âŒ„ 3 GerÃ¤te ausgewÃ¤hlt" ---------- */
 
 .geraete {
   position: relative;
@@ -212,7 +212,7 @@ button {
   display: none;
 }
 
-/* Mit ausgewählten Geräten: heller Knopf mit Pfeil nach unten */
+/* Mit ausgewÃ¤hlten GerÃ¤ten: heller Knopf mit Pfeil nach unten */
 .geraete-knopf.hat-geraete {
   background: var(--karte);
   color: var(--text);
@@ -241,7 +241,7 @@ button {
   border-radius: 20px 20px 8px 8px;
 }
 
-/* Die aufgeklappte Liste liegt ÜBER dem Inhalt darunter – nichts verschiebt sich */
+/* Die aufgeklappte Liste liegt ÃœBER dem Inhalt darunter â€“ nichts verschiebt sich */
 .geraete-klappe {
   position: absolute;
   top: calc(100% + 6px);
@@ -436,6 +436,7 @@ select:focus {
   margin-top: 10px;
   background: transparent;
   color: var(--rot);
+  box-shadow: none; /* kein Hintergrund, also auch kein Schatten */
 }
 
 /* Arabisch: Tacho spiegeln (niedrig rechts, hoch links) */
@@ -480,7 +481,7 @@ input.ungueltig {
   max-width: 320px;
 }
 
-/* ---------- Gerätelisten ---------- */
+/* ---------- GerÃ¤telisten ---------- */
 
 .liste {
   list-style: none;
@@ -554,7 +555,7 @@ input.ungueltig {
 /* ---------- Tacho ---------- */
 
 .tacho {
-  /* Größe richtet sich nach der Bildschirmhöhe, damit am Handy alles ohne Scrollen passt */
+  /* GrÃ¶ÃŸe richtet sich nach der BildschirmhÃ¶he, damit am Handy alles ohne Scrollen passt */
   --tacho-breite: clamp(170px, calc(100svh - 618px), 300px);
   position: relative;
   text-align: center;
@@ -582,8 +583,8 @@ input.ungueltig {
   fill: #fff;
 }
 
-/* Zahl und Stufe liegen mitten im Bogen. Der Bogen ist 240 × 200 groß, sein Mittelpunkt
-   liegt bei 60 % der Höhe – deshalb oben etwas Abstand (16,7 % der Breite). */
+/* Zahl und Stufe liegen mitten im Bogen. Der Bogen ist 240 Ã— 200 groÃŸ, sein Mittelpunkt
+   liegt bei 60 % der HÃ¶he â€“ deshalb oben etwas Abstand (16,7 % der Breite). */
 .tacho-mitte {
   position: absolute;
   top: 0;
@@ -645,7 +646,7 @@ input.ungueltig {
   background: color-mix(in srgb, var(--stufe) 16%, transparent);
 }
 
-/* Handy: Im kleinen Bogen ist für die Stufe kein Platz – sie steht darunter */
+/* Handy: Im kleinen Bogen ist fÃ¼r die Stufe kein Platz â€“ sie steht darunter */
 @media (max-width: 739px), (max-height: 900px) {
   .tacho {
     padding-bottom: 24px;
@@ -714,7 +715,7 @@ input.ungueltig {
   padding: 8px 0 2px;
 }
 
-/* nur für Screenreader, unsichtbar */
+/* nur fÃ¼r Screenreader, unsichtbar */
 .nur-vorlesen {
   position: absolute;
   width: 1px;
@@ -773,7 +774,9 @@ input.ungueltig {
   color: var(--akzent-text);
   font-size: 17px;
   font-weight: 700;
-  box-shadow: 0 14px 28px -12px var(--akzent);
+  /* Schatten in der Farbe des Knopfs selbst (grÃ¼ner Knopf â†’ grÃ¼ner Schatten) */
+  --knopf-farbe: var(--akzent);
+  box-shadow: 0 14px 28px -12px var(--knopf-farbe);
 }
 
 .knopf-zweit {
@@ -785,7 +788,7 @@ input.ungueltig {
 
 /* ---------- Schwebende Leiste unten ---------- */
 
-/* Behälter unten: Leiste und ⚙️ nebeneinander, mittig */
+/* BehÃ¤lter unten: Leiste und âš™ï¸ nebeneinander, mittig */
 .unten {
   position: fixed;
   z-index: 20;
@@ -805,7 +808,7 @@ input.ungueltig {
   min-width: 0;
   padding: 6px;
   border-radius: 99px;
-  /* deckend, damit Text dahinter die Beschriftung nicht stört */
+  /* deckend, damit Text dahinter die Beschriftung nicht stÃ¶rt */
   background: var(--karte);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 7%, transparent), 0 18px 40px -14px rgb(15 18 34 / 0.35);
 }
@@ -825,7 +828,7 @@ input.ungueltig {
   min-width: 0;
 }
 
-/* lange Wörter (z. B. Französisch) werden notfalls mit … gekürzt */
+/* lange WÃ¶rter (z. B. FranzÃ¶sisch) werden notfalls mit â€¦ gekÃ¼rzt */
 .leiste span {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -842,7 +845,7 @@ input.ungueltig {
   color: var(--karte);
 }
 
-/* ⚙️ rechts neben der Leiste, gleich hoch */
+/* âš™ï¸ rechts neben der Leiste, gleich hoch */
 .unten-zahnrad {
   flex: none;
   width: 58px;
@@ -850,7 +853,7 @@ input.ungueltig {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 7%, transparent), 0 18px 40px -14px rgb(15 18 34 / 0.35);
 }
 
-/* ---------- Tropfen: löst sich und fällt hinter den nächsten Knopf (tropfen.js) ---------- */
+/* ---------- Tropfen: lÃ¶st sich und fÃ¤llt hinter den nÃ¤chsten Knopf (tropfen.js) ---------- */
 
 .umschalter,
 .leiste {
@@ -858,7 +861,7 @@ input.ungueltig {
   isolation: isolate;
 }
 
-/* Die Fläche hinter dem aktiven Knopf ist ein SVG-Umriss, den tropfen.js jedes Bild neu zeichnet */
+/* Die FlÃ¤che hinter dem aktiven Knopf ist ein SVG-Umriss, den tropfen.js jedes Bild neu zeichnet */
 .tropfen {
   position: absolute;
   inset: 0;
@@ -887,7 +890,7 @@ input.ungueltig {
   box-shadow: none;
 }
 
-/* Die Schrift des neuen Knopfs färbt sich erst, wenn der Tropfen ankommt (--verz setzt tropfen.js) */
+/* Die Schrift des neuen Knopfs fÃ¤rbt sich erst, wenn der Tropfen ankommt (--verz setzt tropfen.js) */
 .hat-tropfen > button {
   transition: color 0.3s ease var(--verz, 0ms), transform 0.15s ease;
 }
@@ -896,8 +899,8 @@ input.ungueltig {
   color: var(--eco);
 }
 
-/* Handys: nur der aktive Knopf zeigt seinen Namen, die anderen nur das Symbol –
-   so passt die Leiste samt ⚙️ ohne abgeschnittene Wörter */
+/* Handys: nur der aktive Knopf zeigt seinen Namen, die anderen nur das Symbol â€“
+   so passt die Leiste samt âš™ï¸ ohne abgeschnittene WÃ¶rter */
 @media (max-width: 480px) {
   .leiste button {
     gap: 6px;
@@ -936,7 +939,7 @@ input.ungueltig {
   }
 }
 
-/* Überschrift einer Gerätekategorie in den Listen */
+/* Ãœberschrift einer GerÃ¤tekategorie in den Listen */
 .liste .gruppe {
   list-style: none;
   margin-top: 14px;
@@ -952,7 +955,7 @@ input.ungueltig {
   margin-top: 0;
 }
 
-/* ---------- Verlauf: Säulendiagramm ---------- */
+/* ---------- Verlauf: SÃ¤ulendiagramm ---------- */
 
 .umschalter {
   display: flex;
@@ -1000,7 +1003,7 @@ input.ungueltig {
   background: var(--feld);
 }
 
-/* Fläche, in der die Säule wächst: Wert steht direkt über der Säule */
+/* FlÃ¤che, in der die SÃ¤ule wÃ¤chst: Wert steht direkt Ã¼ber der SÃ¤ule */
 .saeulen-flaeche {
   height: 220px;
   display: flex;
@@ -1141,7 +1144,7 @@ input.ungueltig {
 
 /* ---------- eco Hilfe ---------- */
 
-/* eco als eigene Ansicht: großer Titel wie früher im Fenster */
+/* eco als eigene Ansicht: groÃŸer Titel wie frÃ¼her im Fenster */
 .eco-karte .eco-titel {
   margin: 0 0 8px;
   font-size: 26px;
@@ -1331,12 +1334,13 @@ input.ungueltig {
 }
 
 .allgemein-liste li::before {
-  content: '🌱';
+  content: 'ðŸŒ±';
   position: absolute;
   inset-inline-start: 0;
 }
 
 .knopf.knopf-eco {
+  --knopf-farbe: var(--eco);
   background: var(--eco);
   color: #fff;
 }
@@ -1419,7 +1423,7 @@ input.ungueltig {
 /* ---------- Breitbild: iPad (ab iPad mini hochkant) und Monitor ---------- */
 
 @media (min-width: 740px) {
-  /* Tablet und Monitor: alles mittig und genau so hoch wie der Bildschirm – kein Scrollen nötig */
+  /* Tablet und Monitor: alles mittig und genau so hoch wie der Bildschirm â€“ kein Scrollen nÃ¶tig */
   .app {
     min-height: 100svh;
     display: flex;
@@ -1472,7 +1476,7 @@ input.ungueltig {
     justify-content: center;
   }
 
-  /* Tacho so groß, wie die Höhe es hergibt (der Rest der Seite braucht ca. 645 px) */
+  /* Tacho so groÃŸ, wie die HÃ¶he es hergibt (der Rest der Seite braucht ca. 645 px) */
   .tacho {
     --tacho-breite: clamp(170px, calc((100svh - 590px) * 1.2), 600px);
   }
@@ -1507,7 +1511,133 @@ input.ungueltig {
   }
 }
 
-.fenster::backdrop {
+/* ---------- Einstellungen: wachsen aus dem Zahnrad (einstellungen.js) ---------- */
+
+/* Der Dialog selbst ist unsichtbar und bildschirmgroÃŸ; darin liegen das Fenster und die Zahnrad-Kopie */
+.einst-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  overflow: hidden;
+}
+
+.einst-blatt {
+  position: fixed;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px 20px 22px;
+  border-radius: 28px;
+  background: var(--karte);
+  box-shadow: 0 24px 60px -16px rgb(15 18 34 / 0.45), 0 0 0 1px color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+/* Kopie des Zahnrads: liegt genau Ã¼ber dem echten und schlieÃŸt die Einstellungen */
+.einst-zahnrad {
+  position: fixed;
+  margin: 0;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 7%, transparent), 0 18px 40px -14px rgb(15 18 34 / 0.35);
+  transition: background 0.3s ease, color 0.3s ease, transform 0.15s ease;
+}
+
+.einst-zahnrad svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.einst-dialog.offen .einst-zahnrad {
+  background: var(--akzent-verlauf);
+  color: #fff;
+}
+
+.einst-dialog.offen .einst-zahnrad svg {
+  transform: rotate(90deg);
+}
+
+/* Knopf â€žGerÃ¤teâ€œ mit Anzahl und Pfeil */
+.einst-klapp-knopf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 18px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 18px;
+  background: var(--feld);
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+  text-align: start;
+}
+
+.einst-klapp-knopf > span:first-child {
+  flex: 1;
+}
+
+.einst-anzahl {
+  min-width: 28px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--akzent) 14%, transparent);
+  color: var(--akzent);
+  font-size: 14px;
+  text-align: center;
+}
+
+.einst-pfeil {
+  font-size: 24px;
+  line-height: 1;
+  color: var(--text-leise);
+  transition: transform 0.3s ease;
+}
+
+.einst-klapp-knopf[aria-expanded='true'] .einst-pfeil {
+  transform: rotate(90deg);
+}
+
+/* Aufklappen: HÃ¶he weich von 0 auf InhaltshÃ¶he */
+.einst-klappe {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+}
+
+.einst-klappe.auf {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.einst-klappe-innen {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.einst-klappe-innen > .knopf {
+  margin-top: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .einst-klappe,
+  .einst-pfeil,
+  .einst-zahnrad,
+  .einst-zahnrad svg {
+    transition: none;
+  }
+}
+
+.fenster::backdrop,
+.einst-dialog::backdrop {
   background: rgb(10 12 20 / 0.3);
 }
 
