@@ -89,11 +89,25 @@
   color-scheme: dark;
 }
 
-/* Beim Umschalten gleiten alle Farben der Seite mit (nicht der Schalter selbst) */
-.thema-wechsel body,
-.thema-wechsel body *:not(.thema-umschalter, .thema-umschalter *) {
-  transition: background-color 0.42s ease, color 0.42s ease, border-color 0.42s ease, fill 0.42s ease,
-    box-shadow 0.42s ease !important;
+/* Beim Umschalten (Hell/Dunkel, Theme) blendet die alte Seite in die neue über (View Transition,
+   siehe thema.js). Das läuft auf der Grafikkarte und ruckelt deshalb nicht. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.42s;
+  animation-timing-function: ease;
+}
+
+/* Der Hell/Dunkel-Schalter wird nicht übergeblendet, sondern bleibt lebendig:
+   so sieht man den Tropfen weiter fallen und das Symbol sich zusammensetzen. */
+.thema-umschalter {
+  view-transition-name: thema-schalter;
+}
+::view-transition-group(thema-schalter),
+::view-transition-new(thema-schalter) {
+  animation: none;
+}
+::view-transition-old(thema-schalter) {
+  display: none;
 }
 
 /* ---------- Themes (Einstellungen › Theme, siehe src/thema.js) ----------

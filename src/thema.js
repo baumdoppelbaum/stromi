@@ -27,7 +27,6 @@ const STILE = [
   { name: 'moos', farben: ['#f1ede4', '#fbf9f4', '#5a7a3e', '#4d6b35', '#c8643b', '#eef3d9'] },
   { name: 'flamingo', farben: ['#fdf0f5', '#ffffff', '#f472b6', '#db2777', '#831843', '#f9a8d4'] },
 ];
-const THEMA_DAUER = 420; // so lange gleiten die Farben der Seite mit (ms)
 
 const systemDunkel = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
 
@@ -79,13 +78,18 @@ function verschwimme(knopf, weg) {
   });
 }
 
-/** Farben der ganzen Seite gleiten mit, statt hart umzuspringen */
-function gleite() {
-  if (wenigerBewegung()) return;
-  const html = document.documentElement;
-  html.classList.add('thema-wechsel');
-  clearTimeout(gleite.t);
-  gleite.t = setTimeout(() => html.classList.remove('thema-wechsel'), THEMA_DAUER + 80);
+/**
+ * Neue Farben weich überblenden statt hart umzuspringen.
+ * Früher glitten dafür 0,42 s lang die Farben aller Elemente einzeln (CSS-Transition). Das hieß:
+ * in jedem Bild rund 430 Elemente neu einfärben, am Handy etwa 40 ms pro Bild, also Ruckeln.
+ * Jetzt macht der Browser ein Bild vom alten und vom neuen Aussehen und blendet die beiden auf der
+ * Grafikkarte ineinander (View Transition). Die Seite wird dafür nur einmal neu berechnet.
+ * Der Hell/Dunkel-Schalter bleibt dabei lebendig, damit der Tropfen weiter fällt (siehe style.css).
+ * Ohne View Transitions (alte Browser) oder mit „Bewegung reduzieren“ wechseln die Farben sofort.
+ */
+function blendeUeber(aenderung) {
+  if (wenigerBewegung() || !document.startViewTransition) return aenderung();
+  document.startViewTransition(aenderung);
 }
 
 // ---------- Theme ----------
@@ -115,8 +119,7 @@ function wendeStil(name) {
 function setzeStil(name) {
   if (name === aktuellerStil()) return;
   localStorage.setItem(SPEICHER_STIL, name);
-  gleite();
-  wendeStil(name);
+  blendeUeber(() => wendeStil(name));
 }
 
 /** Liste der Themes (neu) bauen – auch nach einem Sprachwechsel */
@@ -157,11 +160,10 @@ function setze(neu) {
   localStorage.setItem(SPEICHER, neu);
   if (neu === alt) return wende(neu);
   if (!wenigerBewegung()) {
-    gleite();
     verschwimme(document.getElementById(alt === 'dunkel' ? 'thema-dunkel' : 'thema-hell'), true);
     verschwimme(document.getElementById(neu === 'dunkel' ? 'thema-dunkel' : 'thema-hell'), false);
   }
-  wende(neu);
+  blendeUeber(() => wende(neu));
 }
 
 export function richteThemaEin() {

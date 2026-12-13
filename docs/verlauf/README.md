@@ -66,6 +66,7 @@ Hinweise zum Wortlaut:
 | 46 | Gleiche Größe in Chrome und Firefox | [46](wortlaut/46-skalierung.md) | [46](zusammenfassung/46-skalierung.md) |
 | 47 | Schriftgrößen-Änderung zurückgenommen | [47](wortlaut/47-zurueck.md) | [47](zusammenfassung/47-zurueck.md) |
 | 48 | Kleine Android-Schrift auch in Chrome | [48](wortlaut/48-schrift-chrome.md) | [48](zusammenfassung/48-schrift-chrome.md) |
+| 49 | Tag/Nacht-Wechsel ohne Ruckeln | [49](wortlaut/49-ueberblenden.md) | [49](zusammenfassung/49-ueberblenden.md) |
 
 **Alles in einem Dokument:** [`../projektverlauf-gesamt.md`](../projektverlauf-gesamt.md) (alle Schritte im Wortlaut mit Screenshots) ·
 **Kurzfassung fürs Journal:** [`../journal-zusammenfassung.md`](../journal-zusammenfassung.md)
