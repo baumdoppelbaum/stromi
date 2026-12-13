@@ -64,6 +64,7 @@ Hinweise zum Wortlaut:
 | 44 | Vollbild auf Android | [44](wortlaut/44-vollbild.md) | [44](zusammenfassung/44-vollbild.md) |
 | 45 | Flüssiger auf Android | [45](wortlaut/45-fluessiger.md) | [45](zusammenfassung/45-fluessiger.md) |
 | 46 | Gleiche Größe in Chrome und Firefox | [46](wortlaut/46-skalierung.md) | [46](zusammenfassung/46-skalierung.md) |
+| 47 | Schriftgrößen-Änderung zurückgenommen | [47](wortlaut/47-zurueck.md) | [47](zusammenfassung/47-zurueck.md) |
 
 **Alles in einem Dokument:** [`../projektverlauf-gesamt.md`](../projektverlauf-gesamt.md) (alle Schritte im Wortlaut mit Screenshots) ·
 **Kurzfassung fürs Journal:** [`../journal-zusammenfassung.md`](../journal-zusammenfassung.md)
