@@ -264,11 +264,14 @@ function starte(behaelter, z, vorher, knopf, ziel) {
   // breite Umschalter laufen weich und langsam (formWeich), Leiste und Hell/Dunkel-Schalter schnell
   const weich = behaelter.classList.contains('umschalter') && !behaelter.classList.contains('thema-umschalter');
   const dauer = weich ? WEICH.dauer : DAUER;
-  const l = { a: vorher, b: ziel, s, weich, ...grenzen(behaelter, s), start: performance.now() };
+  // start wird erst beim ersten echten Bild gesetzt: Baut der Browser gerade eine neue Ansicht auf (kann auf
+  // Handys einige hundert ms dauern), würde der Tropfen sonst mitten in der Bewegung springen.
+  const l = { a: vorher, b: ziel, s, weich, ...grenzen(behaelter, s), start: null };
   z.lauf = l;
   // die Schrift färbt sich erst, wenn der Tropfen ankommt – die Verzögerung steht in style.css
   const schritt = (jetzt) => {
     if (z.lauf !== l) return; // inzwischen neu gestartet
+    if (l.start === null) l.start = jetzt;
     const ms = jetzt - l.start;
     if (ms >= dauer + (weich ? WEICH.bounce : BOUNCE) || !z.svg.isConnected) {
       z.lauf = null;
@@ -278,7 +281,9 @@ function starte(behaelter, z, vorher, knopf, ziel) {
     z.pfad.setAttribute('d', umriss(form(Math.max(0, ms), l), l.b.y + l.b.h / 2, l.s));
     requestAnimationFrame(schritt);
   };
-  schritt(l.start); // erstes Bild sofort zeichnen, damit ein neu gebauter Umschalter nie kurz leer ist
+  // erstes Bild sofort zeichnen, damit ein neu gebauter Umschalter nie kurz leer ist
+  z.pfad.setAttribute('d', umriss(form(0, l), l.b.y + l.b.h / 2, l.s));
+  requestAnimationFrame(schritt);
 }
 
 /** Tropfen hinter den aktiven Knopf setzen – mit Animation, wenn ein anderer Knopf aktiv wurde. */

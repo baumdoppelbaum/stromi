@@ -11,7 +11,6 @@
 
 const $ = (id) => document.getElementById(id);
 const ABSTAND = 12; // Abstand zwischen Fenster und Zahnrad bzw. Bildschirmrand (px)
-const RADIUS = 28; // Eckenradius des Fensters (px)
 
 // Aufgehen und Seitenwechsel: Feder ohne Nachschwingen – schnell los, weich zur Ruhe, kein Wackeln
 const AUF = { dauer: 400, daempfung: 1 };
@@ -73,16 +72,6 @@ function richteAus() {
   return z;
 }
 
-/**
- * Eckenradius für ein Fenster, das um sx/sy verkleinert ist: Die Ecken sollen auf dem Bildschirm
- * immer gleich rund aussehen (28 px) – nur solange das Fenster noch ein kleiner Punkt ist, wird es
- * ein Kreis. Weil die Verkleinerung auch die Ecken verzerrt, wird vorher zurückgerechnet.
- */
-function ecken(w, h, sx, sy) {
-  const r = Math.min(RADIUS, (w * sx) / 2, (h * sy) / 2); // so rund sieht es aus
-  return `${r / sx}px / ${r / sy}px`;
-}
-
 /** Wie stark das Fenster verkleinert sein muss, damit es genau ein Kreis über dem Zahnrad ist */
 function punkt(z) {
   const w = blatt.offsetWidth;
@@ -104,7 +93,9 @@ export function oeffneEinstellungen() {
 
   // Fenster: startet als runder Punkt unter dem Zahnrad und wächst wie eine Feder.
   // Die Höhe läuft der Breite ein kleines Stück voraus – es geht zuerst nach oben auf.
-  const { w, h, sx, sy } = punkt(z);
+  // Nur transform und opacity bewegen: das kann der Grafikchip allein, ohne dass der Browser das Blatt
+  // bei jedem Bild neu zeichnen muss (früher lief auch die Eckenrundung mit – das ruckelte auf Android).
+  const { sx, sy } = punkt(z);
   blatt.animate(
     bilder(AUF.dauer, (ms) => {
       const py = feder(ms, AUF);
@@ -113,7 +104,6 @@ export function oeffneEinstellungen() {
       const ky = mix(sy, 1, py);
       return {
         transform: `scale(${kx}, ${ky})`,
-        borderRadius: ecken(w, h, kx, ky),
         opacity: klemm(ms / 90),
       };
     }),
@@ -138,7 +128,7 @@ export function schliesseEinstellungen() {
     dialog.close();
   };
   if (weniger()) return fertig();
-  const { w, h, sx, sy } = punkt(zahnrad.getBoundingClientRect());
+  const { sx, sy } = punkt(zahnrad.getBoundingClientRect());
   const a = blatt.animate(
     bilder(ZU, (ms) => {
       const u = ms / ZU;
@@ -147,7 +137,6 @@ export function schliesseEinstellungen() {
       const ky = mix(1, sy, e);
       return {
         transform: `scale(${kx}, ${ky})`,
-        borderRadius: ecken(w, h, kx, ky),
         opacity: 1 - klemm((u - 0.6) / 0.4),
       };
     }, 24),

@@ -263,6 +263,20 @@ function zeigeTreffer() {
 // ---------- ⊕ Auswahlfenster mit allen Geräten ----------
 
 function oeffneAuswahl() {
+  fuelleAuswahl();
+  $('dlg-auswahl').showModal();
+  $('dlg-auswahl').scrollTop = 0; // immer oben anfangen
+  $('dlg-auswahl').querySelector('.fenster-kopf').classList.remove('gescrollt');
+}
+
+// Die Liste wird nur neu gebaut, wenn sich Geräte oder Sprache geändert haben – 66 Zeilen jedes Mal neu
+// aufzubauen ließ das Fenster auf Handys beim Öffnen kurz hängen.
+let auswahlStand = '';
+
+function fuelleAuswahl() {
+  const stand = aktuelleSprache() + JSON.stringify(geraeteNachKategorie());
+  if (stand === auswahlStand) return;
+  auswahlStand = stand;
   fuelleGruppiert($('auswahl-liste'), (geraet) => {
     const li = geraeteZeile(geraet, formatWatt(geraet.watt), geraet.kurz);
     li.classList.add('waehlbar');
@@ -274,9 +288,6 @@ function oeffneAuswahl() {
     });
     return li;
   });
-  $('dlg-auswahl').showModal();
-  $('dlg-auswahl').scrollTop = 0; // immer oben anfangen
-  $('dlg-auswahl').querySelector('.fenster-kopf').classList.remove('gescrollt');
 }
 
 // ---------- Berechnen ----------
@@ -727,6 +738,41 @@ function zeigeAnsicht(name) {
   window.scrollTo(0, 0);
 }
 
+// ---------- Vorwärmen ----------
+// Zeigt der Browser eine Ansicht zum ersten Mal, muss er Schrift und Emojis erst vorbereiten. Auf Handys
+// dauerte das bis zu einer halben Sekunde – genau während die Tropfen-Animation lief, deshalb ruckelte es.
+// Darum werden Verlauf, eco Hilfe und Geräteauswahl kurz nach dem Start einmal unsichtbar aufgebaut,
+// jeweils in einer Pause, in der der Browser nichts anderes zu tun hat.
+
+const wennFrei = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 200));
+
+/** Element einmal unsichtbar ausmessen lassen (Layout), danach alles wie vorher */
+function unsichtbarAufbauen(el) {
+  const warVersteckt = el.hidden;
+  el.hidden = false;
+  el.classList.add('vorwaermen');
+  void el.offsetHeight;
+  el.classList.remove('vorwaermen');
+  el.hidden = warVersteckt;
+}
+
+function waermeVor() {
+  const schritte = [
+    () => $('ansicht-verlauf').hidden && (zeigeVerlauf(), unsichtbarAufbauen($('ansicht-verlauf'))),
+    () => $('ansicht-eco').hidden && (zeigeEco(), unsichtbarAufbauen($('ansicht-eco'))),
+    () => !$('dlg-auswahl').open && (fuelleAuswahl(), unsichtbarAufbauen($('dlg-auswahl'))),
+  ];
+  const naechster = () => {
+    const s = schritte.shift();
+    if (!s) return;
+    wennFrei(() => {
+      s();
+      naechster();
+    });
+  };
+  naechster();
+}
+
 // ---------- Einstellungen: Verlauf ----------
 
 function zeigeBeispielKnopf() {
@@ -794,6 +840,7 @@ $('nav-verlauf').addEventListener('click', () => zeigeAnsicht('verlauf'));
 richteThemaEin();
 richteTropfenEin();
 richteInstallierenEin();
+waermeVor();
 $('sprache').addEventListener('change', aendereSprache);
 $('preis').addEventListener('input', aenderePreis);
 $('preis').addEventListener('blur', () => {

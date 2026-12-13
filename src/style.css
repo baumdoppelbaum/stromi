@@ -2034,20 +2034,19 @@ button.einst-titel-knopf {
   }
 }
 
+/* Solange ein Fenster offen ist, wird die Seite dahinter abgedunkelt.
+   Früher war sie zusätzlich unscharf (filter: blur) – das musste der Browser bei jedem Öffnen für die
+   ganze Seite neu zeichnen und ließ Android-Handys ruckeln. Abdunkeln und Einblenden kosten fast nichts. */
 .fenster::backdrop,
 .einst-dialog::backdrop {
-  background: rgb(10 12 20 / 0.3);
+  background: rgb(10 12 20 / 0.45);
+  animation: abdunkeln 0.25s ease;
 }
 
-/* Solange ein Fenster (z. B. eco Hilfe) offen ist, wird die Seite dahinter unscharf */
-.app,
-.unten {
-  transition: filter 0.25s ease;
-}
-
-body:has(dialog[open]) .app,
-body:has(dialog[open]) .unten {
-  filter: blur(12px);
+@keyframes abdunkeln {
+  from {
+    opacity: 0;
+  }
 }
 
 .fenster-kopf {
@@ -2706,4 +2705,14 @@ body:has(dialog[open]) .unten {
   .installieren-hinweis {
     animation: none;
   }
+}
+
+/* Vorwärmen (main.js): einmal unsichtbar aufbauen, damit der erste Wechsel nicht ruckelt */
+.vorwaermen {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 auto auto 0 !important;
+  width: 100% !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
