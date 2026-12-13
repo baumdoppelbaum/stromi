@@ -67,6 +67,7 @@ Hinweise zum Wortlaut:
 | 47 | Schriftgrößen-Änderung zurückgenommen | [47](wortlaut/47-zurueck.md) | [47](zusammenfassung/47-zurueck.md) |
 | 48 | Kleine Android-Schrift auch in Chrome | [48](wortlaut/48-schrift-chrome.md) | [48](zusammenfassung/48-schrift-chrome.md) |
 | 49 | Tag/Nacht-Wechsel ohne Ruckeln | [49](wortlaut/49-ueberblenden.md) | [49](zusammenfassung/49-ueberblenden.md) |
+| 50 | Schritte 41 bis 49 nach main | [50](wortlaut/50-nach-main.md) | [50](zusammenfassung/50-nach-main.md) |
 
 **Alles in einem Dokument:** [`../projektverlauf-gesamt.md`](../projektverlauf-gesamt.md) (alle Schritte im Wortlaut mit Screenshots) ·
 **Kurzfassung fürs Journal:** [`../journal-zusammenfassung.md`](../journal-zusammenfassung.md)

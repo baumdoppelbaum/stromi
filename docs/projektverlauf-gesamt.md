@@ -65,6 +65,7 @@ Hinweise:
 | 47 | [Schriftgrößen-Änderung zurückgenommen](#schritt-47) |
 | 48 | [Kleine Android-Schrift auch in Chrome](#schritt-48) |
 | 49 | [Tag/Nacht-Wechsel ohne Ruckeln](#schritt-49) |
+| 50 | [Schritte 41 bis 49 nach main](#schritt-50) |
 
 
 ---
@@ -3234,3 +3235,28 @@ Eingebaut:
 - Ohne View Transitions (ältere Browser) oder mit „Bewegung reduzieren“ wechseln die Farben sofort.
 
 <img src="screenshots/2026-12-13-v0.36-1-hell-dunkel-ueberblenden.png" width="240">
+
+---
+
+<a id="schritt-50"></a>
+
+## 50 – Schritte 41 bis 49 nach main
+
+Datum: 13.12.2026
+
+---
+
+### Prompt 173
+
+> sieht gut aus, merge das nach main
+
+#### Antwort
+
+`main` hatte keine eigenen neuen Commits, deshalb wurde `weiterentwicklung` ohne Merge-Commit (Fast-Forward) nach `main` übernommen. Damit sind auf der Hauptseite https://baumdoppelbaum.github.io/stromi/ jetzt auch:
+
+- neue Geräte: Lampe, Kühlschrank, Waschmaschine, Trockner (Schritt 41), mit Spartipps in der eco Hilfe (42)
+- Hilfe zum Installieren als App, für alle Browser (43)
+- Vollbild für die installierte App auf Android (44)
+- flüssigere Animationen: Vorwärmen, nur transform/opacity, Abdunkeln statt Unschärfe (45)
+- kleine Android-Schrift wird auch in Chrome beachtet (46 bis 48)
+- Tag/Nacht-Wechsel überblendet statt zu ruckeln (49)
