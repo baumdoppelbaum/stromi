@@ -3,6 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>
+      // Kleine Android-Schrift auch in Chrome beachten:
+      // Firefox verkleinert die Seite selbst, wenn in Android eine kleinere Schrift eingestellt ist.
+      // Chrome meldet den Wert nur (env(preferred-text-scale)), verkleinert aber nicht.
+      // Hier passiert das deshalb über den Viewport, und zwar nur bei kleinerer Schrift
+      // (bei größerer Schrift vergrößert Chrome selbst). Browser ohne diesen Wert liefern 1, dann passiert nichts.
+      (function () {
+        try {
+          var p = document.createElement('div');
+          p.style.cssText = 'position:absolute;visibility:hidden;width:calc(1000px * env(preferred-text-scale, 1))';
+          document.documentElement.appendChild(p);
+          var f = parseFloat(getComputedStyle(p).width) / 1000;
+          p.remove();
+          if (f > 0.5 && f < 0.99) {
+            document.querySelector('meta[name="viewport"]').content =
+              'width=device-width, initial-scale=' + f + ', viewport-fit=cover';
+          }
+        } catch (e) {}
+      })();
+    </script>
     <title>Stromi – Stromverbrauch berechnen</title>
     <meta name="description" content="Berechne, wie viel Strom deine Geräte verbrauchen und was das kostet." />
 
