@@ -215,6 +215,10 @@ export default {
   'kategorie.staubsauger': 'Staubsauger',
   'kategorie.vape': 'Vape laden',
   'kategorie.airfryer': 'Airfryer',
+  'kategorie.lampe': "Lampe",
+  'kategorie.kuehlschrank': "Kühlschrank",
+  'kategorie.waschmaschine': "Waschmaschine",
+  'kategorie.trockner': "Trockner",
   'kategorie.eigene': '⭐ Eigene Geräte',
   'marke.andere': 'andere Marke',
 };

@@ -200,6 +200,10 @@ export default {
   'kategorie.staubsauger': 'Aspirator',
   'kategorie.vape': 'Încărcare vape',
   'kategorie.airfryer': 'Friteuză cu aer',
+  'kategorie.lampe': "Lampă",
+  'kategorie.kuehlschrank': "Frigider",
+  'kategorie.waschmaschine': "Mașină de spălat",
+  'kategorie.trockner': "Uscător de rufe",
   'kategorie.eigene': '⭐ Dispozitivele mele',
   'marke.andere': 'altă marcă',
 };

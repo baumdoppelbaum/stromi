@@ -200,6 +200,10 @@ export default {
   'kategorie.staubsauger': 'Pulveris haurium',
   'kategorie.vape': 'Vaporatorium onerans',
   'kategorie.airfryer': 'Frixorium aerium',
+  'kategorie.lampe': "Lucerna",
+  'kategorie.kuehlschrank': "Frigidarium",
+  'kategorie.waschmaschine': "Machina lavatoria",
+  'kategorie.trockner': "Machina siccatoria",
   'kategorie.eigene': '⭐ Instrumenta mea',
   'marke.andere': 'alia nota',
 };

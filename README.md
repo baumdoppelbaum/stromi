@@ -78,7 +78,7 @@ Annahmen und Rechenwege: [`docs/eco-tipps.md`](docs/eco-tipps.md)
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Aufbau der Seite |
-| `src/geraete.js` | Unsere Geräteliste (7 Kategorien, je 5 Marken), Werte erklärt in [`docs/geraeteliste.md`](docs/geraeteliste.md) |
+| `src/geraete.js` | Unsere Geräteliste (11 Kategorien, je 5 Marken), Werte erklärt in [`docs/geraeteliste.md`](docs/geraeteliste.md) |
 | `src/rechner.js` | Rechenformeln, Verbrauchsstufen und Zahlenformat |
 | `src/tacho.js` | Die bunte Tacho-Anzeige |
 | `src/i18n.js` | Sprache wechseln, Texte holen, iPhone-Sprache erkennen |

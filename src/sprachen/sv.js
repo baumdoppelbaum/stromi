@@ -200,6 +200,10 @@ export default {
   'kategorie.staubsauger': 'Dammsugare',
   'kategorie.vape': 'Laddning av vape',
   'kategorie.airfryer': 'Airfryer',
+  'kategorie.lampe': "Lampa",
+  'kategorie.kuehlschrank': "Kylskåp",
+  'kategorie.waschmaschine': "Tvättmaskin",
+  'kategorie.trockner': "Torktumlare",
   'kategorie.eigene': '⭐ Mina enheter',
   'marke.andere': 'annat märke',
 };

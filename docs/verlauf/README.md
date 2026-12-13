@@ -58,6 +58,7 @@ Hinweise zum Wortlaut:
 | 38 | Wassertropfen für die Umschalter | [38](wortlaut/38-tropfen-umschalter.md) | [38](zusammenfassung/38-tropfen-umschalter.md) |
 | 39 | Themes | [39](wortlaut/39-themes.md) | [39](zusammenfassung/39-themes.md) |
 | 40 | Pinkes Theme „Flamingo“ | [40](wortlaut/40-flamingo-theme.md) | [40](zusammenfassung/40-flamingo-theme.md) |
+| 41 | Neue Geräte: Lampe, Kühlschrank, Waschmaschine, Trockner | [41](wortlaut/41-neue-geraete.md) | [41](zusammenfassung/41-neue-geraete.md) |
 
 **Alles in einem Dokument:** [`../projektverlauf-gesamt.md`](../projektverlauf-gesamt.md) (alle Schritte im Wortlaut mit Screenshots) ·
 **Kurzfassung fürs Journal:** [`../journal-zusammenfassung.md`](../journal-zusammenfassung.md)

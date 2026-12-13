@@ -200,6 +200,10 @@ export default {
   'kategorie.staubsauger': 'مكنسة كهربائية',
   'kategorie.vape': 'شحن السيجارة الإلكترونية',
   'kategorie.airfryer': 'قلاية هوائية',
+  'kategorie.lampe': "مصباح",
+  'kategorie.kuehlschrank': "ثلاجة",
+  'kategorie.waschmaschine': "غسالة",
+  'kategorie.trockner': "مجفف ملابس",
   'kategorie.eigene': '⭐ أجهزتي',
   'marke.andere': 'علامة أخرى',
 };

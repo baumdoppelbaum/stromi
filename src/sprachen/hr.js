@@ -200,6 +200,10 @@ export default {
   'kategorie.staubsauger': 'Usisavač',
   'kategorie.vape': 'Punjenje vejpa',
   'kategorie.airfryer': 'Friteza na vrući zrak',
+  'kategorie.lampe': "Svjetiljka",
+  'kategorie.kuehlschrank': "Hladnjak",
+  'kategorie.waschmaschine': "Perilica rublja",
+  'kategorie.trockner': "Sušilica rublja",
   'kategorie.eigene': '⭐ Moji uređaji',
   'marke.andere': 'druga marka',
 };

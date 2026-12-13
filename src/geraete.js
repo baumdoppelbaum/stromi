@@ -41,6 +41,31 @@ export const KATEGORIEN = [
     icon: '🍟',
     marken: { Philips: 2000, Ninja: 2400, Tefal: 1700, Cosori: 1700, Xiaomi: 1500 },
   },
+  {
+    // LED-Birne E27 mit 806 Lumen (so hell wie eine alte 60-W-Glühbirne)
+    id: 'lampe',
+    icon: '💡',
+    marken: { Philips: 7, Osram: 7, IKEA: 5, Paulmann: 7, 'Müller-Licht': 9 },
+  },
+  {
+    // Kühl-Gefrierkombination: Jahresverbrauch ÷ 8.760 h = mittlere Leistung rund um die Uhr
+    // (der Kompressor läuft nicht ständig, deshalb der Durchschnitt)
+    id: 'kuehlschrank',
+    icon: '🧊',
+    marken: { Bosch: 18, Liebherr: 23, Samsung: 15, AEG: 20, Beko: 19 },
+  },
+  {
+    // Programm Eco 40-60: Strom pro Wäsche ÷ Programmdauer (heizt wenig, läuft dafür lange)
+    id: 'waschmaschine',
+    icon: '🫧',
+    marken: { Bosch: 120, Miele: 130, Samsung: 115, AEG: 105, LG: 130 },
+  },
+  {
+    // Wärmepumpentrockner, Baumwolle schranktrocken, volle Trommel: Strom pro Durchgang ÷ Dauer
+    id: 'trockner',
+    icon: '🌀',
+    marken: { Bosch: 490, Miele: 650, Samsung: 420, AEG: 500, Beko: 500 },
+  },
 ];
 
 /** Macht aus "Russell Hobbs" eine ID wie "russell-hobbs". */

@@ -200,6 +200,10 @@ export default {
   'kategorie.staubsauger': 'Fitroka vovoka',
   'kategorie.vape': 'Famandrihana vape',
   'kategorie.airfryer': 'Air fryer',
+  'kategorie.lampe': "Jiro",
+  'kategorie.kuehlschrank': "Vata fampangatsiahana",
+  'kategorie.waschmaschine': "Milina fanasan-damba",
+  'kategorie.trockner': "Milina fanamainana",
   'kategorie.eigene': '⭐ Ny fitaovako',
   'marke.andere': 'marika hafa',
 };

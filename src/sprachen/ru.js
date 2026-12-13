@@ -200,6 +200,10 @@ export default {
   'kategorie.staubsauger': 'Пылесос',
   'kategorie.vape': 'Зарядка вейпа',
   'kategorie.airfryer': 'Аэрогриль',
+  'kategorie.lampe': "Лампа",
+  'kategorie.kuehlschrank': "Холодильник",
+  'kategorie.waschmaschine': "Стиральная машина",
+  'kategorie.trockner': "Сушильная машина",
   'kategorie.eigene': '⭐ Мои устройства',
   'marke.andere': 'другая марка',
 };

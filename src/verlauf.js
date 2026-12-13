@@ -160,6 +160,10 @@ const LAUFZEIT = {
   staubsauger: [20, 60],
   vape: [30, 60],
   airfryer: [20, 60],
+  lampe: [120, 300],
+  kuehlschrank: [1440, 1440], // läuft den ganzen Tag
+  waschmaschine: [200, 230],
+  trockner: [170, 220],
 };
 
 /** Füllt die letzten 6 Wochen mit Beispielen. Gleicher Zufall bei jedem Laden (feste Startzahl). */

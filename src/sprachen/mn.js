@@ -200,6 +200,10 @@ export default {
   'kategorie.staubsauger': 'Тоос сорогч',
   'kategorie.vape': 'Вейп цэнэглэх',
   'kategorie.airfryer': 'Агаарын шарагч',
+  'kategorie.lampe': "Чийдэн",
+  'kategorie.kuehlschrank': "Хөргөгч",
+  'kategorie.waschmaschine': "Угаалгын машин",
+  'kategorie.trockner': "Хатаагч",
   'kategorie.eigene': '⭐ Миний төхөөрөмжүүд',
   'marke.andere': 'өөр брэнд',
 };

@@ -200,6 +200,10 @@ export default {
   'kategorie.staubsauger': 'Elektrikli süpürge',
   'kategorie.vape': 'Vape şarjı',
   'kategorie.airfryer': 'Airfryer',
+  'kategorie.lampe': "Lamba",
+  'kategorie.kuehlschrank': "Buzdolabı",
+  'kategorie.waschmaschine': "Çamaşır makinesi",
+  'kategorie.trockner': "Kurutma makinesi",
   'kategorie.eigene': '⭐ Cihazlarım',
   'marke.andere': 'diğer marka',
 };

@@ -200,6 +200,10 @@ export default {
   'kategorie.staubsauger': 'Пилосос',
   'kategorie.vape': 'Заряджання вейпа',
   'kategorie.airfryer': 'Аерогриль',
+  'kategorie.lampe': "Лампа",
+  'kategorie.kuehlschrank': "Холодильник",
+  'kategorie.waschmaschine': "Пральна машина",
+  'kategorie.trockner': "Сушильна машина",
   'kategorie.eigene': '⭐ Мої пристрої',
   'marke.andere': 'інша марка',
 };

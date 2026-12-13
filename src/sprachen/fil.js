@@ -200,6 +200,10 @@ export default {
   'kategorie.staubsauger': 'Vacuum cleaner',
   'kategorie.vape': 'Pag-charge ng vape',
   'kategorie.airfryer': 'Air fryer',
+  'kategorie.lampe': "Ilaw",
+  'kategorie.kuehlschrank': "Refrigerator",
+  'kategorie.waschmaschine': "Washing machine",
+  'kategorie.trockner': "Dryer",
   'kategorie.eigene': '⭐ Aking mga device',
   'marke.andere': 'ibang brand',
 };

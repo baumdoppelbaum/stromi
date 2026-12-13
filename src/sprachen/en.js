@@ -200,6 +200,10 @@ export default {
   'kategorie.staubsauger': 'Vacuum cleaner',
   'kategorie.vape': 'Vape charging',
   'kategorie.airfryer': 'Air fryer',
+  'kategorie.lampe': "Lamp",
+  'kategorie.kuehlschrank': "Fridge",
+  'kategorie.waschmaschine': "Washing machine",
+  'kategorie.trockner': "Tumble dryer",
   'kategorie.eigene': '⭐ My devices',
   'marke.andere': 'other brand',
 };

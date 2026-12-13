@@ -200,6 +200,10 @@ export default {
   'kategorie.staubsauger': 'Aspirateur',
   'kategorie.vape': 'Recharge de vape',
   'kategorie.airfryer': 'Friteuse à air',
+  'kategorie.lampe': "Lampe",
+  'kategorie.kuehlschrank': "Réfrigérateur",
+  'kategorie.waschmaschine': "Lave-linge",
+  'kategorie.trockner': "Sèche-linge",
   'kategorie.eigene': '⭐ Mes appareils',
   'marke.andere': 'autre marque',
 };

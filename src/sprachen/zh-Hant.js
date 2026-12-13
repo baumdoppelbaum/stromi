@@ -200,6 +200,10 @@ export default {
   'kategorie.staubsauger': '吸塵器',
   'kategorie.vape': '電子菸充電',
   'kategorie.airfryer': '氣炸鍋',
+  'kategorie.lampe': "燈泡",
+  'kategorie.kuehlschrank': "冰箱",
+  'kategorie.waschmaschine': "洗衣機",
+  'kategorie.trockner': "乾衣機",
   'kategorie.eigene': '⭐ 我的裝置',
   'marke.andere': '其他品牌',
 };
