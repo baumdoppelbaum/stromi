@@ -380,6 +380,15 @@
   box-sizing: border-box;
 }
 
+/* feste Grundgröße: die Schriftgröße aus den Android-Einstellungen
+   (die Chrome mit <meta name="text-scale"> an "medium" weitergibt) wird ignoriert,
+   und kein Browser darf Texte von sich aus vergrößern */
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
