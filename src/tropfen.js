@@ -156,13 +156,72 @@ function formTropfen(t, l) {
   return { xB, hb: hf, rb: r, xm: (xF + xB) / 2, n: hf, xF, hf, rf: r };
 }
 
+/*
+  Die breiten Umschalter (Tag/Woche im Verlauf, Zeitraum in der eco Hilfe) laufen im selben
+  Tempo wie die Leiste unten, aber mit eigener Form (ihre Knöpfe sind viel breiter):
+   - Der Knopf schrumpft zu einem Wassertropfen und wandert dabei schon los.
+   - Unterwegs hat er Tropfenform: vorne rund, hinten spitz, und zieht sich mit dem Tempo
+     etwas in die Länge.
+   - Noch bevor er ankommt, wächst er wieder und breitet sich zum neuen Knopf aus.
+   - Dann wackelt er kurz nach.
+*/
+const WEICH = {
+  dauer: DAUER,   // Schrumpfen, Wandern und Wachsen – so schnell wie die Leiste
+  bounce: BOUNCE, // danach wackelt der Knopf noch nach
+  periode: PERIODE,
+  abkling: ABKLING,
+  staerke: 0.16,
+  groesse: 0.8,   // Tropfen-Durchmesser im Verhältnis zur Knopfhöhe
+  dehnung: 0.15,  // wie stark er sich bei voller Fahrt in die Länge zieht
+  klein: 0.42,    // Anteil der Zeit: hier ist er am kleinsten (dann wächst er wieder)
+  spitze: 1.6,    // wie weit die Spitze hinten nachzieht (im Verhältnis zum Tropfen-Radius)
+  spitzBis: 0.78, // Anteil der Zeit: bis hier ist die Spitze wieder eingezogen
+};
+
+/** Weicher Tropfen von a nach b, t von 0 bis 1 */
+function formWeich(t, l) {
+  const { a, b, s, lo, hi } = l;
+  const A0 = s > 0 ? a.x : -(a.x + a.w);
+  const B0 = s > 0 ? b.x : -(b.x + b.w);
+  const AC = A0 + a.w / 2, BC = B0 + b.w / 2;
+  const R = (Math.min(a.h, b.h) * WEICH.groesse) / 2;
+  // Mitte wandert vom ersten Moment an: sanft los, sanft an
+  const mitte = mix(AC, BC, glatt(0, 1, t));
+  const tempo = 6 * t * (1 - t) / 1.5; // 0 … 1, am schnellsten auf halbem Weg
+  // erst schrumpfen, ab "klein" schon wieder wachsen
+  const k = WEICH.klein;
+  const schrumpf = glatt(0, k, t);
+  const wachs = glatt(k, 1, t);
+  const halbW = t < k ? mix(a.w / 2, R, schrumpf) : mix(R, b.w / 2, wachs);
+  const halbH = t < k ? mix(a.h / 2, R, schrumpf) : mix(R, b.h / 2, wachs);
+  const rRuhe = t < k ? mix(a.r, R, schrumpf) : mix(R, b.r, wachs);
+  // als Tropfen (je kleiner, desto mehr) zieht er sich mit dem Tempo in die Länge
+  const tropfig = 1 - Math.max(t < k ? 1 - schrumpf : wachs, 0);
+  const streck = WEICH.dehnung * tempo * tropfig;
+  const hw = halbW * (1 + streck);
+  const hh = halbH / Math.sqrt(1 + streck);
+  // Tropfenform: vorne ein runder Kopf, hinten läuft er spitz aus und zieht ein Stück nach.
+  // Am stärksten, solange er klein ist und unterwegs; vor dem Ausbreiten ist es wieder weg.
+  const zug = tropfig * Math.sin(Math.PI * klemm(t / WEICH.spitzBis)) ** 1.2;
+  const xF = Math.min(hi, mitte + hw);
+  const xB = Math.max(lo, mitte - hw - R * WEICH.spitze * zug);
+  const r = Math.min(hh, mix(rRuhe, hh, tropfig));
+  const hb = hh * (1 - 0.78 * zug);
+  return {
+    xB, hb, rb: Math.min(r, hb),
+    xm: xF - r, n: hh, // bis hinter den Kopf volle Dicke, dann sanft spitz zulaufend
+    xF, hf: hh, rf: r,
+  };
+}
+
 /** Ganze Form inklusive Bounce; ms = Millisekunden seit dem Start */
 function form(ms, l) {
-  const f = formTropfen(klemm(ms / DAUER), l);
-  const tau = Math.max(0, ms - DAUER * 0.93);
+  const e = l.weich ? WEICH : { dauer: DAUER, periode: PERIODE, abkling: ABKLING, staerke: STAERKE };
+  const f = l.weich ? formWeich(klemm(ms / WEICH.dauer), l) : formTropfen(klemm(ms / DAUER), l);
+  const tau = Math.max(0, ms - e.dauer * 0.93);
   if (tau <= 0) return f;
   // Bounce: aus der Mitte heraus größer, dann kleiner, keine Bewegung zur Seite
-  const k = STAERKE * Math.sin((2 * Math.PI * tau) / PERIODE) * Math.exp(-tau / ABKLING);
+  const k = e.staerke * Math.sin((2 * Math.PI * tau) / e.periode) * Math.exp(-tau / e.abkling);
   const mitte = (f.xF + f.xB) / 2;
   const halb = ((f.xF - f.xB) / 2) * (1 + k);
   const xF = Math.min(mitte + halb, l.hi); // am Rand federt er nur nach innen
@@ -202,15 +261,16 @@ function grenzen(behaelter, s) {
 
 function starte(behaelter, z, vorher, knopf, ziel) {
   const s = ziel.x >= vorher.x ? 1 : -1;
-  const l = { a: vorher, b: ziel, s, ...grenzen(behaelter, s), start: performance.now() };
+  // breite Umschalter laufen weich und langsam (formWeich), Leiste und Hell/Dunkel-Schalter schnell
+  const weich = behaelter.classList.contains('umschalter') && !behaelter.classList.contains('thema-umschalter');
+  const dauer = weich ? WEICH.dauer : DAUER;
+  const l = { a: vorher, b: ziel, s, weich, ...grenzen(behaelter, s), start: performance.now() };
   z.lauf = l;
-  // Schrift färbt sich erst, wenn der Tropfen ankommt
-  for (const k of behaelter.querySelectorAll(':scope > button')) k.style.setProperty('--verz', '0ms');
-  knopf.style.setProperty('--verz', Math.round(DAUER * 0.55) + 'ms');
+  // die Schrift färbt sich erst, wenn der Tropfen ankommt – die Verzögerung steht in style.css
   const schritt = (jetzt) => {
     if (z.lauf !== l) return; // inzwischen neu gestartet
     const ms = jetzt - l.start;
-    if (ms >= DAUER + BOUNCE || !z.svg.isConnected) {
+    if (ms >= dauer + (weich ? WEICH.bounce : BOUNCE) || !z.svg.isConnected) {
       z.lauf = null;
       z.pfad.setAttribute('d', knopfForm(z.letzt));
       return;

@@ -970,15 +970,25 @@ input.ungueltig {
   fill: var(--eco);
 }
 
-/* Hat ein Umschalter seinen Tropfen, malt der Knopf selbst keinen Hintergrund mehr */
-.hat-tropfen > button.aktiv {
+/* Hat ein Umschalter seinen Tropfen, malt der Knopf selbst keinen Hintergrund mehr
+   (.umschalter.hat-tropfen extra, sonst gewinnt die spätere Regel „.umschalter button.aktiv“
+   und der weiße Knopf steht schon am Ziel, bevor der Tropfen ankommt) */
+.hat-tropfen > button.aktiv,
+.umschalter.hat-tropfen > button.aktiv {
   background: transparent;
   box-shadow: none;
 }
 
-/* Die Schrift des neuen Knopfs färbt sich erst, wenn der Tropfen ankommt (--verz setzt tropfen.js) */
+/* Die Schrift des neuen Knopfs färbt sich erst, wenn der Tropfen ankommt; die des alten
+   sofort. Die Verzögerung steht fest hier (nicht erst nach dem Klick gesetzt), sonst färbt
+   sich die Schrift manchmal schon um, bevor der Tropfen losläuft. Etwa die Hälfte der
+   Animation in tropfen.js (380 ms). */
 .hat-tropfen > button {
-  transition: color 0.3s ease var(--verz, 0ms), transform 0.15s ease;
+  transition: color 0.3s ease, transform 0.15s ease;
+}
+
+.hat-tropfen > button.aktiv {
+  transition-delay: 0.21s, 0s;
 }
 
 .leiste .leiste-eco {

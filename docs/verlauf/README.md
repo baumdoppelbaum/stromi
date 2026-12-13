@@ -55,6 +55,7 @@ Hinweise zum Wortlaut:
 | 35 | Laufzeit per Drehrad, Farben wie das Logo | [35](wortlaut/35-laufzeit-per-drehrad.md) | [35](zusammenfassung/35-laufzeit-per-drehrad.md) |
 | 36 | Leiste auf Arabisch repariert | [36](wortlaut/36-arabisch-leiste.md) | [36](zusammenfassung/36-arabisch-leiste.md) |
 | 37 | Geräteliste oben auf der Verbrauch-Seite | [37](wortlaut/37-geraeteliste-oben.md) | [37](zusammenfassung/37-geraeteliste-oben.md) |
+| 38 | Wassertropfen für die Umschalter | [38](wortlaut/38-tropfen-umschalter.md) | [38](zusammenfassung/38-tropfen-umschalter.md) |
 
 **Alles in einem Dokument:** [`../projektverlauf-gesamt.md`](../projektverlauf-gesamt.md) (alle Schritte im Wortlaut mit Screenshots) ·
 **Kurzfassung fürs Journal:** [`../journal-zusammenfassung.md`](../journal-zusammenfassung.md)
