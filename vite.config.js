@@ -41,6 +41,14 @@ export default defineConfig({
           { src: 'icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
           { src: 'icons/monochrome-1024.png', sizes: '1024x1024', type: 'image/png', purpose: 'monochrome' },
         ],
+        // Bilder für den Installations-Dialog (Android zeigt sie wie im App-Store)
+        screenshots: ['verbrauch', 'verlauf', 'eco'].map((name) => ({
+          src: `screenshots/screenshot-${name}.png`,
+          sizes: '780x1688',
+          type: 'image/png',
+          form_factor: 'narrow',
+          label: { verbrauch: 'Verbrauch berechnen', verlauf: 'Verlauf', eco: 'eco Hilfe' }[name],
+        })),
       },
     }),
   ],

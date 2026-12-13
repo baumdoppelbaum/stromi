@@ -41,6 +41,7 @@ import { zeigeEco } from './eco-ansicht.js';
 import { richteTropfenEin } from './tropfen.js';
 import { richteEinstellungenEin } from './einstellungen.js';
 import { richteThemaEin, zeigeThemes } from './thema.js';
+import { richteInstallierenEin } from './installieren.js';
 import { verschoenereAuswahl } from './auswahl.js';
 import { waehleDauer, uhrzeitIn } from './drehrad.js';
 
@@ -792,6 +793,7 @@ $('nav-jetzt').addEventListener('click', () => zeigeAnsicht('jetzt'));
 $('nav-verlauf').addEventListener('click', () => zeigeAnsicht('verlauf'));
 richteThemaEin();
 richteTropfenEin();
+richteInstallierenEin();
 $('sprache').addEventListener('change', aendereSprache);
 $('preis').addEventListener('input', aenderePreis);
 $('preis').addEventListener('blur', () => {

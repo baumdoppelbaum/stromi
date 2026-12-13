@@ -195,6 +195,26 @@
       </form>
     </dialog>
 
+    <!-- Anleitung zum Installieren, passend zum Browser (src/installieren.js) -->
+    <dialog id="dlg-installieren" class="fenster">
+      <div class="fenster-kopf">
+        <h2 data-i18n="installieren.titel"></h2>
+        <button class="fenster-zu" type="button" data-i18n="knopf.schliessen"></button>
+      </div>
+      <p class="installieren-warum" data-i18n="installieren.warum"></p>
+      <button id="installieren-jetzt" class="knopf" type="button" data-i18n="installieren.jetzt" hidden></button>
+      <ol id="installieren-schritte" class="installieren-schritte"></ol>
+      <p class="leise klein" data-i18n="installieren.alt"></p>
+    </dialog>
+
+    <!-- einmaliger Hinweis oben, wenn Stromi auf dem Handy im Browser läuft -->
+    <div id="installieren-hinweis" class="installieren-hinweis" role="status" hidden>
+      <span aria-hidden="true">📲</span>
+      <span class="installieren-hinweis-text" data-i18n="installieren.hinweis"></span>
+      <button id="installieren-zeigen" type="button" data-i18n="installieren.zeigen"></button>
+      <button id="installieren-weg" type="button" data-i18n-label="knopf.schliessen">✕</button>
+    </div>
+
     <dialog id="dlg-rechenweg" class="fenster">
       <div class="fenster-kopf">
         <h2 data-i18n="rechenweg.titel"></h2>
@@ -221,6 +241,11 @@
         <span data-i18n="einstellungen.theme"></span>
         <span class="einst-anzahl theme-name"></span>
         <span class="einst-pfeil" aria-hidden="true">›</span>
+      </button>
+
+      <!-- Als App installieren: nur sichtbar, wenn Stromi im Browser läuft (src/installieren.js) -->
+      <button id="installieren-knopf" class="knopf knopf-zweit installieren-knopf" type="button" hidden>
+        <span aria-hidden="true">📲</span> <span data-i18n="installieren.knopf"></span>
       </button>
 
       <!-- Sprache -->

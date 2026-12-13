@@ -2621,3 +2621,89 @@ body:has(dialog[open]) .unten {
 .thema-umschalter.abgeschaltet {
   opacity: 0.4;
 }
+
+/* ---------- Als App installieren (src/installieren.js) ---------- */
+
+.installieren-knopf {
+  margin-top: 12px;
+}
+
+.installieren-warum {
+  margin: 4px 0 14px;
+  line-height: 1.45;
+}
+
+.installieren-schritte {
+  margin: 16px 0 12px;
+  padding-inline-start: 24px;
+  display: grid;
+  gap: 10px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.installieren-schritte li::marker {
+  color: var(--akzent);
+  font-weight: 800;
+}
+
+/* kleiner Hinweis oben: schwebt über der Seite, bis man ihn wegtippt */
+.installieren-hinweis {
+  position: fixed;
+  z-index: 20;
+  top: calc(env(safe-area-inset-top) + 10px);
+  left: 50%;
+  translate: -50% 0;
+  width: min(528px, calc(100% - 24px));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 20px;
+  background: var(--karte);
+  color: var(--text);
+  box-shadow: var(--schatten), 0 10px 30px -10px rgb(0 0 0 / 0.35);
+  font-size: 15px;
+  animation: hinweis-rein 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.installieren-hinweis-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.installieren-hinweis button {
+  flex: none;
+  min-height: 36px;
+  border: none;
+  border-radius: 99px;
+  padding: 0 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#installieren-zeigen {
+  background: var(--akzent-verlauf);
+  color: var(--akzent-text);
+}
+
+#installieren-weg {
+  width: 36px;
+  padding: 0;
+  background: var(--feld);
+  color: var(--text-leise);
+}
+
+@keyframes hinweis-rein {
+  from {
+    opacity: 0;
+    translate: -50% -16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .installieren-hinweis {
+    animation: none;
+  }
+}
