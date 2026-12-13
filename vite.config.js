@@ -26,7 +26,10 @@ export default defineConfig({
         short_name: IST_HAUPTVERSION ? 'Stromi' : 'Stromi v2',
         description: 'Berechne, wie viel Strom deine Geräte verbrauchen und was das kostet.',
         lang: 'de',
-        display: 'standalone',
+        // Vollbild: ohne Android-Statusleiste (Uhrzeit, Akku). Browser ohne Vollbild nehmen „standalone“,
+        // das iPhone zeigt die Statusleiste immer (dort gilt apple-mobile-web-app-status-bar-style).
+        display: 'fullscreen',
+        display_override: ['fullscreen', 'standalone'],
         id: BASE,
         start_url: BASE,
         scope: BASE,

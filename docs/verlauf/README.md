@@ -61,6 +61,7 @@ Hinweise zum Wortlaut:
 | 41 | Neue Geräte: Lampe, Kühlschrank, Waschmaschine, Trockner | [41](wortlaut/41-neue-geraete.md) | [41](zusammenfassung/41-neue-geraete.md) |
 | 42 | eco Hilfe für die neuen Geräte | [42](wortlaut/42-eco-neue-geraete.md) | [42](zusammenfassung/42-eco-neue-geraete.md) |
 | 43 | Als App installieren, für alle Browser | [43](wortlaut/43-als-app-installieren.md) | [43](zusammenfassung/43-als-app-installieren.md) |
+| 44 | Vollbild auf Android | [44](wortlaut/44-vollbild.md) | [44](zusammenfassung/44-vollbild.md) |
 
 **Alles in einem Dokument:** [`../projektverlauf-gesamt.md`](../projektverlauf-gesamt.md) (alle Schritte im Wortlaut mit Screenshots) ·
 **Kurzfassung fürs Journal:** [`../journal-zusammenfassung.md`](../journal-zusammenfassung.md)
