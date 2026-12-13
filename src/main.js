@@ -830,6 +830,8 @@ document.addEventListener('keydown', (e) => {
 });
 // Listenhöhe neu rechnen, wenn sich Fenster oder Verbrauch-Karte ändern (z. B. Ergebnis-Kacheln erscheinen)
 window.addEventListener('resize', passeListeAn);
+// Kein Zoomen mit zwei Fingern: Safari auf dem iPhone beachtet user-scalable=no (index.html) nicht
+document.addEventListener('gesturestart', (e) => e.preventDefault());
 new ResizeObserver(() => passeListeAn()).observe(document.querySelector('.haupt-karte'));
 $('berechnen').addEventListener('click', berechne);
 $('rechenweg').addEventListener('click', oeffneRechenweg);

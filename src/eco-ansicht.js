@@ -8,7 +8,7 @@ import {
   tippsFuerMich, wochenvergleich, vergleiche, quizFragen,
   auswertung, trend, tageMitDaten, ZEITRAEUME,
 } from './eco.js';
-import { richteWischenEin } from './wischen.js';
+import { richteKarussellEin } from './wischen.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -53,33 +53,8 @@ function echtText(tipp) {
   return t('eco.echt.' + tipp.kategorie, werte);
 }
 
+/** Inhalt einer Seite von „Deine Auswertung“ (ein Zeitraum) */
 function zeigeDeineAuswertung(inhalt, a) {
-  // Hier kann man zwischen den Zeiträumen wischen (siehe richteEcoWischenEin)
-  const bereich = neu('div', 'wisch-bereich');
-  inhalt.append(bereich);
-  inhalt = bereich;
-  inhalt.append(neu('h3', 'abschnitt', t('eco.abschnitt.auswertung')));
-
-  const umschalter = neu('div', 'umschalter');
-  umschalter.setAttribute('role', 'tablist');
-  umschalter.dataset.tropfen = 'eco-zeitraum'; // damit der Tropfen nach dem Neuzeichnen weitergleitet
-  for (const art of ZEITRAEUME) {
-    const b = neu('button', art === gewaehlterZeitraum ? 'aktiv' : '', t('eco.zeitraum.' + art));
-    b.type = 'button';
-    b.setAttribute('role', 'tab');
-    b.setAttribute('aria-selected', art === gewaehlterZeitraum);
-    b.addEventListener('click', () => {
-      gewaehlterZeitraum = art;
-      zeichneEco();
-    });
-    umschalter.append(b);
-  }
-  inhalt.append(umschalter);
-  // alles unter dem Umschalter geht beim Wischen mit dem Finger mit
-  const mit = neu('div', 'wisch-inhalt');
-  inhalt.append(mit);
-  inhalt = mit;
-
   if (tageMitDaten() < 3) {
     inhalt.append(neu('p', 'leise', t('eco.auswertung.zuWenig')));
     return;
@@ -159,35 +134,79 @@ function zeigeTrend(inhalt) {
 
 /** eco Hilfe als eigene Ansicht (über die Leiste unten) neu zeichnen. */
 export function zeigeEco() {
-  richteEcoWischenEin();
   zeichneEco();
 }
 
-/** Einmal: in „Deine Auswertung“ zwischen den Zeiträumen wischen */
-function richteEcoWischenEin() {
-  if (richteEcoWischenEin.fertig) return;
-  richteEcoWischenEin.fertig = true;
-  const flaeche = $('eco-inhalt'); // bleibt, sein Inhalt wird bei jedem Zeichnen neu gebaut
-  richteWischenEin({
-    flaeche,
-    erlaubt: (ziel) => !!ziel.closest('.wisch-bereich'),
-    inhalt: () => flaeche.querySelector('.wisch-bereich .wisch-inhalt'),
-    anzahl: () => ZEITRAEUME.length,
-    index: () => ZEITRAEUME.indexOf(gewaehlterZeitraum),
+// „Deine Auswertung“: Überschrift, Umschalter und darunter die 3 Zeiträume nebeneinander auf
+// einem Streifen zum Wischen. Wird einmal gebaut und bleibt (damit der Tropfen und das Wischen
+// beim Neuzeichnen nicht unterbrochen werden), nur die Inhalte werden neu gezeichnet.
+let auswertungsBereich = null;
+
+function baueAuswertungsBereich() {
+  const bereich = neu('div', 'wisch-bereich');
+  const titel = neu('h3', 'abschnitt');
+  const umschalter = neu('div', 'umschalter');
+  umschalter.setAttribute('role', 'tablist');
+  const fenster = neu('div', 'wisch-fenster');
+  const band = neu('div', 'wisch-streifen');
+  fenster.append(band);
+  ZEITRAEUME.forEach((art, i) => {
+    const b = neu('button');
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.addEventListener('click', () => streifen.gehe(i));
+    umschalter.append(b);
+    band.append(neu('div', 'wisch-seite'));
+  });
+  bereich.append(titel, umschalter, fenster);
+  const streifen = richteKarussellEin({
+    flaeche: bereich,
+    fenster,
+    streifen: band,
     wechsle: (i) => {
       gewaehlterZeitraum = ZEITRAEUME[i];
-      zeichneEco();
+      zeigeGewaehlt();
+      zeichneRest(); // Spartipps und Vergleich gelten für den gewählten Zeitraum
     },
+  });
+  return { bereich, titel, umschalter, band, streifen };
+}
+
+function zeigeGewaehlt() {
+  [...auswertungsBereich.umschalter.querySelectorAll(':scope > button')].forEach((b, i) => {
+    const an = ZEITRAEUME[i] === gewaehlterZeitraum;
+    b.classList.toggle('aktiv', an);
+    b.setAttribute('aria-selected', an);
   });
 }
 
+const auswertungen = {}; // je Zeitraum, beim Zeichnen berechnet
+
 function zeichneEco() {
   const inhalt = $('eco-inhalt');
-  inhalt.replaceChildren();
-  const a = auswertung(gewaehlterZeitraum);
+  auswertungsBereich ??= baueAuswertungsBereich();
+  const { bereich, titel, umschalter, band, streifen } = auswertungsBereich;
+  if (bereich.parentElement !== inhalt) inhalt.replaceChildren(bereich);
 
-  // 1. Deine Auswertung
-  zeigeDeineAuswertung(inhalt, a);
+  // 1. Deine Auswertung: alle drei Zeiträume
+  titel.textContent = t('eco.abschnitt.auswertung');
+  [...umschalter.querySelectorAll(':scope > button')].forEach((b, i) => (b.textContent = t('eco.zeitraum.' + ZEITRAEUME[i])));
+  zeigeGewaehlt();
+  ZEITRAEUME.forEach((art, i) => {
+    auswertungen[art] = auswertung(art);
+    const seite = band.children[i];
+    seite.replaceChildren();
+    zeigeDeineAuswertung(seite, auswertungen[art]);
+  });
+  streifen.setze(ZEITRAEUME.indexOf(gewaehlterZeitraum));
+  zeichneRest();
+}
+
+/** Alles unter „Deine Auswertung“ */
+function zeichneRest() {
+  const inhalt = $('eco-inhalt');
+  while (auswertungsBereich.bereich.nextSibling) auswertungsBereich.bereich.nextSibling.remove();
+  const a = auswertungen[gewaehlterZeitraum];
 
   // 2. Wochenvergleich + Trend
   const w = wochenvergleich();

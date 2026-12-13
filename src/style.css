@@ -394,6 +394,10 @@
   box-sizing: border-box;
 }
 
+html {
+  touch-action: manipulation; /* kein Zoomen per Doppeltipp (Zwei-Finger-Zoom sperrt index.html) */
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -1553,15 +1557,32 @@ input.ungueltig {
 }
 
 /* Wischen zwischen Tag/Woche bzw. den eco-Zeiträumen (wischen.js):
-   senkrecht scrollt weiter der Browser, waagrecht bekommt das Wischen die Bewegung.
-   Was beim Wischen über den Kartenrand hinausgleitet, wird abgeschnitten. */
+   Alle Seiten liegen nebeneinander auf einem Streifen, das Fenster zeigt eine davon.
+   Senkrecht scrollt weiter der Browser, waagrecht bekommt das Wischen die Bewegung. */
 .diagramm-karte,
 .wisch-bereich {
-  touch-action: pan-y pinch-zoom;
+  touch-action: pan-y;
 }
-.diagramm-karte,
-.eco-karte {
-  overflow-x: clip;
+.wisch-fenster {
+  /* bis an den Kartenrand, damit die Seiten erst dort abgeschnitten werden */
+  margin-inline: -20px;
+  overflow: clip;
+  transition: height 0.3s ease;
+}
+.wisch-streifen {
+  display: flex;
+  align-items: flex-start;
+  will-change: transform; /* eigene Grafikebene: beim Wischen wird nur verschoben, nicht neu gemalt */
+}
+.wisch-seite {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding-inline: 20px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wisch-fenster {
+    transition: none;
+  }
 }
 
 .eco-inhalt .abschnitt:first-child {

@@ -2,7 +2,8 @@
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Zoomen ist in der App gesperrt (wie in einer echten App); sonst verrutscht beim Wischen und Tippen die Seite -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <script>
       // Kleine Android-Schrift auch in Chrome beachten:
       // Firefox verkleinert die Seite selbst, wenn in Android eine kleinere Schrift eingestellt ist.
@@ -18,7 +19,7 @@
           p.remove();
           if (f > 0.5 && f < 0.99) {
             document.querySelector('meta[name="viewport"]').content =
-              'width=device-width, initial-scale=' + f + ', viewport-fit=cover';
+              'width=device-width, initial-scale=' + f + ', minimum-scale=' + f + ', maximum-scale=' + f + ', user-scalable=no, viewport-fit=cover';
           }
         } catch (e) {}
       })();
@@ -133,22 +134,10 @@
             <button id="modus-woche" type="button" role="tab" data-i18n="verlauf.woche"></button>
           </div>
 
-          <!-- dieser Teil geht beim Wischen mit dem Finger mit (wischen.js) -->
-          <div class="wisch-inhalt">
-            <div id="diagramm" class="diagramm"></div>
-
-            <!-- angegebener Zeitraum, mit ‹ › zum Blättern -->
-            <div class="zeitraum-zeile">
-              <button id="zeitraum-zurueck" class="pfeil-knopf" type="button" data-i18n-label="verlauf.frueher">‹</button>
-              <span id="zeitraum" class="zeitraum"></span>
-              <button id="zeitraum-vor" class="pfeil-knopf" type="button" data-i18n-label="verlauf.spaeter">›</button>
-            </div>
-            <p id="verlauf-summe" class="verlauf-summe"></p>
-            <p id="verlauf-leer" class="leise klein" data-i18n="verlauf.leer"></p>
-
-            <!-- Bedeutung der Farben -->
-            <h3 class="legende-titel" data-i18n="verlauf.legende"></h3>
-            <ul id="legende" class="legende"></ul>
+          <!-- Tag und Woche liegen nebeneinander auf einem Streifen, zum Wischen (wischen.js).
+               Die beiden Seiten baut verlauf-ansicht.js. -->
+          <div class="wisch-fenster">
+            <div id="verlauf-streifen" class="wisch-streifen"></div>
           </div>
         </section>
 
