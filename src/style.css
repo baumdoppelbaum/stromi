@@ -96,6 +96,285 @@
     box-shadow 0.42s ease !important;
 }
 
+/* ---------- Themes (Einstellungen › Theme, siehe src/thema.js) ----------
+   Ohne data-stil gilt das Stromi-Theme oben (Farben aus dem Logo). Jedes Theme hat eine helle
+   und eine dunkle Fassung; die dunkle gilt wie oben, wenn das iPhone dunkel ist oder man
+   „Dunkel“ gewählt hat. Neon-Nacht ist immer dunkel. Die Tacho-Farben (blau → rot) zeigen
+   die Höhe des Verbrauchs und bleiben deshalb in allen Themes gleich. */
+
+:root[data-stil='ozean'] {
+  --hintergrund: #eaf4fb;
+  --karte: #ffffff;
+  --text: #0b2236;
+  --text-leise: #5f7a90;
+  --linie: #d6e6f2;
+  --feld: #e1eef8;
+  --akzent: #0369a1;
+  --licht-1: #38bdf8;
+  --licht-2: #2563eb;
+  --akzent-text: #ffffff;
+  --knopf-schatten: #2563eb;
+  --kachel: linear-gradient(135deg, #0b3a66, #082743);
+  --kachel-text: #e0f2fe;
+  --leiste-tropfen: #0b3a66;
+  --leiste-text: #7dd3fc;
+  --schatten: 0 1px 2px rgb(11 60 110 / 0.05), 0 12px 32px -12px rgb(11 60 110 / 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-stil='ozean']:not([data-thema='hell']) {
+    --hintergrund: #04101c;
+    --karte: #0a1b2c;
+    --text: #e6f2fb;
+    --text-leise: #7f9bb3;
+    --linie: #16304a;
+    --feld: #10243a;
+    --akzent: #7dd3fc;
+    --licht-1: #38bdf8;
+    --licht-2: #2563eb;
+    --akzent-text: #ffffff;
+    --knopf-schatten: #2563eb;
+    --kachel: linear-gradient(135deg, #0f4c80, #0a3156);
+    --kachel-text: #e0f2fe;
+    --leiste-tropfen: #12507f;
+    --leiste-text: #bae6fd;
+    --schatten: 0 0 0 1px rgb(255 255 255 / 0.06), 0 20px 40px -20px rgb(0 0 0 / 0.7);
+  }
+}
+
+:root[data-stil='ozean'][data-thema='dunkel'] {
+  --hintergrund: #04101c;
+  --karte: #0a1b2c;
+  --text: #e6f2fb;
+  --text-leise: #7f9bb3;
+  --linie: #16304a;
+  --feld: #10243a;
+  --akzent: #7dd3fc;
+  --licht-1: #38bdf8;
+  --licht-2: #2563eb;
+  --akzent-text: #ffffff;
+  --knopf-schatten: #2563eb;
+  --kachel: linear-gradient(135deg, #0f4c80, #0a3156);
+  --kachel-text: #e0f2fe;
+  --leiste-tropfen: #12507f;
+  --leiste-text: #bae6fd;
+  --schatten: 0 0 0 1px rgb(255 255 255 / 0.06), 0 20px 40px -20px rgb(0 0 0 / 0.7);
+}
+
+:root[data-stil='solar'] {
+  --hintergrund: #fbf5ea;
+  --karte: #fffdf8;
+  --text: #2b1a0c;
+  --text-leise: #8a6e55;
+  --linie: #efe0c8;
+  --feld: #f6ead6;
+  --akzent: #c2410c;
+  --licht-1: #fbbf24;
+  --licht-2: #f97316;
+  --akzent-text: #3b1d02;
+  --knopf-schatten: #f97316;
+  --kachel: linear-gradient(135deg, #4a2511, #2b150a);
+  --kachel-text: #fde68a;
+  --leiste-tropfen: #4a2511;
+  --leiste-text: #fbbf24;
+  --schatten: 0 1px 2px rgb(120 70 10 / 0.05), 0 12px 32px -12px rgb(120 70 10 / 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-stil='solar']:not([data-thema='hell']) {
+    --hintergrund: #120a04;
+    --karte: #1e1209;
+    --text: #fbeedc;
+    --text-leise: #b09276;
+    --linie: #33220f;
+    --feld: #2a1a0c;
+    --akzent: #fbbf24;
+    --licht-1: #fbbf24;
+    --licht-2: #f97316;
+    --akzent-text: #3b1d02;
+    --knopf-schatten: #f97316;
+    --kachel: linear-gradient(135deg, #6b3517, #43200c);
+    --kachel-text: #fde68a;
+    --leiste-tropfen: #5a2d12;
+    --leiste-text: #fcd34d;
+    --schatten: 0 0 0 1px rgb(255 255 255 / 0.06), 0 20px 40px -20px rgb(0 0 0 / 0.7);
+  }
+}
+
+:root[data-stil='solar'][data-thema='dunkel'] {
+  --hintergrund: #120a04;
+  --karte: #1e1209;
+  --text: #fbeedc;
+  --text-leise: #b09276;
+  --linie: #33220f;
+  --feld: #2a1a0c;
+  --akzent: #fbbf24;
+  --licht-1: #fbbf24;
+  --licht-2: #f97316;
+  --akzent-text: #3b1d02;
+  --knopf-schatten: #f97316;
+  --kachel: linear-gradient(135deg, #6b3517, #43200c);
+  --kachel-text: #fde68a;
+  --leiste-tropfen: #5a2d12;
+  --leiste-text: #fcd34d;
+  --schatten: 0 0 0 1px rgb(255 255 255 / 0.06), 0 20px 40px -20px rgb(0 0 0 / 0.7);
+}
+
+:root[data-stil='moos'] {
+  --hintergrund: #f1ede4;
+  --karte: #fbf9f4;
+  --text: #23281d;
+  --text-leise: #757a66;
+  --linie: #e2dccb;
+  --feld: #e8e3d5;
+  --akzent: #4d6b35;
+  --licht-1: #5a7a3e;
+  --licht-2: #4d6b35;
+  --akzent-text: #f6f3e8;
+  --knopf-schatten: #4d6b35;
+  --kachel: linear-gradient(135deg, #cf6c42, #b85632);
+  --kachel-text: #fff6ee;
+  --leiste-tropfen: #4d6b35;
+  --leiste-text: #eef3d9;
+  --schatten: 0 1px 2px rgb(60 50 20 / 0.05), 0 12px 32px -12px rgb(60 50 20 / 0.22);
+  --radius: 20px;
+  --zahl-schrift: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-stil='moos']:not([data-thema='hell']) {
+    --hintergrund: #12130e;
+    --karte: #1d1f17;
+    --text: #ece8dc;
+    --text-leise: #9a9a85;
+    --linie: #2e3024;
+    --feld: #26281e;
+    --akzent: #a3c07a;
+    --licht-1: #6f8f4e;
+    --licht-2: #5a7a3e;
+    --akzent-text: #f6f3e8;
+    --knopf-schatten: #5a7a3e;
+    --kachel: linear-gradient(135deg, #b4592f, #96461f);
+    --kachel-text: #fff6ee;
+    --leiste-tropfen: #4d6b35;
+    --leiste-text: #eef3d9;
+    --schatten: 0 0 0 1px rgb(255 255 255 / 0.06), 0 20px 40px -20px rgb(0 0 0 / 0.7);
+  }
+}
+
+:root[data-stil='moos'][data-thema='dunkel'] {
+  --hintergrund: #12130e;
+  --karte: #1d1f17;
+  --text: #ece8dc;
+  --text-leise: #9a9a85;
+  --linie: #2e3024;
+  --feld: #26281e;
+  --akzent: #a3c07a;
+  --licht-1: #6f8f4e;
+  --licht-2: #5a7a3e;
+  --akzent-text: #f6f3e8;
+  --knopf-schatten: #5a7a3e;
+  --kachel: linear-gradient(135deg, #b4592f, #96461f);
+  --kachel-text: #fff6ee;
+  --leiste-tropfen: #4d6b35;
+  --leiste-text: #eef3d9;
+  --schatten: 0 0 0 1px rgb(255 255 255 / 0.06), 0 20px 40px -20px rgb(0 0 0 / 0.7);
+}
+
+:root[data-stil='graphit'] {
+  --hintergrund: #f2f2f2;
+  --karte: #ffffff;
+  --text: #111111;
+  --text-leise: #7d7d7d;
+  --linie: #e4e4e4;
+  --feld: #efefef;
+  --akzent: #111111;
+  --licht-1: #111111;
+  --licht-2: #111111;
+  --akzent-text: #d9ff3f;
+  --knopf-schatten: transparent;
+  --kachel: #111111;
+  --kachel-text: #ffffff;
+  --leiste-tropfen: #111111;
+  --leiste-text: #d9ff3f;
+  --schatten: 0 0 0 1px #e2e2e2;
+  --radius: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-stil='graphit']:not([data-thema='hell']) {
+    --hintergrund: #000000;
+    --karte: #111111;
+    --text: #f5f5f5;
+    --text-leise: #8a8a8a;
+    --linie: #262626;
+    --feld: #1c1c1c;
+    --akzent: #d9ff3f;
+    --licht-1: #d9ff3f;
+    --licht-2: #d9ff3f;
+    --akzent-text: #111111;
+    --knopf-schatten: transparent;
+    --kachel: #1f1f1f;
+    --kachel-text: #ffffff;
+    --leiste-tropfen: #d9ff3f;
+    --leiste-text: #111111;
+    --schatten: 0 0 0 1px #262626;
+  }
+}
+
+:root[data-stil='graphit'][data-thema='dunkel'] {
+  --hintergrund: #000000;
+  --karte: #111111;
+  --text: #f5f5f5;
+  --text-leise: #8a8a8a;
+  --linie: #262626;
+  --feld: #1c1c1c;
+  --akzent: #d9ff3f;
+  --licht-1: #d9ff3f;
+  --licht-2: #d9ff3f;
+  --akzent-text: #111111;
+  --knopf-schatten: transparent;
+  --kachel: #1f1f1f;
+  --kachel-text: #ffffff;
+  --leiste-tropfen: #d9ff3f;
+  --leiste-text: #111111;
+  --schatten: 0 0 0 1px #262626;
+}
+
+/* Neon-Nacht: immer dunkel, Zahlen in Technik-Schrift mit Glühen */
+:root[data-stil='neon'],
+:root[data-stil='neon'][data-thema='hell'],
+:root[data-stil='neon'][data-thema='dunkel'] {
+  --hintergrund: #0b0b1a;
+  --karte: #15152b;
+  --text: #f1f0ff;
+  --text-leise: #8b8ab0;
+  --linie: #262648;
+  --feld: #1f1f3d;
+  --akzent: #22d3ee;
+  --licht-1: #22d3ee;
+  --licht-2: #a855f7;
+  --akzent-text: #0b0b1a;
+  --knopf-schatten: #a855f7;
+  --kachel: linear-gradient(135deg, #2a1650, #161032);
+  --kachel-text: #67e8f9;
+  --leiste-tropfen: #a855f7;
+  --leiste-text: #0b0b1a;
+  --schatten: 0 0 0 1px rgb(255 255 255 / 0.06), 0 20px 40px -20px #000;
+  --zahl-schrift: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+:root[data-stil='neon'] .tacho-wert {
+  text-shadow: 0 0 22px color-mix(in srgb, var(--licht-1) 55%, transparent);
+}
+
+/* Zahlen im Tacho und in den Ergebnis-Kacheln dürfen eine eigene Schrift haben (Moos, Neon) */
+.tacho-wert,
+.ergebnis-kachel {
+  font-family: var(--zahl-schrift, inherit);
+}
+
 
 * {
   box-sizing: border-box;
@@ -2204,4 +2483,141 @@ body:has(dialog[open]) .unten {
 }
 .fenster .fenster-kopf.gescrollt {
   box-shadow: 0 10px 14px -12px rgb(15 18 34 / 0.35);
+}
+
+/* ---------- Einstellungen › Theme ---------- */
+
+/* der Theme-Knopf zeigt den Namen des gewählten Themes statt einer Zahl */
+.einst-theme-knopf .theme-name {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.theme-liste {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.theme-wahl {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 10px 14px 10px 10px;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  background: var(--feld);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-wahl:active {
+  transform: scale(0.98);
+}
+
+.theme-wahl[aria-checked='true'] {
+  border-color: var(--akzent);
+}
+
+/* kleine Vorschau: Hintergrund, Karte mit Kachel und Knopf, Leiste mit Tropfen */
+.theme-bild {
+  flex: none;
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  overflow: hidden;
+}
+
+.theme-bild-karte {
+  position: absolute;
+  inset: 7px 7px 21px;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  padding: 4px;
+}
+
+.theme-bild-kachel {
+  height: 9px;
+  width: 60%;
+  border-radius: 3px;
+}
+
+.theme-bild-knopf {
+  height: 8px;
+  border-radius: 3px;
+}
+
+.theme-bild-leiste {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 6px;
+  height: 10px;
+  border-radius: 99px;
+  padding: 2px;
+}
+
+.theme-bild-leiste > span {
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: 99px;
+}
+
+.theme-text {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+
+.theme-text b {
+  font-size: 17px;
+}
+
+.theme-text small {
+  color: var(--text-leise);
+  font-size: 14px;
+}
+
+/* Haken beim gewählten Theme */
+.theme-haken {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--linie);
+}
+
+.theme-haken {
+  position: relative;
+}
+
+.theme-wahl[aria-checked='true'] .theme-haken {
+  border-color: var(--akzent);
+  background: var(--akzent);
+}
+
+/* der Haken selbst in Kartenfarbe – hebt sich in jedem Theme vom Akzent ab */
+.theme-wahl[aria-checked='true'] .theme-haken::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--karte);
+  --haken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  -webkit-mask: var(--haken) center / 15px no-repeat;
+  mask: var(--haken) center / 15px no-repeat;
+}
+
+/* Neon-Nacht ist immer dunkel: der Hell/Dunkel-Schalter ist dort abgeschaltet */
+.thema-umschalter.abgeschaltet {
+  opacity: 0.4;
 }

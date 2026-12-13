@@ -40,7 +40,7 @@ import { zeigeVerlauf, richteVerlaufEin, verlaufAufAnfang } from './verlauf-ansi
 import { zeigeEco } from './eco-ansicht.js';
 import { richteTropfenEin } from './tropfen.js';
 import { richteEinstellungenEin } from './einstellungen.js';
-import { richteThemaEin } from './thema.js';
+import { richteThemaEin, zeigeThemes } from './thema.js';
 import { verschoenereAuswahl } from './auswahl.js';
 import { waehleDauer, uhrzeitIn } from './drehrad.js';
 
@@ -761,6 +761,7 @@ function zeigeAlles() {
   zeigeBeispielKnopf();
   zeigeVerlauf();
   if (!$('ansicht-eco').hidden) zeigeEco();
+  zeigeThemes();
 }
 
 // ---------- Start ----------

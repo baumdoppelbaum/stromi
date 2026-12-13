@@ -22,11 +22,13 @@
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
     <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-    <!-- Gewähltes Hell/Dunkel sofort setzen, damit nichts aufblitzt -->
+    <!-- Gewähltes Hell/Dunkel und Theme sofort setzen, damit nichts aufblitzt -->
     <script>
       try {
         const thema = localStorage.getItem('stromi-thema');
         if (thema) document.documentElement.dataset.thema = thema;
+        const stil = localStorage.getItem('stromi-stil');
+        if (stil && stil !== 'stromi') document.documentElement.dataset.stil = stil;
       } catch (e) {}
     </script>
   </head>
@@ -214,6 +216,13 @@
           <button id="thema-dunkel" type="button" data-i18n-label="thema.dunkel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
         </div>
       </div>
+      <!-- Theme: Farben der App; gleitet beim Antippen nach oben wie „Geräte“ (Seite 4, src/thema.js) -->
+      <button id="einst-theme-knopf" class="einst-klapp-knopf einst-theme-knopf" type="button" aria-controls="einst-theme">
+        <span data-i18n="einstellungen.theme"></span>
+        <span class="einst-anzahl theme-name"></span>
+        <span class="einst-pfeil" aria-hidden="true">›</span>
+      </button>
+
       <!-- Sprache -->
       <label class="feld">
         <span data-i18n="einstellungen.sprache"></span>
@@ -290,6 +299,24 @@
         <ul id="kategorien-liste" class="liste"></ul>
         <!-- erscheint nur, wenn mitgelieferte Geräte gelöscht wurden -->
         <button id="geraete-zurueckholen" class="knopf knopf-zweit kat-zurueckholen" type="button" hidden></button>
+      </div>
+
+      <!-- Seite 4: Theme -->
+      <div id="einst-theme" class="einst-seite" data-knopf="einst-theme-knopf" hidden>
+        <div id="einst-theme-oben" class="einst-oben">
+          <div class="fenster-kopf">
+            <button class="fenster-zu einst-zurueck" type="button">‹ <span data-i18n="einstellungen.titel"></span></button>
+            <button class="fenster-zu" type="button" data-i18n="knopf.schliessen"></button>
+          </div>
+          <button id="einst-theme-titel" class="einst-klapp-knopf einst-titel-knopf einst-theme-knopf" type="button">
+            <span data-i18n="einstellungen.theme"></span>
+            <span class="einst-anzahl theme-name"></span>
+            <span class="einst-pfeil" aria-hidden="true">›</span>
+          </button>
+        </div>
+        <p class="leise klein" data-i18n="theme.hinweis"></p>
+        <!-- jedes Theme als Knopf mit kleiner Vorschau; gebaut in src/thema.js -->
+        <ul id="theme-liste" class="liste theme-liste" role="radiogroup" data-i18n-label="einstellungen.theme"></ul>
       </div>
       </div>
       <!-- Kopie des Zahnrads genau über dem echten: bleibt scharf und schließt die Einstellungen -->
