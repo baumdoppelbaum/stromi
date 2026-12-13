@@ -1552,6 +1552,18 @@ input.ungueltig {
   color: var(--text);
 }
 
+/* Wischen zwischen Tag/Woche bzw. den eco-Zeiträumen (wischen.js):
+   senkrecht scrollt weiter der Browser, waagrecht bekommt das Wischen die Bewegung.
+   Was beim Wischen über den Kartenrand hinausgleitet, wird abgeschnitten. */
+.diagramm-karte,
+.wisch-bereich {
+  touch-action: pan-y pinch-zoom;
+}
+.diagramm-karte,
+.eco-karte {
+  overflow-x: clip;
+}
+
 .eco-inhalt .abschnitt:first-child {
   margin-top: 4px;
 }

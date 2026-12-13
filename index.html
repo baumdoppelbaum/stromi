@@ -133,20 +133,23 @@
             <button id="modus-woche" type="button" role="tab" data-i18n="verlauf.woche"></button>
           </div>
 
-          <div id="diagramm" class="diagramm"></div>
+          <!-- dieser Teil geht beim Wischen mit dem Finger mit (wischen.js) -->
+          <div class="wisch-inhalt">
+            <div id="diagramm" class="diagramm"></div>
 
-          <!-- angegebener Zeitraum, mit ‹ › zum Blättern -->
-          <div class="zeitraum-zeile">
-            <button id="zeitraum-zurueck" class="pfeil-knopf" type="button" data-i18n-label="verlauf.frueher">‹</button>
-            <span id="zeitraum" class="zeitraum"></span>
-            <button id="zeitraum-vor" class="pfeil-knopf" type="button" data-i18n-label="verlauf.spaeter">›</button>
+            <!-- angegebener Zeitraum, mit ‹ › zum Blättern -->
+            <div class="zeitraum-zeile">
+              <button id="zeitraum-zurueck" class="pfeil-knopf" type="button" data-i18n-label="verlauf.frueher">‹</button>
+              <span id="zeitraum" class="zeitraum"></span>
+              <button id="zeitraum-vor" class="pfeil-knopf" type="button" data-i18n-label="verlauf.spaeter">›</button>
+            </div>
+            <p id="verlauf-summe" class="verlauf-summe"></p>
+            <p id="verlauf-leer" class="leise klein" data-i18n="verlauf.leer"></p>
+
+            <!-- Bedeutung der Farben -->
+            <h3 class="legende-titel" data-i18n="verlauf.legende"></h3>
+            <ul id="legende" class="legende"></ul>
           </div>
-          <p id="verlauf-summe" class="verlauf-summe"></p>
-          <p id="verlauf-leer" class="leise klein" data-i18n="verlauf.leer"></p>
-
-          <!-- Bedeutung der Farben -->
-          <h3 class="legende-titel" data-i18n="verlauf.legende"></h3>
-          <ul id="legende" class="legende"></ul>
         </section>
 
         <!-- Was lief an dem angetippten Tag / in der Woche? -->

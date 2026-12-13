@@ -1,9 +1,10 @@
 // Die Verlauf-Ansicht: Säulendiagramm (Tag/Woche), Zeitraum, Legende und Details.
 
-import { t, locale } from './i18n.js';
+import { t } from './i18n.js';
 import { findeGeraet } from './daten.js';
-import { STUFEN, formatEuro, formatKwh, formatZahl } from './rechner.js';
+import { STUFEN, formatEuro, formatKwh, formatZahl, format } from './rechner.js';
 import { saeulen, eintraegeIm, stufeFuerKwh, grenzen, gibtEsFrueher, loescheEintrag } from './verlauf.js';
+import { richteWischenEin } from './wischen.js';
 
 const zustand = {
   modus: 'tag', // 'tag' oder 'woche'
@@ -20,7 +21,7 @@ function neu(tag, klasse, text) {
   return el;
 }
 
-const datum = (d, optionen) => new Intl.DateTimeFormat(locale(), optionen).format(d);
+const datum = (d, optionen) => format(Intl.DateTimeFormat, optionen).format(d);
 const uhrzeit = (ms) => datum(new Date(ms), { hour: '2-digit', minute: '2-digit' });
 
 /** kWh-Zahl über der Säule: kurz halten, damit sie auch auf dem iPhone passt */
@@ -155,6 +156,16 @@ export function richteVerlaufEin() {
   };
   $('modus-tag').addEventListener('click', () => setzeModus('tag'));
   $('modus-woche').addEventListener('click', () => setzeModus('woche'));
+  // Auf der Diagramm-Karte zwischen Tag und Woche wischen
+  const MODI = ['tag', 'woche'];
+  const karte = document.querySelector('.diagramm-karte');
+  richteWischenEin({
+    flaeche: karte,
+    inhalt: () => karte.querySelector('.wisch-inhalt'),
+    anzahl: () => MODI.length,
+    index: () => MODI.indexOf(zustand.modus),
+    wechsle: (i) => setzeModus(MODI[i]),
+  });
   const blaettere = (schritt) => {
     zustand.versatz = Math.max(0, zustand.versatz + schritt);
     zustand.gewaehlt = null;

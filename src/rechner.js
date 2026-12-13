@@ -38,14 +38,25 @@ export function leseZahl(text) {
 
 // ---- Formatierung für die Anzeige (passend zur Sprache) ----
 
+// Einen Formatierer anzulegen ist teuer (am Handy merklich, wenn eine Liste viele Zahlen und
+// Uhrzeiten zeigt). Deshalb wird jeder nur einmal je Sprache und Einstellung gebaut.
+const formatierer = new Map();
+/** Intl.NumberFormat bzw. Intl.DateTimeFormat für die aktuelle Sprache, wiederverwendet */
+export function format(Art, optionen = {}) {
+  const schluessel = Art.name + locale() + JSON.stringify(optionen);
+  let f = formatierer.get(schluessel);
+  if (!f) formatierer.set(schluessel, (f = new Art(locale(), optionen)));
+  return f;
+}
+
 export function formatEuro(euro) {
-  const format = new Intl.NumberFormat(locale(), { style: 'currency', currency: 'EUR' });
-  if (euro > 0 && euro < 0.01) return '< ' + format.format(0.01);
-  return format.format(euro);
+  const f = format(Intl.NumberFormat, { style: 'currency', currency: 'EUR' });
+  if (euro > 0 && euro < 0.01) return '< ' + f.format(0.01);
+  return f.format(euro);
 }
 
 export function formatZahl(zahl, stellen = 2) {
-  return zahl.toLocaleString(locale(), { maximumFractionDigits: stellen });
+  return format(Intl.NumberFormat, { maximumFractionDigits: stellen }).format(zahl);
 }
 
 export function formatKwh(kwh) {

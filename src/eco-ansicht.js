@@ -1,13 +1,14 @@
 // Das eco-Fenster (Spartipps, Wochenvergleich, Vergleiche) und das Quiz.
 
-import { t, locale } from './i18n.js';
+import { t } from './i18n.js';
 import { daten } from './daten.js';
-import { formatEuro, formatKwh, formatZahl, formatWatt, formatDauer } from './rechner.js';
+import { formatEuro, formatKwh, formatZahl, formatWatt, formatDauer, format } from './rechner.js';
 import { hatBeispieldaten, kalenderwoche } from './verlauf.js';
 import {
   tippsFuerMich, wochenvergleich, vergleiche, quizFragen,
   auswertung, trend, tageMitDaten, ZEITRAEUME,
 } from './eco.js';
+import { richteWischenEin } from './wischen.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -29,9 +30,9 @@ function rund(x) {
 
 let gewaehlterZeitraum = 'vierWochen';
 
-const datumKurz = (ms) => new Date(ms).toLocaleDateString(locale(), { day: 'numeric', month: 'short' });
-const wochentagLang = (i) => new Date(2024, 0, 1 + i).toLocaleDateString(locale(), { weekday: 'long' }); // 1.1.2024 = Montag
-const wochentagDatum = (ms) => new Date(ms).toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'short' });
+const datumKurz = (ms) => format(Intl.DateTimeFormat, { day: 'numeric', month: 'short' }).format(new Date(ms));
+const wochentagLang = (i) => format(Intl.DateTimeFormat, { weekday: 'long' }).format(new Date(2024, 0, 1 + i)); // 1.1.2024 = Montag
+const wochentagDatum = (ms) => format(Intl.DateTimeFormat, { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(ms));
 
 /** Kleiner Balken (0–1) */
 function balken(anteil, klasse = '') {
@@ -53,6 +54,10 @@ function echtText(tipp) {
 }
 
 function zeigeDeineAuswertung(inhalt, a) {
+  // Hier kann man zwischen den Zeiträumen wischen (siehe richteEcoWischenEin)
+  const bereich = neu('div', 'wisch-bereich');
+  inhalt.append(bereich);
+  inhalt = bereich;
   inhalt.append(neu('h3', 'abschnitt', t('eco.abschnitt.auswertung')));
 
   const umschalter = neu('div', 'umschalter');
@@ -70,6 +75,10 @@ function zeigeDeineAuswertung(inhalt, a) {
     umschalter.append(b);
   }
   inhalt.append(umschalter);
+  // alles unter dem Umschalter geht beim Wischen mit dem Finger mit
+  const mit = neu('div', 'wisch-inhalt');
+  inhalt.append(mit);
+  inhalt = mit;
 
   if (tageMitDaten() < 3) {
     inhalt.append(neu('p', 'leise', t('eco.auswertung.zuWenig')));
@@ -150,7 +159,26 @@ function zeigeTrend(inhalt) {
 
 /** eco Hilfe als eigene Ansicht (über die Leiste unten) neu zeichnen. */
 export function zeigeEco() {
+  richteEcoWischenEin();
   zeichneEco();
+}
+
+/** Einmal: in „Deine Auswertung“ zwischen den Zeiträumen wischen */
+function richteEcoWischenEin() {
+  if (richteEcoWischenEin.fertig) return;
+  richteEcoWischenEin.fertig = true;
+  const flaeche = $('eco-inhalt'); // bleibt, sein Inhalt wird bei jedem Zeichnen neu gebaut
+  richteWischenEin({
+    flaeche,
+    erlaubt: (ziel) => !!ziel.closest('.wisch-bereich'),
+    inhalt: () => flaeche.querySelector('.wisch-bereich .wisch-inhalt'),
+    anzahl: () => ZEITRAEUME.length,
+    index: () => ZEITRAEUME.indexOf(gewaehlterZeitraum),
+    wechsle: (i) => {
+      gewaehlterZeitraum = ZEITRAEUME[i];
+      zeichneEco();
+    },
+  });
 }
 
 function zeichneEco() {
