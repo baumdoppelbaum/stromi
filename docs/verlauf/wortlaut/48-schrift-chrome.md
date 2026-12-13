@@ -90,3 +90,8 @@ Chrome vorher und nachher:
 Chrome und Firefox nachher:
 
 <img src="../../screenshots/2026-12-13-v0.35-2-chrome-firefox.png" width="480">
+
+Live auf v2 nachgeprüft:
+
+- **Chrome-Browser:** 484 Pixel, Verkleinerung 0,85, kein seitliches Verrutschen.
+- **Installierte Chrome-App:** Beim ersten Öffnen direkt nach dem Update war die Seite einmal 484 Pixel breit, aber nicht verkleinert, und deshalb rechts abgeschnitten. Nach einem Neustart der App und bei drei weiteren Kaltstarts war alles richtig (484 Pixel, 0,85).
