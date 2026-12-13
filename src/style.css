@@ -281,64 +281,64 @@
   --schatten: 0 0 0 1px rgb(255 255 255 / 0.06), 0 20px 40px -20px rgb(0 0 0 / 0.7);
 }
 
-:root[data-stil='graphit'] {
-  --hintergrund: #f2f2f2;
+:root[data-stil='flamingo'] {
+  --hintergrund: #fdf0f5;
   --karte: #ffffff;
-  --text: #111111;
-  --text-leise: #7d7d7d;
-  --linie: #e4e4e4;
-  --feld: #efefef;
-  --akzent: #111111;
-  --licht-1: #111111;
-  --licht-2: #111111;
-  --akzent-text: #d9ff3f;
-  --knopf-schatten: transparent;
-  --kachel: #111111;
-  --kachel-text: #ffffff;
-  --leiste-tropfen: #111111;
-  --leiste-text: #d9ff3f;
-  --schatten: 0 0 0 1px #e2e2e2;
-  --radius: 16px;
+  --text: #3a0d24;
+  --text-leise: #9a6680;
+  --linie: #f6dbe7;
+  --feld: #fbe4ee;
+  --akzent: #db2777;
+  --licht-1: #f472b6;
+  --licht-2: #db2777;
+  --akzent-text: #ffffff;
+  --knopf-schatten: #db2777;
+  --kachel: linear-gradient(135deg, #831843, #5b0f33);
+  --kachel-text: #fce7f3;
+  --leiste-tropfen: #831843;
+  --leiste-text: #f9a8d4;
+  --schatten: 0 1px 2px rgb(131 24 67 / 0.05), 0 12px 32px -12px rgb(131 24 67 / 0.22);
+  --radius: 26px;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root[data-stil='graphit']:not([data-thema='hell']) {
-    --hintergrund: #000000;
-    --karte: #111111;
-    --text: #f5f5f5;
-    --text-leise: #8a8a8a;
-    --linie: #262626;
-    --feld: #1c1c1c;
-    --akzent: #d9ff3f;
-    --licht-1: #d9ff3f;
-    --licht-2: #d9ff3f;
-    --akzent-text: #111111;
-    --knopf-schatten: transparent;
-    --kachel: #1f1f1f;
-    --kachel-text: #ffffff;
-    --leiste-tropfen: #d9ff3f;
-    --leiste-text: #111111;
-    --schatten: 0 0 0 1px #262626;
+  :root[data-stil='flamingo']:not([data-thema='hell']) {
+    --hintergrund: #14060d;
+    --karte: #22101a;
+    --text: #fde8f1;
+    --text-leise: #c08aa4;
+    --linie: #3a1a2a;
+    --feld: #2e1422;
+    --akzent: #f9a8d4;
+    --licht-1: #f472b6;
+    --licht-2: #db2777;
+    --akzent-text: #ffffff;
+    --knopf-schatten: #db2777;
+    --kachel: linear-gradient(135deg, #9d174d, #6b1035);
+    --kachel-text: #fce7f3;
+    --leiste-tropfen: #9d174d;
+    --leiste-text: #fbcfe8;
+    --schatten: 0 0 0 1px rgb(255 255 255 / 0.06), 0 20px 40px -20px rgb(0 0 0 / 0.7);
   }
 }
 
-:root[data-stil='graphit'][data-thema='dunkel'] {
-  --hintergrund: #000000;
-  --karte: #111111;
-  --text: #f5f5f5;
-  --text-leise: #8a8a8a;
-  --linie: #262626;
-  --feld: #1c1c1c;
-  --akzent: #d9ff3f;
-  --licht-1: #d9ff3f;
-  --licht-2: #d9ff3f;
-  --akzent-text: #111111;
-  --knopf-schatten: transparent;
-  --kachel: #1f1f1f;
-  --kachel-text: #ffffff;
-  --leiste-tropfen: #d9ff3f;
-  --leiste-text: #111111;
-  --schatten: 0 0 0 1px #262626;
+:root[data-stil='flamingo'][data-thema='dunkel'] {
+  --hintergrund: #14060d;
+  --karte: #22101a;
+  --text: #fde8f1;
+  --text-leise: #c08aa4;
+  --linie: #3a1a2a;
+  --feld: #2e1422;
+  --akzent: #f9a8d4;
+  --licht-1: #f472b6;
+  --licht-2: #db2777;
+  --akzent-text: #ffffff;
+  --knopf-schatten: #db2777;
+  --kachel: linear-gradient(135deg, #9d174d, #6b1035);
+  --kachel-text: #fce7f3;
+  --leiste-tropfen: #9d174d;
+  --leiste-text: #fbcfe8;
+  --schatten: 0 0 0 1px rgb(255 255 255 / 0.06), 0 20px 40px -20px rgb(0 0 0 / 0.7);
 }
 
 /* Neon-Nacht: immer dunkel, Zahlen in Technik-Schrift mit Glühen */

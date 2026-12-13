@@ -57,6 +57,7 @@ Hinweise zum Wortlaut:
 | 37 | Geräteliste oben auf der Verbrauch-Seite | [37](wortlaut/37-geraeteliste-oben.md) | [37](zusammenfassung/37-geraeteliste-oben.md) |
 | 38 | Wassertropfen für die Umschalter | [38](wortlaut/38-tropfen-umschalter.md) | [38](zusammenfassung/38-tropfen-umschalter.md) |
 | 39 | Themes | [39](wortlaut/39-themes.md) | [39](zusammenfassung/39-themes.md) |
+| 40 | Pinkes Theme „Flamingo“ | [40](wortlaut/40-flamingo-theme.md) | [40](zusammenfassung/40-flamingo-theme.md) |
 
 **Alles in einem Dokument:** [`../projektverlauf-gesamt.md`](../projektverlauf-gesamt.md) (alle Schritte im Wortlaut mit Screenshots) ·
 **Kurzfassung fürs Journal:** [`../journal-zusammenfassung.md`](../journal-zusammenfassung.md)

@@ -25,7 +25,7 @@ const STILE = [
   { name: 'solar', farben: ['#fbf5ea', '#fffdf8', '#fbbf24', '#f97316', '#4a2511', '#fde68a'] },
   { name: 'neon', farben: ['#0b0b1a', '#15152b', '#22d3ee', '#a855f7', '#2a1650', '#67e8f9'] },
   { name: 'moos', farben: ['#f1ede4', '#fbf9f4', '#5a7a3e', '#4d6b35', '#c8643b', '#eef3d9'] },
-  { name: 'graphit', farben: ['#f2f2f2', '#ffffff', '#111111', '#111111', '#111111', '#d9ff3f'] },
+  { name: 'flamingo', farben: ['#fdf0f5', '#ffffff', '#f472b6', '#db2777', '#831843', '#f9a8d4'] },
 ];
 const THEMA_DAUER = 420; // so lange gleiten die Farben der Seite mit (ms)
 
