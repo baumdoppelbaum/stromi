@@ -87,6 +87,8 @@ async function fuegeGeraetHinzu(geraet) {
   daten.aktiv.push({ uid: neueId(), id: geraet.id, minuten });
   speichere();
   wurdeGeaendert();
+  // neues Gerät steht unten in der Liste – dorthin scrollen (jetzt und wieder nach dem Zuklappen)
+  zeigeNeuestesGeraet();
   return true;
 }
 
@@ -161,11 +163,59 @@ function zeigeGeraeteKnopf(laufend = laufendeGeraete()) {
     .slice(0, 4)
     .map(({ geraet }) => geraet.icon)
     .join('');
+  // Mit Geräten steht die Liste immer unter dem Knopf (in der Kachel); ohne Geräte gibt es nur den Knopf
+  $('geraete-klappe').hidden = anzahl === 0;
+  $('geraete').classList.toggle('mit-liste', anzahl > 0);
   if (anzahl === 0) klappeGeraete(false);
+  passeListeAn();
 }
 
+/*
+  Höhe der Geräteliste in der Kachel:
+  Die Liste wächst mit jedem Gerät und schiebt den Tacho nach unten – aber nur so weit,
+  dass die Verbrauch-Karte noch über der Leiste unten bleibt. Danach scrollt die Liste.
+  Mindestens ca. 1½ Geräte bleiben sichtbar; reicht selbst das nicht (kleines Handy, Querformat), scrollt die Seite.
+*/
+const ABSTAND_ZUR_LEISTE = 12;
+const MIN_LISTE = 110; // ca. 1½ Geräte – man sieht, dass es weitergeht
+
+function passeListeAn() {
+  const klappe = $('geraete-klappe');
+  if (klappe.hidden || $('geraete').classList.contains('gross')) return;
+  const ansicht = $('ansicht-echtzeit');
+  if (ansicht.hidden) return;
+  klappe.style.maxHeight = '';
+  const natuerlich = klappe.offsetHeight;
+  const karteUnten = document.querySelector('.haupt-karte').getBoundingClientRect().bottom + window.scrollY;
+  const grenze = document.querySelector('.leiste').getBoundingClientRect().top + window.scrollY - ABSTAND_ZUR_LEISTE;
+  // auch die Seite selbst soll dabei nicht scrollbar werden
+  const zuViel = Math.max(karteUnten - grenze, document.documentElement.scrollHeight - window.innerHeight);
+  if (zuViel > 0) klappe.style.maxHeight = Math.max(natuerlich - zuViel, Math.min(MIN_LISTE, natuerlich)) + 'px';
+}
+
+function zeigeNeuestesGeraet() {
+  const klappe = $('geraete-klappe');
+  klappe.scrollTop = klappe.scrollHeight;
+  neuesGeraetZeigen = $('geraete').classList.contains('gross');
+}
+let neuesGeraetZeigen = false;
+
+/** Antippen von „Geräte“: Liste wird groß und liegt über dem Tacho (der Tacho bleibt, wo er ist) */
 function klappeGeraete(auf) {
-  $('geraete-klappe').hidden = !auf;
+  const geraete = $('geraete');
+  if (auf === geraete.classList.contains('gross')) return;
+  if (auf) {
+    // Platz der kleinen Liste freihalten, damit darunter nichts springt
+    geraete.style.height = geraete.offsetHeight + 'px';
+    geraete.style.setProperty('--knopf-hoehe', $('geraete-knopf').offsetHeight + 'px');
+    geraete.classList.add('gross');
+    $('geraete-klappe').style.maxHeight = ''; // groß gilt die Höhe aus dem CSS
+  } else {
+    geraete.classList.remove('gross');
+    geraete.style.height = '';
+    passeListeAn();
+    if (neuesGeraetZeigen) zeigeNeuestesGeraet();
+  }
   $('geraete-knopf').setAttribute('aria-expanded', String(auf));
   $('geraete-knopf').classList.toggle('offen', auf);
 }
@@ -175,7 +225,7 @@ function drueckeGeraeteKnopf() {
     oeffneAuswahl();
     return;
   }
-  klappeGeraete($('geraete-klappe').hidden);
+  klappeGeraete(!$('geraete').classList.contains('gross'));
 }
 
 // ---------- Suche ----------
@@ -724,12 +774,15 @@ $('geraete-knopf').addEventListener('click', drueckeGeraeteKnopf);
 // Aufgeklappte Liste schließt bei Tippen daneben oder mit Escape.
 // pointerdown statt click: beim Entfernen eines Geräts ist dessen ✕ danach schon nicht mehr im Dokument.
 document.addEventListener('pointerdown', (e) => {
-  if ($('geraete-klappe').hidden || e.target.closest('.geraete') || e.target.closest('dialog')) return;
+  if (!$('geraete').classList.contains('gross') || e.target.closest('.geraete') || e.target.closest('dialog')) return;
   klappeGeraete(false);
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !$('geraete-klappe').hidden) klappeGeraete(false);
+  if (e.key === 'Escape' && $('geraete').classList.contains('gross')) klappeGeraete(false);
 });
+// Listenhöhe neu rechnen, wenn sich Fenster oder Verbrauch-Karte ändern (z. B. Ergebnis-Kacheln erscheinen)
+window.addEventListener('resize', passeListeAn);
+new ResizeObserver(() => passeListeAn()).observe(document.querySelector('.haupt-karte'));
 $('berechnen').addEventListener('click', berechne);
 $('rechenweg').addEventListener('click', oeffneRechenweg);
 richteEinstellungenEin();

@@ -44,9 +44,11 @@
           <ul id="treffer" class="treffer" role="listbox" hidden></ul>
         </div>
 
-        <!-- Laufende Geräte: ein breiter Knopf.
-             Ohne Geräte: "＋ Gerät hinzufügen". Mit Geräten: "⌄ 3 Geräte ausgewählt" – klappt die Liste auf. -->
-        <div class="geraete">
+        <!-- Laufende Geräte: ein breiter Knopf, darunter die Liste.
+             Ohne Geräte: nur "＋ Gerät hinzufügen".
+             Mit Geräten: "⌄ 3 Geräte ausgewählt", darunter die Geräte untereinander (wächst bis kurz über die Leiste, dann scrollbar).
+             Antippen des Knopfs macht die Liste groß – sie liegt dann über dem Tacho. -->
+        <div id="geraete" class="geraete">
           <button id="geraete-knopf" class="geraete-knopf" type="button" aria-expanded="false" aria-controls="geraete-klappe">
             <span class="geraete-knopf-zeichen" aria-hidden="true">
               <svg class="zeichen-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>

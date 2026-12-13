@@ -128,6 +128,16 @@ body {
     calc(env(safe-area-inset-bottom) + 96px) calc(env(safe-area-inset-left) + 16px);
 }
 
+/* Verbrauch-Seite: die Karte darf bis 12 px über die Leiste reichen
+   (Leiste: 16 px Abstand + 58 px hoch = 74 px, dazu 12 px Luft) */
+.app:has(#ansicht-echtzeit:not([hidden])) {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 86px);
+}
+
+.app:has(#ansicht-echtzeit:not([hidden])) .haupt-karte {
+  margin-bottom: 0;
+}
+
 button {
   font: inherit;
   color: inherit;
@@ -304,17 +314,36 @@ button {
   border-radius: 20px 20px 8px 8px;
 }
 
-/* Die aufgeklappte Liste liegt ÜBER dem Inhalt darunter – nichts verschiebt sich */
+/* Mit Geräten: Knopf und Liste bilden zusammen eine Kachel.
+   Die Liste steht im Fluss und schiebt den Tacho nach unten; ihre Höhe begrenzt main.js (passeListeAn). */
+.geraete.mit-liste .geraete-knopf {
+  border-radius: 20px 20px 8px 8px;
+}
+
 .geraete-klappe {
+  margin-top: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 16px 12px;
+  border-radius: 8px 8px 22px 22px;
+  background: var(--karte);
+  box-shadow: var(--schatten);
+}
+
+/* Überschrift „Laufende Geräte“ und „＋ Gerät hinzufügen“ nur in der großen Liste (nach Antippen von „Geräte“) */
+.geraete:not(.gross) .geraete-klappe h2,
+.geraete:not(.gross) .klappe-plus {
+  display: none;
+}
+
+/* Groß (nach Antippen von „Geräte“): die Liste liegt ÜBER dem Tacho – darunter verschiebt sich nichts */
+.geraete.gross .geraete-klappe {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(var(--knopf-hoehe, 52px) + 6px);
   left: 0;
   right: 0;
   max-height: min(60vh, 460px);
-  overflow-y: auto;
-  padding: 14px 16px 16px;
-  border-radius: 8px 8px 22px 22px;
-  background: var(--karte);
+  padding-top: 14px;
   box-shadow: 0 24px 60px -12px rgb(15 18 34 / 0.35), 0 0 0 1px color-mix(in srgb, var(--text) 6%, transparent);
   animation: aufklappen 0.2s ease both;
   transform-origin: top;
@@ -1545,6 +1574,11 @@ input.ungueltig {
   /* Tacho so groß, wie die Höhe es hergibt (der Rest der Seite braucht ca. 645 px) */
   .tacho {
     --tacho-breite: clamp(170px, calc((100svh - 590px) * 1.2), 600px);
+  }
+
+  /* Mit Geräteliste oben: Tacho etwas kleiner, damit die Liste Platz hat */
+  .echtzeit:has(.geraete.mit-liste) .tacho {
+    --tacho-breite: clamp(170px, calc((100svh - 680px) * 1.2), 600px);
   }
 
   .tacho-karte {
