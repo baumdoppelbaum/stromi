@@ -12,6 +12,13 @@ const MINUTE = 60000;
 const HERDPLATTE_W = 1500;
 const BACKOFEN_W = 3000;
 const LADEGERAET_STANDBY_W = 0.3;
+const WAESCHE_60_KWH = 1.0; // normale 60-°C-Wäsche (vorsichtige Schätzung, siehe docs/eco-tipps.md)
+const ECO_WAESCHE_MIN = 220; // so lange läuft Eco 40-60 ungefähr (3:40 h)
+const TROCKNER_MIN = 180; // ein Trocknerdurchgang (3 h)
+const KUEHL_2_GRAD = 0.12; // 7 °C statt 5 °C: je Grad ca. 6 % weniger Strom
+const JAHR_MIN = 365 * 24 * 60;
+/** Strom, den deine Waschmaschine pro Eco-Wäsche braucht, verglichen mit einer 60-°C-Wäsche */
+const ecoErsparnis = (watt) => Math.max(0, WAESCHE_60_KWH - berechneKwh(watt, ECO_WAESCHE_MIN));
 
 export const TIPPS = {
   // Halb so viel Wasser = halb so lange kochen: 4× am Tag je 1,5 min weniger
@@ -28,6 +35,14 @@ export const TIPPS = {
   vape: (watt) => berechneKwh(watt, 60) * 365,
   // Airfryer (20 min) statt Backofen (30 min mit Vorheizen), 3× pro Woche
   airfryer: (watt) => (berechneKwh(BACKOFEN_W, 30) - berechneKwh(watt, 20)) * 3 * 52,
+  // Licht aus beim Rausgehen: 2 h weniger am Tag
+  lampe: (watt) => berechneKwh(watt, 120) * 365,
+  // 7 °C statt 5 °C (läuft rund um die Uhr)
+  kuehlschrank: (watt) => berechneKwh(watt, JAHR_MIN) * KUEHL_2_GRAD,
+  // Eco 40-60 statt normal 60 °C, 3× pro Woche
+  waschmaschine: (watt) => ecoErsparnis(watt) * 3 * 52,
+  // 1× pro Woche Leine statt Trockner
+  trockner: (watt) => berechneKwh(watt, TROCKNER_MIN) * 52,
 };
 
 export const KATEGORIEN_REIHENFOLGE = Object.keys(TIPPS);
@@ -74,6 +89,20 @@ export const TIPPS_ECHT = {
     kwh: (berechneKwh(BACKOFEN_W, 30) - berechneKwh(w, 20)) * n.malProWoche * 52,
     werte: { mal: n.malProWoche },
   }),
+  // Halb so lange Licht, höchstens 2 h weniger am Tag
+  lampe: (w, n) => {
+    const weniger = rundeMin(Math.min(120, n.minProTag / 2));
+    if (weniger < 1) return null;
+    return { kwh: berechneKwh(w, weniger) * 365, werte: { dauer: n.minProTag, weniger } };
+  },
+  // Jede Wäsche mit Eco 40-60 statt 60 °C – das sparst du schon
+  waschmaschine: (w, n) => ({ kwh: ecoErsparnis(w) * n.malProWoche * 52, werte: { mal: n.malProWoche } }),
+  // Die Hälfte der Trocknerzeit auf die Leine
+  trockner: (w, n) => {
+    const weniger = rundeMin(n.minProWoche / 2);
+    if (weniger < 1) return null;
+    return { kwh: berechneKwh(w, weniger) * 52, werte: { dauer: n.minProWoche, weniger } };
+  },
 };
 
 /**

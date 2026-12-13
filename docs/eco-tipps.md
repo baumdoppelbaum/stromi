@@ -16,9 +16,13 @@ Grundformel wie überall in Stromi: `kWh = Watt × Minuten ÷ 60 ÷ 1000`, `€ 
 | 🧹 Staubsauger | Beutel/Filter wechseln → schneller fertig | 10 min weniger pro Woche | Miele 890 W: 890 × 10 ÷ 60 ÷ 1000 × 52 = **7,71 kWh = 2,93 €/Jahr** |
 | 💨 Vape | nicht ewig am Ladekabel lassen (und am besten gar nicht dampfen) | 1 Stunde weniger laden pro Tag | Elf Bar 5 W: 5 × 60 ÷ 60 ÷ 1000 × 365 = **1,83 kWh = 0,69 €/Jahr** |
 | 🍟 Airfryer | Airfryer statt Backofen für kleine Portionen | 3× pro Woche 20 min Airfryer statt 30 min Backofen (3.000 W, mit Vorheizen) | Ninja 2.400 W: (3.000 × 30 − 2.400 × 20) ÷ 60 ÷ 1000 × 156 = **109,2 kWh = 41,50 €/Jahr** |
+| 💡 Lampe (ab v0.30) | Licht aus, wenn man den Raum verlässt | 2 Stunden weniger Licht pro Tag | andere Marke 7 W: 7 × 120 ÷ 60 ÷ 1000 × 365 = **5,11 kWh = 1,94 €/Jahr** |
+| 🧊 Kühlschrank (ab v0.30) | 7 °C statt 5 °C, Tür nicht lange offen, nichts Warmes hinein | jedes Grad kälter ca. 6 % mehr Strom → 2 Grad wärmer = 12 % weniger | andere Marke 19 W: 19 × 8.760 ÷ 1000 × 0,12 = **19,97 kWh = 7,59 €/Jahr** |
+| 🫧 Waschmaschine (ab v0.30) | Programm Eco 40-60 nehmen | 3× pro Woche Eco 40-60 (W × 3:40 h) statt normal 60 °C (ca. 1 kWh) | andere Marke 120 W: (1 − 120 × 220 ÷ 60 ÷ 1000) × 156 = **87,36 kWh = 33,20 €/Jahr** |
+| 🌀 Trockner (ab v0.30) | bei gutem Wetter auf die Leine, vorher hoch schleudern | 1× pro Woche Leine statt 3 h Trockner | andere Marke 512 W: 512 × 180 ÷ 60 ÷ 1000 × 52 = **79,87 kWh = 30,35 €/Jahr** |
 
 **Welche Tipps erscheinen?** Die zu den Geräten, die gerade laufen oder im gewählten Zeitraum im Verlauf
-vorkommen. Pro Kategorie zählt das Gerät mit der höchsten Leistung. Gibt es keine, erscheinen alle 7 Tipps mit
+vorkommen. Pro Kategorie zählt das Gerät mit der höchsten Leistung. Gibt es keine, erscheinen alle 11 Tipps mit
 „andere Marke“ (Durchschnitt). Die Tipps sind nach der größten Einsparung sortiert.
 
 ### Mit deiner echten Nutzung (ab v0.7)
@@ -35,6 +39,15 @@ der festen Annahme oben. `mal pro Woche = Anzahl ÷ Tage × 7`, `Minuten pro Tag
 | 💨 Vape | halb so lange, höchstens 1 h weniger am Tag: W × weniger × 365 | 12 W, 24 min/Tag → 12 min: **0,876 kWh** |
 | 🍟 Airfryer | was du schon sparst: (3.000 W × 30 min − W × 20 min) × mal/Woche × 52 | 2.400 W, 4,25×/Woche: 0,7 kWh × 4,25 × 52 = **154,7 kWh** |
 | 📱 Handy | bleibt bei der festen Annahme (Standby hängt nicht von der Ladezeit ab) | |
+| 💡 Lampe | halb so lange, höchstens 2 h weniger am Tag: W × weniger × 365 | 9 W, 42 min/Tag → 21 min: **1,15 kWh** |
+| 🫧 Waschmaschine | was du schon sparst: (1 kWh − W × 220 min) × mal/Woche × 52 | 130 W, 2,8×/Woche: 0,52 kWh × 2,8 × 52 = **74,8 kWh** |
+| 🌀 Trockner | die Hälfte der Trocknerzeit auf die Leine: W × (Minuten pro Woche ÷ 2) × 52 | 650 W, 10 h/Woche → 5 h: **168,4 kWh** |
+| 🧊 Kühlschrank | bleibt bei der festen Annahme (läuft sowieso rund um die Uhr) | |
+
+**Quellen zu den neuen Tipps (ab v0.30)**
+- Kühlschrank: 7 °C reichen, jedes Grad kälter braucht ca. 6 % mehr Strom ([Verbraucherzentrale](https://www.verbraucherzentrale.de/wissen/umwelt-haushalt/wohnen/kuehlen-und-gefrieren-10573), [oesterreich.gv.at](https://www.oesterreich.gv.at/themen/umwelt_und_klima/energie_und_ressourcen_sparen/2/Seite.2430120.html)).
+- Waschmaschine: Ein Schnellprogramm bei 40 °C braucht ca. 0,64 kWh, Eco 40-60 ca. 0,3 kWh weniger ([Öko-Test](https://www.oekotest.de/freizeit-technik/Eco-Programm-der-Waschmaschine-Ist-das-wirklich-sparsamer_11505_1.html)). 60 °C braucht deutlich mehr als 40 °C ([Öko-Test](https://www.oekotest.de/bauen-wohnen/Waschmaschine-Diese-Tipps-sparen-Wasser-und-Strom_12928_1.html)). Daraus die vorsichtige Schätzung **ca. 1 kWh** für eine normale 60-°C-Wäsche.
+- Trockner und Waschmaschine: Watt-Werte und Laufzeiten aus der [Geräteliste](geraeteliste.md).
 
 ## Deine Auswertung (ab v0.7)
 
