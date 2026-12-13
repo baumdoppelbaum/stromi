@@ -30,8 +30,8 @@ export default defineConfig({
         id: BASE,
         start_url: BASE,
         scope: BASE,
-        background_color: '#f2f2f7',
-        theme_color: '#ff9f0a',
+        background_color: '#f1f6f5',
+        theme_color: '#0b3b37', // dunkles Türkis aus dem Logo
         // any = normales Symbol, maskable = für runde/adaptive Android-Symbole (Logo im sicheren Bereich),
         // monochrome = einfarbige Form für Androids „Themed Icons“
         icons: [

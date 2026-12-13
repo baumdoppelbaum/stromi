@@ -25,7 +25,6 @@ import {
 import {
   berechneKwh,
   berechneKosten,
-  minutenBis,
   stufeFuer,
   stufeText,
   leseZahl,
@@ -43,6 +42,7 @@ import { richteTropfenEin } from './tropfen.js';
 import { richteEinstellungenEin } from './einstellungen.js';
 import { richteThemaEin } from './thema.js';
 import { verschoenereAuswahl } from './auswahl.js';
+import { waehleDauer, uhrzeitIn } from './drehrad.js';
 
 let ergebnis = null; // Ergebnis der letzten Berechnung (oder null)
 
@@ -80,8 +80,24 @@ function fuelleGruppiert(liste, baueZeile) {
 
 // ---------- Laufende Geräte ----------
 
-function fuegeGeraetHinzu(geraet) {
-  daten.aktiv.push({ uid: neueId(), id: geraet.id });
+/** Fragt mit dem Drehrad, wie lange das Gerät läuft, und nimmt es dann in die laufenden Geräte auf. */
+async function fuegeGeraetHinzu(geraet) {
+  const minuten = await waehleDauer(geraet);
+  if (!minuten) return false;
+  daten.aktiv.push({ uid: neueId(), id: geraet.id, minuten });
+  speichere();
+  wurdeGeaendert();
+  return true;
+}
+
+/** Laufzeit eines schon gewählten Geräts ändern */
+async function aendereDauer(uid) {
+  const eintrag = daten.aktiv.find((a) => a.uid === uid);
+  const geraet = eintrag && findeGeraet(eintrag.id);
+  if (!geraet) return;
+  const minuten = await waehleDauer(geraet, { start: eintrag.minuten, knopf: t('dauer.uebernehmen') });
+  if (!minuten || minuten === eintrag.minuten) return;
+  eintrag.minuten = minuten;
   speichere();
   wurdeGeaendert();
 }
@@ -95,7 +111,7 @@ function entferneGeraet(uid) {
 /** Laufende Geräte mit aktuellen Daten (Name in der gewählten Sprache, angepasste Watt). */
 function laufendeGeraete() {
   return daten.aktiv
-    .map((a) => ({ uid: a.uid, geraet: findeGeraet(a.id) }))
+    .map((a) => ({ uid: a.uid, minuten: a.minuten, geraet: findeGeraet(a.id) }))
     .filter((a) => a.geraet);
 }
 
@@ -103,8 +119,15 @@ function zeigeAktiveGeraete() {
   const liste = $('aktiv');
   liste.replaceChildren();
   const laufend = laufendeGeraete();
-  for (const { uid, geraet } of laufend) {
-    const li = geraeteZeile(geraet);
+  for (const { uid, minuten, geraet } of laufend) {
+    // Unterzeile: Watt · Laufzeit · bis wann. Antippen öffnet das Drehrad zum Ändern.
+    const li = geraeteZeile(geraet, laufzeitText(geraet, minuten));
+    li.classList.add('waehlbar', 'aktiv-geraet');
+    li.tabIndex = 0;
+    li.setAttribute('role', 'button');
+    li.setAttribute('aria-label', t('dauer.aendern', { name: geraet.name }));
+    li.addEventListener('click', (e) => !e.target.closest('.loeschen') && aendereDauer(uid));
+    li.addEventListener('keydown', (e) => e.key === 'Enter' && e.target === li && aendereDauer(uid));
     const x = neu('button', 'loeschen', '✕');
     x.type = 'button';
     x.setAttribute('aria-label', t('aktiv.entfernen', { name: geraet.name }));
@@ -113,6 +136,16 @@ function zeigeAktiveGeraete() {
     liste.append(li);
   }
   zeigeGeraeteKnopf(laufend);
+}
+
+function laufzeitText(geraet, minuten) {
+  return `${formatWatt(geraet.watt)} · ${formatDauer(minuten)} · ${t('ergebnis.bis', { zeit: uhrzeitIn(minuten) })}`;
+}
+
+/** Uhrzeiten "bis …" in der Liste mitlaufen lassen */
+function aktualisiereLaufzeiten() {
+  const zeilen = $('aktiv').querySelectorAll('.aktiv-geraet small');
+  laufendeGeraete().forEach(({ minuten, geraet }, i) => zeilen[i] && (zeilen[i].textContent = laufzeitText(geraet, minuten)));
 }
 
 // ---------- Geräte-Knopf: "＋ Gerät hinzufügen" oder "⌄ 3 Geräte ausgewählt" ----------
@@ -164,8 +197,8 @@ function zeigeTreffer() {
     li.classList.add('waehlbar');
     li.setAttribute('role', 'option');
     li.tabIndex = 0;
-    const waehle = () => {
-      fuegeGeraetHinzu(geraet);
+    const waehle = async () => {
+      if (!(await fuegeGeraetHinzu(geraet))) return;
       $('suche').value = '';
       zeigeTreffer();
     };
@@ -183,63 +216,16 @@ function oeffneAuswahl() {
     const li = geraeteZeile(geraet, formatWatt(geraet.watt), geraet.kurz);
     li.classList.add('waehlbar');
     li.append(neu('span', 'auswahl-plus', '＋'));
-    li.addEventListener('click', () => {
-      fuegeGeraetHinzu(geraet);
+    li.addEventListener('click', async () => {
+      if (!(await fuegeGeraetHinzu(geraet))) return;
       li.classList.add('hinzugefuegt');
       setTimeout(() => li.classList.remove('hinzugefuegt'), 400);
     });
     return li;
   });
   $('dlg-auswahl').showModal();
-}
-
-// ---------- Uhrzeit "bis wann" ----------
-
-function standardUhrzeit() {
-  // jetzt + 1 Stunde, auf volle Viertelstunde aufgerundet
-  const d = new Date(Date.now() + 60 * 60000);
-  d.setMinutes(Math.ceil(d.getMinutes() / 15) * 15, 0, 0);
-  return d.toTimeString().slice(0, 5);
-}
-
-function zeigeDauerBis() {
-  const uhrzeit = $('bis').value;
-  $('bis-dauer').textContent = uhrzeit ? t('bis.dauer', { dauer: formatDauer(minutenBis(uhrzeit)) }) : '';
-  const minuten = leseDauer();
-  $('dauer-ende').textContent = minuten ? '→ ' + t('ergebnis.bis', { zeit: uhrzeitIn(minuten) }) : '';
-}
-
-/** Uhrzeit (z. B. "22:15") in so vielen Minuten ab jetzt */
-function uhrzeitIn(minuten) {
-  return new Date(Date.now() + minuten * 60000).toTimeString().slice(0, 5);
-}
-
-/** Dauer aus den Feldern "h" und "min" in Minuten, oder null wenn ungültig (0 oder zu groß) */
-function leseDauer() {
-  const h = $('dauer-h').value === '' ? 0 : Number($('dauer-h').value);
-  const m = $('dauer-min').value === '' ? 0 : Number($('dauer-min').value);
-  if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || m < 0 || h > 99 || m > 59) return null;
-  const minuten = h * 60 + m;
-  return minuten > 0 ? minuten : null;
-}
-
-/** Umschalten zwischen "bis Uhrzeit" und "Dauer" */
-function zeigeZeitModus() {
-  const dauer = daten.zeitModus === 'dauer';
-  $('zeit-bis').classList.toggle('aktiv', !dauer);
-  $('zeit-dauer').classList.toggle('aktiv', dauer);
-  $('zeit-bis').setAttribute('aria-selected', !dauer);
-  $('zeit-dauer').setAttribute('aria-selected', dauer);
-  $('zeile-bis').hidden = dauer;
-  $('zeile-dauer').hidden = !dauer;
-}
-
-function setzeZeitModus(modus) {
-  if (daten.zeitModus === modus) return;
-  daten.zeitModus = modus;
-  speichere();
-  zeigeZeitModus();
-  wurdeGeaendert();
+  $('dlg-auswahl').scrollTop = 0; // immer oben anfangen
+  $('dlg-auswahl').querySelector('.fenster-kopf').classList.remove('gescrollt');
 }
 
 // ---------- Berechnen ----------
@@ -250,25 +236,15 @@ function berechne() {
     $('meldung').textContent = t('fehler.keineGeraete');
     return;
   }
-  let uhrzeit;
-  let minuten;
-  if (daten.zeitModus === 'dauer') {
-    minuten = leseDauer();
-    if (!minuten) {
-      $('meldung').textContent = t('fehler.dauer');
-      return;
-    }
-    uhrzeit = uhrzeitIn(minuten);
-  } else {
-    uhrzeit = $('bis').value || standardUhrzeit();
-    minuten = minutenBis(uhrzeit);
-  }
-  zeigeDauerBis();
-  const posten = laufend.map(({ geraet }) => ({
+  // jedes Gerät mit seiner eigenen Laufzeit
+  const posten = laufend.map(({ geraet, minuten }) => ({
     id: geraet.id,
     watt: geraet.watt,
+    minuten,
     kwh: berechneKwh(geraet.watt, minuten),
   }));
+  const minuten = Math.max(...posten.map((p) => p.minuten)); // das Gerät, das am längsten läuft
+  const uhrzeit = uhrzeitIn(minuten);
   const watt = posten.reduce((s, p) => s + p.watt, 0);
   const kwh = posten.reduce((s, p) => s + p.kwh, 0);
 
@@ -276,12 +252,17 @@ function berechne() {
   zeigeErgebnis();
 
   // Automatisch im Verlauf speichern (ersetzt den noch laufenden Rest einer früheren Berechnung)
+  // Geräte mit gleicher Laufzeit kommen in einen gemeinsamen Eintrag
   const start = Date.now();
+  const nachDauer = new Map();
+  for (const { geraet, minuten: min } of laufend) {
+    if (!nachDauer.has(min)) nachDauer.set(min, []);
+    nachDauer.get(min).push({ id: geraet.id, name: geraet.name, icon: geraet.icon, watt: geraet.watt });
+  }
   trageEin({
     start,
-    ende: start + minuten * 60000,
     preis: daten.preis,
-    posten: laufend.map(({ geraet }) => ({ id: geraet.id, name: geraet.name, icon: geraet.icon, watt: geraet.watt })),
+    teile: [...nachDauer].map(([min, posten]) => ({ ende: start + min * 60000, posten })),
   });
   $('meldung').textContent = t('verlauf.gespeichert');
 }
@@ -367,12 +348,9 @@ function oeffneRechenweg() {
     const e = ergebnis;
     // Im Rechenweg immer 3 Nachkommastellen, damit man die Rechnung nachvollziehen kann.
     const kwh3 = (wert) => formatZahl(wert, 3) + ' kWh';
-    const min = `${formatZahl(e.minuten, 0)} ${t('einheit.min')}`;
-    inhalt.append(
-      zeile(t('rechenweg.formel'), 'formel'),
-      zeile(t('rechenweg.zeit', { zeit: e.uhrzeit, dauer: min, stunden: formatZahl(e.minuten / 60, 3) })),
-    );
+    inhalt.append(zeile(t('rechenweg.formel'), 'formel'));
     for (const p of e.posten) {
+      const min = `${formatZahl(p.minuten, 0)} ${t('einheit.min')}`;
       const g = findeGeraet(p.id) ?? { icon: STANDARD_ICON, name: '?' };
       inhalt.append(zeile(`${g.icon} ${g.name}: ${formatZahl(p.watt, 0)} W × ${min} ÷ 60 ÷ 1000 = ${kwh3(p.kwh)}`));
     }
@@ -728,7 +706,6 @@ function zeigeAlles() {
   $('suche').value = '';
   zeigeTreffer();
   zeigeAktiveGeraete();
-  zeigeDauerBis();
   zeigeErgebnis();
   zeigeGeraeteListe();
   zeigeBeispielKnopf();
@@ -740,7 +717,6 @@ function zeigeAlles() {
 
 setzeSprache(daten.sprache ?? erkenneSprache());
 zeigeSprachauswahl();
-$('bis').value = standardUhrzeit();
 
 $('suche').addEventListener('input', zeigeTreffer);
 $('plus').addEventListener('click', oeffneAuswahl);
@@ -754,15 +730,6 @@ document.addEventListener('pointerdown', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !$('geraete-klappe').hidden) klappeGeraete(false);
 });
-for (const id of ['bis', 'dauer-h', 'dauer-min']) {
-  $(id).addEventListener('input', () => {
-    zeigeDauerBis();
-    wurdeGeaendert();
-  });
-}
-$('zeit-bis').addEventListener('click', () => setzeZeitModus('bis'));
-$('zeit-dauer').addEventListener('click', () => setzeZeitModus('dauer'));
-zeigeZeitModus();
 $('berechnen').addEventListener('click', berechne);
 $('rechenweg').addEventListener('click', oeffneRechenweg);
 richteEinstellungenEin();
@@ -797,9 +764,12 @@ richteVerlaufEin();
 document.querySelectorAll('dialog:not(#dlg-einstellungen)').forEach((dlg) => {
   dlg.querySelector('.fenster-zu').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => e.target === dlg && dlg.close());
+  // feiner Schatten unter dem festen Kopf, sobald die Liste darunter scrollt
+  const kopf = dlg.querySelector('.fenster-kopf');
+  dlg.addEventListener('scroll', () => kopf.classList.toggle('gescrollt', dlg.scrollTop > 4), { passive: true });
 });
 
-// "noch X h Y min" regelmäßig aktualisieren
-setInterval(zeigeDauerBis, 30000);
+// "bis 22:15" in der Geräteliste regelmäßig aktualisieren
+setInterval(aktualisiereLaufzeiten, 30000);
 
 zeigeAlles();

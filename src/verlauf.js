@@ -22,15 +22,17 @@ const MINUTE = 60000;
  * Speichert eine Berechnung. Wurde vorher schon etwas berechnet, das noch läuft,
  * wird dessen Rest durch die neue Berechnung ersetzt (der Teil bis jetzt bleibt erhalten).
  * So wird nichts doppelt gezählt, wenn man mehrmals auf "berechnen" tippt.
+ * teile: [{ ende, posten }] – Geräte mit gleicher Laufzeit zusammen.
  */
-export function trageEin({ start, ende, preis, posten }) {
+export function trageEin({ start, preis, teile }) {
   daten.verlauf = daten.verlauf.filter((e) => {
     if (e.beispiel || e.ende <= start) return true;
     if (e.start >= start - MINUTE) return false; // gerade eben erst berechnet -> ganz ersetzen
     e.ende = start; // lief schon eine Weile -> bis jetzt behalten
     return true;
   });
-  daten.verlauf.push({ id: neueId(), start, ende, preis, posten });
+  // ein Eintrag je Laufzeit: Geräte, die gleich lange laufen, landen zusammen in einem Eintrag
+  for (const { ende, posten } of teile) daten.verlauf.push({ id: neueId(), start, ende, preis, posten });
   speichere();
 }
 

@@ -52,6 +52,7 @@ Hinweise zum Wortlaut:
 | 32 | Tacho: Farben immer sichtbar, kein Strich mehr | [32](wortlaut/32-tacho-farben-immer.md) | [32](zusammenfassung/32-tacho-farben-immer.md) |
 | 33 | Neues App-Logo | [33](wortlaut/33-neues-app-logo.md) | [33](zusammenfassung/33-neues-app-logo.md) |
 | 34 | Logo-Exportpaket eingebaut | [34](wortlaut/34-logo-exportpaket.md) | [34](zusammenfassung/34-logo-exportpaket.md) |
+| 35 | Laufzeit per Drehrad, Farben wie das Logo | [35](wortlaut/35-laufzeit-per-drehrad.md) | [35](zusammenfassung/35-laufzeit-per-drehrad.md) |
 
 **Alles in einem Dokument:** [`../projektverlauf-gesamt.md`](../projektverlauf-gesamt.md) (alle Schritte im Wortlaut mit Screenshots) ·
 **Kurzfassung fürs Journal:** [`../journal-zusammenfassung.md`](../journal-zusammenfassung.md)

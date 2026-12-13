@@ -1,7 +1,7 @@
 // Deutsch – die Grundsprache. Alle anderen Sprachen haben dieselben Schlüssel.
 // Fehlt in einer Sprache ein Text, wird automatisch der deutsche genommen.
 export default {
-  'nav.jetzt': 'Jetzt',
+  'nav.jetzt': 'Verbrauch',
   'einstellungen.label': 'Einstellungen',
 
   'suche.platzhalter': 'Gerät suchen …',
@@ -13,7 +13,7 @@ export default {
   'geraete.mehrere': '{anzahl} Geräte ausgewählt',
   'aktiv.entfernen': '{name} entfernen',
 
-  'tacho.titel': 'Jetziger Verbrauch',
+  'tacho.titel': 'Verbrauch',
   'tacho.hinweis': 'Tippe auf „berechnen“',
 
   'stufe.sparsam': 'sparsamer Verbrauch',
@@ -22,10 +22,6 @@ export default {
   'stufe.hoch': 'hoher Verbrauch',
   'stufe.zuHoch': 'zu hoher Verbrauch',
 
-  'bis.label': "Wie lange laufen die Geräte?",
-  'bis.dauer': 'noch {dauer}',
-  'bis.modusBis': "bis Uhrzeit",
-  'bis.modusDauer': "Dauer",
 
   'knopf.berechnen': 'berechnen',
   'knopf.rechenweg': 'Rechenweg',
@@ -33,14 +29,17 @@ export default {
   'knopf.schliessen': 'Fertig',
 
   'ergebnis.bis': 'Bis {zeit} Uhr',
+  'dauer.titel': 'Wie lange läuft es?',
+  'dauer.hinzufuegen': 'Hinzufügen',
+  'dauer.uebernehmen': 'Übernehmen',
+  'dauer.label': 'Laufzeit für {name}',
+  'dauer.aendern': 'Laufzeit von {name} ändern',
   'ergebnis.veraltet': 'Etwas wurde geändert – tippe nochmal auf „berechnen“.',
   'fehler.keineGeraete': 'Füge zuerst mindestens ein Gerät hinzu.',
-  'fehler.dauer': "Bitte eine Dauer zwischen 1 min und 99 h eingeben.",
 
   'rechenweg.titel': 'Rechenweg',
   'rechenweg.leer': 'Tippe zuerst auf „berechnen“, dann siehst du hier die Rechnung.',
   'rechenweg.formel': 'Energie (kWh) = Leistung (W) × Zeit (h) ÷ 1000\nZeit (h) = Minuten ÷ 60',
-  'rechenweg.zeit': 'Zeit: jetzt bis {zeit} Uhr = {dauer} (≈ {stunden} h)',
   'rechenweg.jetzt': 'Leistung jetzt',
   'rechenweg.summe': 'Summe',
   'rechenweg.kosten': 'Kosten',

@@ -42,7 +42,7 @@ Kosten (€)    = Energie (kWh) × Strompreis (€/kWh)
 Beispiel: Wasserkocher mit 2000 W, 6 Minuten (= 0,1 h) bei 0,38 €/kWh
 → 2000 × 0,1 ÷ 1000 = **0,2 kWh** → 0,2 × 0,38 = **0,08 €**
 
-Wie lange die Geräte laufen, gibst du entweder als **Uhrzeit** („bis 22:00“) oder als **Dauer** („1 h 30 min“) ein.
+Wie lange ein Gerät läuft, stellst du gleich beim Auswählen mit einem **Drehrad** ein: eine Runde sind 60 Minuten, jede Minute zählt. Tippst du ein Gerät in der Liste an, kannst du die Laufzeit ändern.
 
 ## Verlauf
 
@@ -93,6 +93,7 @@ Annahmen und Rechenwege: [`docs/eco-tipps.md`](docs/eco-tipps.md)
 | `src/thema.js` | Hell/Dunkel-Schalter in den Einstellungen (Tropfen-Umschalter mit Sonne und Mond), merkt sich die Wahl |
 | `src/auswahl.js` | Runde Auswahlliste im App-Design statt der eckigen Liste des Browsers (Sprache, Kategorie) |
 | `src/update.js` | Neue Versionen sofort laden (Service Worker) |
+| `src/drehrad.js` | Drehrad für die Laufzeit beim Auswählen (Maus, Finger, Tastatur; 60 Minuten pro Runde) |
 | `src/main.js` | Bedienung: Geräte hinzufügen, berechnen, Rechenweg, Einstellungen |
 | `src/style.css` | Aussehen (iOS-Stil, heller und dunkler Modus) |
 | `vite.config.js` | Build-Einstellungen und App-Einstellungen (PWA) |

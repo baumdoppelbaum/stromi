@@ -16,19 +16,6 @@ export function berechneKosten(kwh, preisProKwh) {
   return kwh * preisProKwh;
 }
 
-/**
- * Minuten von "jetzt" bis zu einer Uhrzeit wie "22:00".
- * Liegt die Uhrzeit schon in der Vergangenheit, ist der nächste Tag gemeint.
- */
-export function minutenBis(uhrzeit, jetzt = new Date()) {
-  const [h, m] = uhrzeit.split(':').map(Number);
-  const ziel = new Date(jetzt);
-  ziel.setHours(h, m, 0, 0);
-  let minuten = Math.round((ziel - jetzt) / 60000);
-  if (minuten <= 0) minuten += 24 * 60;
-  return minuten;
-}
-
 // ---- Verbrauchsstufen (Farben wie in der Skizze) ----
 // Grenzen in Watt für die gerade laufende Leistung.
 export const STUFEN = [

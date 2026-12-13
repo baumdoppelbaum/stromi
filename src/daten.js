@@ -4,7 +4,7 @@
 // daten = {
 //   preis:  0.38,                         Strompreis in €/kWh
 //   sprache: 'de' | null,                 null = Sprache des Geräts
-//   aktiv:  [{ uid, id }],                gerade laufende Geräte
+//   aktiv:  [{ uid, id, minuten }],       gerade laufende Geräte, jedes mit eigener Laufzeit
 //   eigene: [{ id, name, icon, watt, gruppe }],  selbst angelegte Geräte (gruppe = Kategorie-ID)
 //   kategorien: [{ id, name, icon }],     selbst angelegte Kategorien
 //   geloeschteKategorien: ['vape', ...]   gelöschte mitgelieferte Kategorien
@@ -12,7 +12,6 @@
 //   gruppeVon: { 'fernseher-lg': 'kat-…' } mitgelieferte Geräte, die in eine andere Kategorie verschoben wurden
 //   watt:   { 'fernseher-lg': 80, ... }   angepasste Watt-Zahlen eingebauter Geräte
 //   verlauf: [...]                        gespeicherte Berechnungen (siehe verlauf.js)
-//   zeitModus: 'bis' | 'dauer'            Zeit als Uhrzeit oder als Dauer eingeben
 // }
 
 import { GERAETE, KATEGORIEN } from './geraete.js';
@@ -39,7 +38,8 @@ function lade() {
   return {
     preis: d.preis > 0 ? d.preis : STANDARD_PREIS,
     sprache: typeof d.sprache === 'string' ? d.sprache : null,
-    aktiv: Array.isArray(d.aktiv) ? d.aktiv.map(({ uid, id }) => ({ uid, id })) : [],
+    // Ältere Versionen hatten eine Zeit für alle Geräte: dann erst mal 1 Stunde
+    aktiv: Array.isArray(d.aktiv) ? d.aktiv.map(({ uid, id, minuten }) => ({ uid, id, minuten: minuten > 0 ? minuten : 60 })) : [],
     // Ältere Versionen hatten für eigene Geräte keine Kategorie: sie kommen in „Eigene Geräte“
     eigene: Array.isArray(d.eigene) ? d.eigene.map((g) => ({ ...g, gruppe: g.gruppe ?? 'eigene' })) : [],
     kategorien: Array.isArray(d.kategorien) ? d.kategorien : [],
@@ -48,7 +48,6 @@ function lade() {
     gruppeVon: d.gruppeVon && typeof d.gruppeVon === 'object' ? d.gruppeVon : {},
     watt: d.watt && typeof d.watt === 'object' ? d.watt : {},
     verlauf: Array.isArray(d.verlauf) ? d.verlauf : [],
-    zeitModus: d.zeitModus === 'dauer' ? 'dauer' : 'bis', // "bis Uhrzeit" oder "Dauer"
   };
 }
 

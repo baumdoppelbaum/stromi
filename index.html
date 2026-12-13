@@ -79,30 +79,11 @@
           </div>
         </section>
 
-        <!-- Zeit, Ergebnis, berechnen -->
+        <!-- Ergebnis, berechnen (die Laufzeit stellt man je Gerät mit dem Drehrad ein) -->
         <section class="steuer-karte">
 
-          <div class="feld zeit-feld">
-            <span data-i18n="bis.label"></span>
-            <div class="umschalter zeit-umschalter" role="tablist">
-              <button id="zeit-bis" type="button" role="tab" data-i18n="bis.modusBis"></button>
-              <button id="zeit-dauer" type="button" role="tab" data-i18n="bis.modusDauer"></button>
-            </div>
-            <div id="zeile-bis" class="bis-zeile">
-              <input id="bis" type="time" data-i18n-label="bis.modusBis" />
-              <span id="bis-dauer" class="leise"></span>
-            </div>
-            <div id="zeile-dauer" class="bis-zeile" hidden>
-              <input id="dauer-h" class="dauer-feld" data-i18n-label="einheit.h" type="number" inputmode="numeric" min="0" max="99" value="0" />
-              <span data-i18n="einheit.h"></span>
-              <input id="dauer-min" class="dauer-feld" data-i18n-label="einheit.min" type="number" inputmode="numeric" min="0" max="59" step="5" value="0" />
-              <span data-i18n="einheit.min"></span>
-              <span id="dauer-ende" class="leise"></span>
-            </div>
-          </div>
-
-          <!-- Ergebnis als zwei Kacheln: Kosten und kWh -->
-          <!-- "Bis 15:03 Uhr" steht schon neben der Zeit-Eingabe, hier nur für Screenreader -->
+<!-- Ergebnis als zwei Kacheln: Kosten und kWh -->
+          <!-- "Bis 15:03 Uhr" (Ende des Geräts, das am längsten läuft) nur für Screenreader -->
           <div id="ergebnis" class="ergebnis" hidden>
             <span id="ergebnis-titel" class="nur-vorlesen"></span>
             <strong id="ergebnis-kosten" class="ergebnis-kachel ergebnis-haupt"></strong>
@@ -190,6 +171,24 @@
         <button class="fenster-zu" type="button" data-i18n="knopf.schliessen"></button>
       </div>
       <ul id="auswahl-liste" class="liste auswahl"></ul>
+    </dialog>
+
+    <!-- Laufzeit eines Geräts mit dem Drehrad (drehrad.js) -->
+    <dialog id="dlg-dauer" class="fenster dauer-fenster">
+      <form id="dauer-form" method="dialog">
+        <div class="fenster-kopf">
+          <h2 data-i18n="dauer.titel"></h2>
+          <button class="fenster-zu" type="button" data-i18n="geraet.abbrechen"></button>
+        </div>
+        <p class="dauer-geraet"><span id="dauer-icon" aria-hidden="true"></span> <span id="dauer-name"></span></p>
+        <div id="drehrad" class="drehrad" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="1440">
+          <div class="drehrad-mitte" aria-hidden="true">
+            <strong id="drehrad-dauer"></strong>
+            <span id="drehrad-ende"></span>
+          </div>
+        </div>
+        <button id="dauer-ok" class="knopf" type="submit"></button>
+      </form>
     </dialog>
 
     <dialog id="dlg-rechenweg" class="fenster">
