@@ -69,6 +69,7 @@ Hinweise zum Wortlaut:
 | 49 | Tag/Nacht-Wechsel ohne Ruckeln | [49](wortlaut/49-ueberblenden.md) | [49](zusammenfassung/49-ueberblenden.md) |
 | 50 | Schritte 41 bis 49 nach main | [50](wortlaut/50-nach-main.md) | [50](zusammenfassung/50-nach-main.md) |
 | 51 | Wischen zwischen Tag/Woche und eco-Zeiträumen | [51](wortlaut/51-wischen.md) | [51](zusammenfassung/51-wischen.md) |
+| 52 | Test-Version v2 und Branch weiterentwicklung entfernt | [52](wortlaut/52-ohne-v2.md) | [52](zusammenfassung/52-ohne-v2.md) |
 
 **Alles in einem Dokument:** [`../projektverlauf-gesamt.md`](../projektverlauf-gesamt.md) (alle Schritte im Wortlaut mit Screenshots) ·
 **Kurzfassung fürs Journal:** [`../journal-zusammenfassung.md`](../journal-zusammenfassung.md)
