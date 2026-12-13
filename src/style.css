@@ -925,6 +925,12 @@ input.ungueltig {
   filter: drop-shadow(0 2px 5px rgb(15 18 34 / 0.1));
 }
 
+/* In der Leiste sind Symbole 22 px breit; der Tropfen muss aber die ganze Leiste bedecken,
+   sonst liegt er bei Arabisch (von rechts nach links) am falschen Rand */
+.leiste .tropfen {
+  width: 100%;
+}
+
 .leiste .tropfen path {
   fill: var(--leiste-tropfen);
   transition: fill 0.4s ease;
