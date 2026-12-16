@@ -5,22 +5,23 @@
     <!-- Zoomen ist in der App gesperrt (wie in einer echten App); sonst verrutscht beim Wischen und Tippen die Seite -->
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <script>
-      // Kleine Android-Schrift auch in Chrome beachten:
-      // Firefox verkleinert die Seite selbst, wenn in Android eine kleinere Schrift eingestellt ist.
-      // Chrome meldet den Wert nur (env(preferred-text-scale)), verkleinert aber nicht.
-      // Hier passiert das deshalb über den Viewport, und zwar nur bei kleinerer Schrift
-      // (bei größerer Schrift vergrößert Chrome selbst). Browser ohne diesen Wert liefern 1, dann passiert nichts.
+      // Stromi auf Handys und Tablets insgesamt etwas kleiner darstellen (wie eine App mit etwas mehr Platz),
+      // über den Viewport. Gilt nur für Mobil-Browser, am Computer wird der Viewport nicht beachtet.
+      // Ist am Android-Handy eine kleinere Schrift eingestellt, meldet Chrome das (env(preferred-text-scale)),
+      // verkleinert aber nicht selbst. Dann gilt der kleinere der beiden Werte.
+      // (Firefox verkleinert bei kleiner Android-Schrift selbst noch zusätzlich.)
       (function () {
+        var KLEINER = 0.88;
         try {
           var p = document.createElement('div');
           p.style.cssText = 'position:absolute;visibility:hidden;width:calc(1000px * env(preferred-text-scale, 1))';
           document.documentElement.appendChild(p);
           var f = parseFloat(getComputedStyle(p).width) / 1000;
           p.remove();
-          if (f > 0.5 && f < 0.99) {
-            document.querySelector('meta[name="viewport"]').content =
-              'width=device-width, initial-scale=' + f + ', minimum-scale=' + f + ', maximum-scale=' + f + ', user-scalable=no, viewport-fit=cover';
-          }
+          if (!(f > 0.5)) f = 1;
+          f = Math.min(f, KLEINER);
+          document.querySelector('meta[name="viewport"]').content =
+            'width=device-width, initial-scale=' + f + ', minimum-scale=' + f + ', maximum-scale=' + f + ', user-scalable=no, viewport-fit=cover';
         } catch (e) {}
       })();
     </script>
@@ -30,7 +31,9 @@
     <!-- Damit Stromi auf iPhone/iPad wie eine App wirkt ("Zum Home-Bildschirm") -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!-- Hintergrund der App reicht bis hinter Uhrzeit und Akku (echtes Vollbild gibt es auf dem iPhone nicht).
+         Diese Schrift ist dann immer weiß; bei Hell stellt das Skript unten auf „default“ um (siehe auch style.css). -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Stromi" />
     <!-- App-Symbol (aus dem Logo-Exportpaket, siehe docs/logo/README.md) -->
     <!-- iPhone 180, iPad 152, iPad Pro 167 – das iPhone/iPad rundet die Ecken selbst ab -->
@@ -50,6 +53,9 @@
         if (thema) document.documentElement.dataset.thema = thema;
         const stil = localStorage.getItem('stromi-stil');
         if (stil && stil !== 'stromi') document.documentElement.dataset.stil = stil;
+        // iPhone: bei Hell normale Statusleiste mit dunkler Schrift, sonst wäre die weiße Uhrzeit nicht lesbar
+        const hell = thema ? thema === 'hell' : matchMedia('(prefers-color-scheme: light)').matches;
+        if (hell) document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').content = 'default';
       } catch (e) {}
     </script>
   </head>

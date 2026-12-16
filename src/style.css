@@ -425,6 +425,21 @@ body {
     calc(env(safe-area-inset-bottom) + 96px) calc(env(safe-area-inset-left) + 16px);
 }
 
+/* iPhone: Bei Hell bleibt die Uhrzeit oben weiß (siehe index.html). Reicht die Seite trotzdem bis hinter
+   die Statusleiste (dann ist safe-area-inset-top > 0), bekommt sie dort einen dunklen Streifen, damit man
+   die Uhrzeit lesen kann. Bei normaler Statusleiste ist der Abstand 0 und der Streifen unsichtbar. */
+@supports (-webkit-touch-callout: none) {
+  :root[data-thema='hell'] body::before {
+    content: '';
+    position: fixed;
+    z-index: 30;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top);
+    background: var(--text);
+    pointer-events: none;
+  }
+}
+
 /* Verbrauch-Seite: die Karte darf bis 12 px über die Leiste reichen
    (Leiste: 16 px Abstand + 58 px hoch = 74 px, dazu 12 px Luft) */
 .app:has(#ansicht-echtzeit:not([hidden])) {
@@ -1301,23 +1316,35 @@ input.ungueltig {
   background: transparent;
 }
 
-/* Handys: nur der aktive Knopf zeigt seinen Namen, die anderen nur das Symbol –
-   so passt die Leiste samt ⚙️ ohne abgeschnittene Wörter */
-@media (max-width: 480px) {
+/* Handys: alle drei Knöpfe zeigen Symbol und Namen nebeneinander. Damit das auch auf schmalen
+   Handys passt, werden Schrift, Symbol und Abstände mit der Breite kleiner; lange Namen
+   (z. B. „Consommation“) bekommen etwas mehr Platz als kurze („eco“). Reicht das nicht,
+   macht leiste-schrift.js die Schrift noch etwas kleiner. */
+@media (max-width: 600px) {
+  .unten {
+    width: calc(100vw - 24px);
+  }
+
+  .leiste {
+    flex: 1;
+    gap: 2px;
+  }
+
   .leiste button {
-    gap: 6px;
-    padding: 12px 16px;
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: clamp(3px, 1.2vw, 6px);
+    padding: 12px clamp(5px, 2vw, 12px);
+    font-size: inherit;
   }
 
-  .leiste button:not(.aktiv) span {
-    display: none;
+  .leiste {
+    font-size: clamp(11px, 3.4vw, 15px);
   }
-}
 
-/* sehr schmale Handys: nur die Symbole */
-@media (max-width: 359px) {
-  .leiste span {
-    display: none;
+  .leiste svg {
+    width: clamp(16px, 4.6vw, 20px);
+    height: clamp(16px, 4.6vw, 20px);
   }
 }
 

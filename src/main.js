@@ -39,6 +39,7 @@ import { trageEin, ladeBeispieldaten, entferneBeispieldaten, hatBeispieldaten, l
 import { zeigeVerlauf, richteVerlaufEin, verlaufAufAnfang } from './verlauf-ansicht.js';
 import { zeigeEco } from './eco-ansicht.js';
 import { richteTropfenEin } from './tropfen.js';
+import { richteLeistenSchriftEin } from './leiste-schrift.js';
 import { richteEinstellungenEin } from './einstellungen.js';
 import { richteThemaEin, zeigeThemes } from './thema.js';
 import { richteInstallierenEin } from './installieren.js';
@@ -832,6 +833,7 @@ document.addEventListener('keydown', (e) => {
 window.addEventListener('resize', passeListeAn);
 // Kein Zoomen mit zwei Fingern: Safari auf dem iPhone beachtet user-scalable=no (index.html) nicht
 document.addEventListener('gesturestart', (e) => e.preventDefault());
+richteLeistenSchriftEin();
 new ResizeObserver(() => passeListeAn()).observe(document.querySelector('.haupt-karte'));
 $('berechnen').addEventListener('click', berechne);
 $('rechenweg').addEventListener('click', oeffneRechenweg);
