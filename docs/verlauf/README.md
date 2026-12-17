@@ -72,6 +72,7 @@ Hinweise zum Wortlaut:
 | 52 | Test-Version v2 und Branch weiterentwicklung entfernt | [52](wortlaut/52-ohne-v2.md) | [52](zusammenfassung/52-ohne-v2.md) |
 | 53 | Seitenstreifen zum Wischen, Zoom-Sperre, frisches Manifest | [53](wortlaut/53-seitenstreifen.md) | [53](zusammenfassung/53-seitenstreifen.md) |
 | 54 | App etwas kleiner, Namen in der Leiste immer sichtbar | [54](wortlaut/54-kleiner-und-leiste.md) | [54](zusammenfassung/54-kleiner-und-leiste.md) |
+| 55 | Helle Seite nicht vom Browser umfärben lassen | [55](wortlaut/55-nicht-umfaerben.md) | [55](zusammenfassung/55-nicht-umfaerben.md) |
 
 **Alles in einem Dokument:** [`../projektverlauf-gesamt.md`](../projektverlauf-gesamt.md) (alle Schritte im Wortlaut mit Screenshots) ·
 **Kurzfassung fürs Journal:** [`../journal-zusammenfassung.md`](../journal-zusammenfassung.md)
