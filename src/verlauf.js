@@ -23,9 +23,17 @@ const MINUTE = 60000;
  * wird dessen Rest durch die neue Berechnung ersetzt (der Teil bis jetzt bleibt erhalten).
  * So wird nichts doppelt gezählt, wenn man mehrmals auf "berechnen" tippt.
  * teile: [{ ende, posten }] – Geräte mit gleicher Laufzeit zusammen.
+ * ersetzeTag: für einen anderen Tag als heute berechnet (Datumswähler) -> alles, was an diesem Tag
+ *             beginnt, wird ersetzt. Was vom Vortag über Mitternacht hineinläuft, bleibt.
  */
-export function trageEin({ start, preis, teile }) {
-  daten.verlauf = daten.verlauf.filter((e) => {
+export function trageEin({ start, preis, teile, ersetzeTag = false }) {
+  if (ersetzeTag) {
+    const von = new Date(start);
+    von.setHours(0, 0, 0, 0);
+    const bis = new Date(von);
+    bis.setDate(bis.getDate() + 1);
+    daten.verlauf = daten.verlauf.filter((e) => e.start < von.getTime() || e.start >= bis.getTime());
+  } else daten.verlauf = daten.verlauf.filter((e) => {
     if (e.beispiel || e.ende <= start) return true;
     if (e.start >= start - MINUTE) return false; // gerade eben erst berechnet -> ganz ersetzen
     e.ende = start; // lief schon eine Weile -> bis jetzt behalten

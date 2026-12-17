@@ -40,6 +40,7 @@ import { zeigeVerlauf, richteVerlaufEin, verlaufAufAnfang } from './verlauf-ansi
 import { zeigeEco } from './eco-ansicht.js';
 import { richteTropfenEin } from './tropfen.js';
 import { richteLeistenSchriftEin } from './leiste-schrift.js';
+import { richteDatumWaehlerEin, zeigeDatumKnopf, gewaehlterTag, tagName } from './datum-waehler.js';
 import { richteEinstellungenEin } from './einstellungen.js';
 import { richteThemaEin, zeigeThemes } from './thema.js';
 import { richteInstallierenEin } from './installieren.js';
@@ -315,8 +316,13 @@ function berechne() {
   zeigeErgebnis();
 
   // Automatisch im Verlauf speichern (ersetzt den noch laufenden Rest einer früheren Berechnung)
-  // Geräte mit gleicher Laufzeit kommen in einen gemeinsamen Eintrag
-  const start = Date.now();
+  // Geräte mit gleicher Laufzeit kommen in einen gemeinsamen Eintrag.
+  // Ist oben ein anderer Tag gewählt: gleiche Uhrzeit an diesem Tag, und der Tag wird ersetzt.
+  const tag = gewaehlterTag();
+  const jetzt = new Date();
+  const start = tag
+    ? new Date(tag.getFullYear(), tag.getMonth(), tag.getDate(), jetzt.getHours(), jetzt.getMinutes(), jetzt.getSeconds()).getTime()
+    : jetzt.getTime();
   const nachDauer = new Map();
   for (const { geraet, minuten: min } of laufend) {
     if (!nachDauer.has(min)) nachDauer.set(min, []);
@@ -326,8 +332,9 @@ function berechne() {
     start,
     preis: daten.preis,
     teile: [...nachDauer].map(([min, posten]) => ({ ende: start + min * 60000, posten })),
+    ersetzeTag: !!tag,
   });
-  $('meldung').textContent = t('verlauf.gespeichert');
+  $('meldung').textContent = tag ? t('verlauf.gespeichertAm', { tag: tagName(tag) }) : t('verlauf.gespeichert');
 }
 
 // ---------- Tacho-Zahl: große Zahl, kleine Einheit, zählt hoch ----------
@@ -805,6 +812,7 @@ function zeigeAlles() {
   zeigeTreffer();
   zeigeAktiveGeraete();
   zeigeErgebnis();
+  zeigeDatumKnopf();
   zeigeGeraeteListe();
   zeigeBeispielKnopf();
   zeigeVerlauf();
@@ -834,6 +842,7 @@ window.addEventListener('resize', passeListeAn);
 // Kein Zoomen mit zwei Fingern: Safari auf dem iPhone beachtet user-scalable=no (index.html) nicht
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 richteLeistenSchriftEin();
+richteDatumWaehlerEin();
 new ResizeObserver(() => passeListeAn()).observe(document.querySelector('.haupt-karte'));
 $('berechnen').addEventListener('click', berechne);
 $('rechenweg').addEventListener('click', oeffneRechenweg);
@@ -868,7 +877,7 @@ richteVerlaufEin();
 
 // Alle Fenster: oberer Knopf schließt, Tippen auf den dunklen Hintergrund auch
 // (die Einstellungen machen das selbst, mit Animation – siehe einstellungen.js)
-document.querySelectorAll('dialog:not(#dlg-einstellungen)').forEach((dlg) => {
+document.querySelectorAll('dialog:not(#dlg-einstellungen):not(.kalender)').forEach((dlg) => {
   dlg.querySelector('.fenster-zu').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => e.target === dlg && dlg.close());
   // feiner Schatten unter dem festen Kopf, sobald die Liste darunter scrollt

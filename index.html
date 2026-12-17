@@ -99,7 +99,12 @@
         <!-- Tacho + Steuerung: am Handy eine Karte, im Querformat zwei nebeneinander -->
         <div class="karte haupt-karte">
         <section class="tacho-karte">
-          <h2 data-i18n="tacho.titel"></h2>
+          <!-- links „Verbrauch“, rechts der Tag, für den berechnet wird (datum-waehler.js) -->
+          <div class="tacho-kopf">
+            <h2 data-i18n="tacho.titel"></h2>
+            <button id="datum-knopf" class="text-knopf datum-knopf" type="button" aria-haspopup="dialog"><span id="datum-text"></span></button>
+          </div>
+          <p id="datum-hinweis" class="datum-hinweis" hidden></p>
           <div id="tacho" class="tacho">
             <!-- der Bogen (SVG) wird von tacho.js davor eingefügt -->
             <div class="tacho-mitte">

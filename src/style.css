@@ -1067,8 +1067,190 @@ input.ungueltig {
   padding-bottom: 6px;
 }
 
-.tacho-karte h2 {
+/* Kopf der Verbrauch-Karte: links „Verbrauch“, rechts der Tag (Datumswähler) */
+.tacho-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin-bottom: 8px;
+}
+
+.tacho-kopf h2 {
+  margin: 0;
+}
+
+/* „Heute“ bzw. das gewählte Datum: nur Text wie „Rechenweg“, wirkt aber als Knopf */
+.tacho-kopf .datum-knopf {
+  flex: none;
+  margin: -6px -4px;
+  white-space: nowrap;
+}
+
+.datum-hinweis {
+  margin: -2px 0 6px;
+  font-size: 13px;
+  color: var(--text-leise);
+  text-align: end;
+}
+
+/* Kalender: kleine Karte immer mitten auf dem Display */
+.kalender {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: min(340px, calc(100vw - 24px));
+  max-width: none;
+  padding: 14px 12px 12px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--karte);
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--linie), 0 30px 60px -20px rgb(0 0 0 / 0.55);
+}
+
+.kalender::backdrop {
+  background: rgb(10 12 20 / 0.35);
+  animation: abdunkeln 0.25s ease;
+}
+
+.kal-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 4px 10px;
+}
+
+.kal-titel {
+  font-size: 17px;
+}
+
+.kal-kopf button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--feld);
+  color: var(--text);
+}
+
+.kal-kopf button svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* bei Arabisch zeigen die Pfeile in die andere Richtung */
+:root[dir='rtl'] .kal-kopf svg {
+  transform: scaleX(-1);
+}
+
+.kal-kopf button:disabled {
+  opacity: 0.3;
+}
+
+.kal-raster {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+
+.kal-wt {
+  padding: 4px 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-leise);
+  text-transform: uppercase;
+  overflow: hidden;
+}
+
+.kal-tag {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.kal-tag:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.kal-tag:disabled {
+  opacity: 0.28;
+}
+
+.kal-tag.heute {
+  box-shadow: inset 0 0 0 2px var(--akzent);
+}
+
+.kal-tag.gewaehlt {
+  background: var(--akzent-verlauf);
+  box-shadow: 0 6px 16px -6px var(--knopf-schatten);
+  color: var(--akzent-text);
+  font-weight: 800;
+}
+
+/* Punkt: an diesem Tag steht schon etwas im Verlauf */
+.kal-tag.daten::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--eco);
+}
+
+.kal-tag.gewaehlt.daten::after {
+  background: var(--akzent-text);
+}
+
+.kal-fuss {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 4px 0;
+}
+
+.kal-legende {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-leise);
+}
+
+.kal-legende i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  background: var(--eco);
+  vertical-align: 1px;
+}
+
+.kal-heute {
+  flex: none;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 99px;
+  background: var(--feld);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .steuer-karte {
