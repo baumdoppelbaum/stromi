@@ -74,6 +74,7 @@ Hinweise zum Wortlaut:
 | 54 | App etwas kleiner, Namen in der Leiste immer sichtbar | [54](wortlaut/54-kleiner-und-leiste.md) | [54](zusammenfassung/54-kleiner-und-leiste.md) |
 | 55 | Helle Seite nicht vom Browser umfärben lassen | [55](wortlaut/55-nicht-umfaerben.md) | [55](zusammenfassung/55-nicht-umfaerben.md) |
 | 56 | Datumswähler in der Verbrauch-Karte | [56](wortlaut/56-datumswaehler.md) | [56](zusammenfassung/56-datumswaehler.md) |
+| 57 | Datumswähler: ohne Hinweistext, auch für die Zukunft | [57](wortlaut/57-zukunft.md) | [57](zusammenfassung/57-zukunft.md) |
 
 **Alles in einem Dokument:** [`../projektverlauf-gesamt.md`](../projektverlauf-gesamt.md) (alle Schritte im Wortlaut mit Screenshots) ·
 **Kurzfassung fürs Journal:** [`../journal-zusammenfassung.md`](../journal-zusammenfassung.md)

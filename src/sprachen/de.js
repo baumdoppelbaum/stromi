@@ -17,11 +17,11 @@ export default {
   'tacho.hinweis': 'Tippe auf „berechnen“',
   'datum.heute': "Heute",
   'datum.gestern': "Gestern",
+  'datum.morgen': "Morgen",
   'datum.waehlen': "Tag wählen",
   'datum.vorher': "Voriger Monat",
   'datum.weiter': "Nächster Monat",
   'datum.legende': "schon etwas berechnet",
-  'datum.hinweis': "„berechnen“ ersetzt den Verlauf vom {tag}",
   'verlauf.gespeichertAm': "✓ Verlauf vom {tag} ersetzt",
 
   'stufe.sparsam': 'sparsamer Verbrauch',

@@ -1087,12 +1087,6 @@ input.ungueltig {
   white-space: nowrap;
 }
 
-.datum-hinweis {
-  margin: -2px 0 6px;
-  font-size: 13px;
-  color: var(--text-leise);
-  text-align: end;
-}
 
 /* Kalender: kleine Karte immer mitten auf dem Display */
 .kalender {

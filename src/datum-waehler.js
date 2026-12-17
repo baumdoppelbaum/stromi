@@ -1,6 +1,6 @@
 // Datumswähler in der Verbrauch-Karte: oben rechts steht „Heute“.
-// Antippen öffnet einen kleinen Kalender. Wählt man einen anderen Tag, schreibt „berechnen“
-// den Verbrauch in den Verlauf dieses Tages (und ersetzt, was dort stand – siehe verlauf.js).
+// Antippen öffnet einen kleinen Kalender. Wählt man einen anderen Tag (auch in der Zukunft), schreibt
+// „berechnen“ den Verbrauch in den Verlauf dieses Tages (und ersetzt, was dort stand – siehe verlauf.js).
 // Der gewählte Tag wird nicht gespeichert: beim nächsten Öffnen der App steht wieder „Heute“.
 
 import { daten } from './daten.js';
@@ -28,15 +28,17 @@ export function tagName(d) {
   return tagFormat(d, { weekday: 'short', day: 'numeric', month: 'short' });
 }
 
-/** Knopf und Hinweis neu beschriften (auch nach Sprachwechsel). */
+/** „Gestern“, „Morgen“ oder das Datum */
+function nahName(tag) {
+  const abstand = Math.round((mitternacht(tag) - mitternacht(new Date())) / 864e5);
+  return abstand === -1 ? t('datum.gestern') : abstand === 1 ? t('datum.morgen') : tagName(tag);
+}
+
+/** Knopf neu beschriften (auch nach Sprachwechsel). */
 export function zeigeDatumKnopf() {
   const tag = gewaehlterTag();
-  const gestern = new Date();
-  gestern.setDate(gestern.getDate() - 1);
-  $('datum-text').textContent = !tag ? t('datum.heute') : gleicherTag(tag, gestern) ? t('datum.gestern') : tagName(tag);
+  $('datum-text').textContent = tag ? nahName(tag) : t('datum.heute');
   $('datum-knopf').setAttribute('aria-label', `${t('datum.waehlen')}: ${$('datum-text').textContent}`);
-  $('datum-hinweis').hidden = !tag;
-  if (tag) $('datum-hinweis').textContent = t('datum.hinweis', { tag: tagName(tag) });
 }
 
 /** Erster Wochentag der Sprache (1 = Montag … 7 = Sonntag). */
@@ -69,7 +71,6 @@ function zeichneKalender() {
   const erster = ersterWochentag();
 
   dialog.querySelector('.kal-titel').textContent = tagFormat(monat, { month: 'long', year: 'numeric' });
-  dialog.querySelector('.kal-weiter').disabled = monat.getFullYear() === heute.getFullYear() && monat.getMonth() === heute.getMonth();
 
   const raster = dialog.querySelector('.kal-raster');
   raster.replaceChildren();
@@ -92,7 +93,6 @@ function zeichneKalender() {
     k.className = 'kal-tag';
     k.textContent = format(Intl.NumberFormat).format(n);
     k.setAttribute('aria-label', tagFormat(d, { weekday: 'long', day: 'numeric', month: 'long' }));
-    if (d > heute) k.disabled = true;
     if (d.getTime() === heute.getTime()) k.classList.add('heute');
     if (d.getTime() === markiert.getTime()) {
       k.classList.add('gewaehlt');

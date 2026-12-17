@@ -34,7 +34,8 @@ export function trageEin({ start, preis, teile, ersetzeTag = false }) {
     bis.setDate(bis.getDate() + 1);
     daten.verlauf = daten.verlauf.filter((e) => e.start < von.getTime() || e.start >= bis.getTime());
   } else daten.verlauf = daten.verlauf.filter((e) => {
-    if (e.beispiel || e.ende <= start) return true;
+    // Beispieldaten, was schon vorbei ist und was für später eingetragen ist (Datumswähler) bleibt
+    if (e.beispiel || e.ende <= start || e.start > start) return true;
     if (e.start >= start - MINUTE) return false; // gerade eben erst berechnet -> ganz ersetzen
     e.ende = start; // lief schon eine Weile -> bis jetzt behalten
     return true;
@@ -141,6 +142,11 @@ export function saeulen(modus, versatz, jetzt = new Date()) {
 /** Gibt es Einträge vor diesem Zeitpunkt? (damit man nicht endlos ins Leere zurückblättert) */
 export function gibtEsFrueher(zeitpunkt) {
   return daten.verlauf.some((e) => e.start < zeitpunkt);
+}
+
+/** Gibt es Einträge nach diesem Zeitpunkt? (im Datumswähler für die Zukunft eingetragen) */
+export function gibtEsSpaeter(zeitpunkt) {
+  return daten.verlauf.some((e) => e.ende > zeitpunkt);
 }
 
 // ---------- Farben im Diagramm ----------

@@ -3,7 +3,7 @@
 import { t } from './i18n.js';
 import { findeGeraet } from './daten.js';
 import { STUFEN, formatEuro, formatKwh, formatZahl, format } from './rechner.js';
-import { saeulen, eintraegeIm, stufeFuerKwh, grenzen, gibtEsFrueher, loescheEintrag } from './verlauf.js';
+import { saeulen, eintraegeIm, stufeFuerKwh, grenzen, gibtEsFrueher, gibtEsSpaeter, loescheEintrag } from './verlauf.js';
 import { richteKarussellEin } from './wischen.js';
 
 const MODI = ['tag', 'woche'];
@@ -106,7 +106,7 @@ function zeichneSeite(modus) {
     b.setAttribute('aria-label', t(label));
     b.disabled = aus;
     b.addEventListener('click', () => {
-      z.versatz = Math.max(0, z.versatz + schritt);
+      z.versatz += schritt; // negativ = Wochen in der Zukunft (dort kann man vorab eintragen)
       z.gewaehlt = null;
       zeichneSeite(modus);
       zeigeGewaehlt();
@@ -117,7 +117,7 @@ function zeichneSeite(modus) {
   zeile.append(
     pfeil('‹', 'verlauf.frueher', 1, !gibtEsFrueher(+von)),
     neu('span', 'zeitraum', t('verlauf.zeitraum', { von: datum(von, lang), bis: datum(bis, lang) })),
-    pfeil('›', 'verlauf.spaeter', -1, z.versatz === 0),
+    pfeil('›', 'verlauf.spaeter', -1, z.versatz <= 0 && !gibtEsSpaeter(+liste[liste.length - 1].bis)),
   );
   const kwh = liste.reduce((a, s) => a + s.kwh, 0);
   const euro = liste.reduce((a, s) => a + s.euro, 0);
